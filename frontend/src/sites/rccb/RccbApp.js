@@ -102,7 +102,7 @@ const Navigation = ({ lang, setLang, t }) => {
       <div className="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between">
         <Link to={`${prefix}/`} className="flex items-center gap-3 group" data-testid="rccb-logo-link">
           <img
-            src={IMG('/images/rccb/logo.avif')}
+            src={IMG('/images/rccb/logo.png')}
             alt="RCCB"
             className={`transition-all duration-500 ${scrolled ? 'h-10' : 'h-12'}`}
           />
@@ -264,7 +264,7 @@ const Footer = ({ t }) => {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-5">
             <div className="bg-white rounded-lg p-2">
-              <img src={IMG('/images/rccb/logo.avif')} alt="RCCB" className="h-10" />
+              <img src={IMG('/images/rccb/logo.png')} alt="RCCB" className="h-10" />
             </div>
             <div>
               <div className="text-white font-semibold text-lg">RCCB Group</div>
@@ -873,9 +873,21 @@ const ContactPage = ({ t }) => {
       <section className="relative pt-40 pb-16 bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 overflow-hidden">
         <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/20 rounded-full blur-3xl" />
         <div className="max-w-6xl mx-auto px-5 lg:px-8 relative text-white">
-          <p className="text-emerald-300 text-xs tracking-[0.3em] uppercase mb-4">{t.contact.kicker}</p>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light leading-tight mb-6">{t.contact.title}</h1>
-          <p className="text-lg text-emerald-100/80 max-w-2xl leading-relaxed">{t.contact.subtitle}</p>
+          <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
+            <div className="flex-1">
+              <p className="text-emerald-300 text-xs tracking-[0.3em] uppercase mb-4">{t.contact.kicker}</p>
+              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-light leading-tight mb-6">{t.contact.title}</h1>
+              <p className="text-lg text-emerald-100/80 max-w-2xl leading-relaxed">{t.contact.subtitle}</p>
+            </div>
+            <div className="shrink-0 bg-white/95 rounded-2xl p-6 md:p-8 shadow-2xl">
+              <img
+                src={IMG('/images/rccb/logo.png')}
+                alt="RCCB Group"
+                className="h-40 md:h-56 w-auto"
+                data-testid="rccb-large-logo"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
