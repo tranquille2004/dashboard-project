@@ -32,7 +32,7 @@ const translations = {
       subtitle: 'TRAYECTORIA Y ACTUALIDAD',
       title: 'Alberto Pantoja',
       tagline: '',
-      description: 'Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Candidato a la Alcaldía de Santo Domingo para las elecciones seccionales de 2026.',
+      description: 'Exdirector Provincial de la Revolución Ciudadana en Santo Domingo de los Tsáchilas. Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Candidato a la Alcaldía de Santo Domingo para las elecciones seccionales de 2026.',
       cta: 'Conoce Mi Trabajo',
       candidacy: {
         label: 'CANDIDATO OFICIAL',
@@ -108,7 +108,7 @@ const translations = {
       subtitle: 'PARCOURS ET ACTUALITÉ',
       title: 'Alberto Pantoja',
       tagline: '',
-      description: 'Ancien conseiller du canton Santo Domingo et dirigeant politique de Santo Domingo de los Tsáchilas. Candidat à la Mairie de Santo Domingo pour les élections sectionnelles de 2026.',
+      description: 'Ancien Directeur Provincial de la Revolución Ciudadana à Santo Domingo de los Tsáchilas. Ancien conseiller du canton Santo Domingo et dirigeant politique de Santo Domingo de los Tsáchilas. Candidat à la Mairie de Santo Domingo pour les élections sectionnelles de 2026.',
       cta: 'Découvrez Mon Travail',
       candidacy: {
         label: 'CANDIDAT OFFICIEL',
@@ -184,7 +184,7 @@ const translations = {
       subtitle: 'CAREER AND CURRENT ACTIVITIES',
       title: 'Alberto Pantoja',
       tagline: '',
-      description: 'Former Councilman of Santo Domingo canton and political leader of Santo Domingo de los Tsáchilas. Candidate for Mayor of Santo Domingo for the 2026 sectional elections.',
+      description: 'Former Provincial Director of Revolución Ciudadana in Santo Domingo de los Tsáchilas. Former Councilman of Santo Domingo canton and political leader of Santo Domingo de los Tsáchilas. Candidate for Mayor of Santo Domingo for the 2026 sectional elections.',
       cta: 'See My Work',
       candidacy: {
         label: 'OFFICIAL CANDIDATE',
