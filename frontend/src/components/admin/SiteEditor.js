@@ -712,18 +712,15 @@ const SiteEditor = () => {
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
-                      <Clock className="w-4 h-4 inline mr-1" /> Openingstijden (JSON)
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      <Clock className="w-4 h-4 inline mr-1" /> Openingstijden
                     </label>
-                    <textarea
-                      value={JSON.stringify(config?.opening_hours || {}, null, 2)}
-                      onChange={(e) => {
-                        try {
-                          setConfig({ ...config, opening_hours: JSON.parse(e.target.value) });
-                        } catch (err) {}
-                      }}
-                      className="w-full border border-gray-300 rounded-lg px-3 py-2 h-40 font-mono text-sm"
-                      placeholder='{"ma-di": "18:00-22:00", "wo-vr": "12:00-14:00, 18:00-22:00"}'
+                    <p className="text-xs text-gray-500 mb-3">
+                      Vul de tijden in per dag. Laat leeg of vink "Gesloten" aan als die dag gesloten is. Lunch én diner zijn optioneel — je kunt alleen diner invullen, alleen lunch, of beide.
+                    </p>
+                    <OpeningHoursEditor
+                      value={config?.opening_hours || {}}
+                      onChange={(hours) => setConfig({ ...config, opening_hours: hours })}
                     />
                   </div>
 
@@ -736,6 +733,20 @@ const SiteEditor = () => {
                       placeholder="Voor het einde van het jaar zijn wij gesloten op..."
                     />
                   </div>
+
+                  {/* Smeralda Prices Section — only shown for Villa Smeralda */}
+                  {site?.slug === 'smeralda' && (
+                    <div className="border-t pt-6 mt-6">
+                      <h3 className="text-lg font-semibold text-gray-900 mb-2">Prijzen per nacht</h3>
+                      <p className="text-sm text-gray-500 mb-4">
+                        Prijzen in € per nacht per accommodatietype en seizoen. Deze worden direct getoond op de prijzen-pagina van Villa Smeralda.
+                      </p>
+                      <SmeraldaPricesEditor
+                        value={config?.prices || {}}
+                        onChange={(prices) => setConfig({ ...config, prices })}
+                      />
+                    </div>
+                  )}
 
                   {/* Special Announcement Section */}
                   <div className="border-t pt-6 mt-6">
@@ -1111,6 +1122,212 @@ const SiteEditor = () => {
           </div>
         </div>
       )}
+    </div>
+  );
+};
+
+// ======================================================================
+// OpeningHoursEditor — user-friendly per-day editor
+// ======================================================================
+const DAYS = [
+  { key: 'monday', label: 'Maandag' },
+  { key: 'tuesday', label: 'Dinsdag' },
+  { key: 'wednesday', label: 'Woensdag' },
+  { key: 'thursday', label: 'Donderdag' },
+  { key: 'friday', label: 'Vrijdag' },
+  { key: 'saturday', label: 'Zaterdag' },
+  { key: 'sunday', label: 'Zondag' }
+];
+
+const OpeningHoursEditor = ({ value, onChange }) => {
+  // Normalize: ensure each day is an object { closed, lunch_open, lunch_close, dinner_open, dinner_close }
+  const getDay = (key) => {
+    const raw = value?.[key];
+    if (!raw) return { closed: true };
+    if (typeof raw === 'string') {
+      // Legacy string format — treat as single dinner slot
+      return { closed: false, dinner_open: '', dinner_close: '', _legacy: raw };
+    }
+    return {
+      closed: !!raw.closed,
+      lunch_open: raw.lunch_open || '',
+      lunch_close: raw.lunch_close || '',
+      dinner_open: raw.dinner_open || '',
+      dinner_close: raw.dinner_close || ''
+    };
+  };
+
+  const updateDay = (key, field, newVal) => {
+    const current = getDay(key);
+    const updated = { ...current, [field]: newVal };
+    // Clean legacy flag
+    delete updated._legacy;
+    onChange({ ...value, [key]: updated });
+  };
+
+  const toggleClosed = (key) => {
+    const current = getDay(key);
+    if (current.closed) {
+      onChange({ ...value, [key]: { closed: false, lunch_open: '', lunch_close: '', dinner_open: '', dinner_close: '' } });
+    } else {
+      onChange({ ...value, [key]: { closed: true } });
+    }
+  };
+
+  return (
+    <div className="space-y-2 border border-gray-200 rounded-lg p-4 bg-gray-50">
+      <div className="grid grid-cols-12 gap-2 text-xs font-semibold text-gray-500 uppercase tracking-wide pb-2 border-b border-gray-200">
+        <div className="col-span-2">Dag</div>
+        <div className="col-span-2">Status</div>
+        <div className="col-span-4">Lunch (bv. 12:00 – 14:00)</div>
+        <div className="col-span-4">Diner (bv. 18:00 – 22:00)</div>
+      </div>
+      {DAYS.map(({ key, label }) => {
+        const day = getDay(key);
+        return (
+          <div key={key} className="grid grid-cols-12 gap-2 items-center py-2">
+            <div className="col-span-2 font-medium text-gray-700">{label}</div>
+            <div className="col-span-2">
+              <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={day.closed}
+                  onChange={() => toggleClosed(key)}
+                  className="w-4 h-4 rounded border-gray-300"
+                  data-testid={`hours-closed-${key}`}
+                />
+                <span className={day.closed ? 'text-red-600' : 'text-gray-500'}>
+                  {day.closed ? 'Gesloten' : 'Open'}
+                </span>
+              </label>
+            </div>
+            <div className="col-span-4 flex items-center gap-1">
+              <input
+                type="time"
+                disabled={day.closed}
+                value={day.lunch_open || ''}
+                onChange={(e) => updateDay(key, 'lunch_open', e.target.value)}
+                className="border border-gray-300 rounded px-2 py-1 text-sm w-full disabled:bg-gray-100"
+                data-testid={`hours-lunch-open-${key}`}
+              />
+              <span className="text-gray-400">–</span>
+              <input
+                type="time"
+                disabled={day.closed}
+                value={day.lunch_close || ''}
+                onChange={(e) => updateDay(key, 'lunch_close', e.target.value)}
+                className="border border-gray-300 rounded px-2 py-1 text-sm w-full disabled:bg-gray-100"
+                data-testid={`hours-lunch-close-${key}`}
+              />
+            </div>
+            <div className="col-span-4 flex items-center gap-1">
+              <input
+                type="time"
+                disabled={day.closed}
+                value={day.dinner_open || ''}
+                onChange={(e) => updateDay(key, 'dinner_open', e.target.value)}
+                className="border border-gray-300 rounded px-2 py-1 text-sm w-full disabled:bg-gray-100"
+                data-testid={`hours-dinner-open-${key}`}
+              />
+              <span className="text-gray-400">–</span>
+              <input
+                type="time"
+                disabled={day.closed}
+                value={day.dinner_close || ''}
+                onChange={(e) => updateDay(key, 'dinner_close', e.target.value)}
+                className="border border-gray-300 rounded px-2 py-1 text-sm w-full disabled:bg-gray-100"
+                data-testid={`hours-dinner-close-${key}`}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ======================================================================
+// SmeraldaPricesEditor — nightly rates per apartment type & season
+// ======================================================================
+const SMERALDA_APARTMENTS = [
+  { key: 'standard1', label: 'Standard 1-slaapkamer' },
+  { key: 'standard2', label: 'Standard 2-slaapkamers' },
+  { key: 'executive', label: 'Executive Appartement' },
+  { key: 'mobilhome', label: 'Mobilhome / Stacaravan' }
+];
+const SMERALDA_SEASONS = [
+  { key: 'low', label: '1 Apr – 15 Jun', hint: 'Laagseizoen' },
+  { key: 'mid1', label: '16 Jun – 30 Jun', hint: 'Middenseizoen' },
+  { key: 'high1', label: '1 Jul – 31 Jul', hint: 'Hoogseizoen' },
+  { key: 'peak', label: '1 Aug – 31 Aug', hint: 'Piekseizoen' },
+  { key: 'mid2', label: '1 Sep – 15 Sep', hint: 'Middenseizoen' },
+  { key: 'low2', label: '16 Sep – 13 Oct', hint: 'Laagseizoen' }
+];
+const SMERALDA_DEFAULTS = {
+  standard1: { low: 125, mid1: 150, high1: 209, peak: 249, mid2: 145, low2: 129 },
+  standard2: { low: 130, mid1: 165, high1: 219, peak: 259, mid2: 155, low2: 139 },
+  executive: { low: 139, mid1: 175, high1: 229, peak: 265, mid2: 165, low2: 145 },
+  mobilhome: { low: 130, mid1: 165, high1: 219, peak: 259, mid2: 155, low2: 139 }
+};
+
+const SmeraldaPricesEditor = ({ value, onChange }) => {
+  // Merge current with defaults so new fields appear
+  const getPrice = (apt, season) => {
+    const current = value?.[apt]?.[season];
+    if (current !== undefined && current !== '' && current !== null) return current;
+    return SMERALDA_DEFAULTS[apt]?.[season] ?? '';
+  };
+
+  const updatePrice = (apt, season, newVal) => {
+    const parsed = newVal === '' ? '' : Number(newVal);
+    onChange({
+      ...value,
+      [apt]: {
+        ...(value?.[apt] || {}),
+        [season]: parsed
+      }
+    });
+  };
+
+  return (
+    <div className="overflow-x-auto border border-gray-200 rounded-lg bg-gray-50">
+      <table className="min-w-full">
+        <thead className="bg-gray-100 border-b border-gray-200">
+          <tr>
+            <th className="text-left px-3 py-2 text-xs font-semibold text-gray-700 uppercase tracking-wide">Seizoen</th>
+            {SMERALDA_APARTMENTS.map((a) => (
+              <th key={a.key} className="text-center px-3 py-2 text-xs font-semibold text-gray-700 uppercase tracking-wide">
+                {a.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {SMERALDA_SEASONS.map((s) => (
+            <tr key={s.key} className="border-b border-gray-100 last:border-0">
+              <td className="px-3 py-2">
+                <div className="text-sm font-medium text-gray-800">{s.label}</div>
+                <div className="text-xs text-gray-500">{s.hint}</div>
+              </td>
+              {SMERALDA_APARTMENTS.map((a) => (
+                <td key={a.key} className="px-3 py-2 text-center">
+                  <div className="relative inline-flex items-center">
+                    <span className="absolute left-2 text-gray-500 text-sm pointer-events-none">€</span>
+                    <input
+                      type="number"
+                      min="0"
+                      value={getPrice(a.key, s.key)}
+                      onChange={(e) => updatePrice(a.key, s.key, e.target.value)}
+                      className="w-24 border border-gray-300 rounded px-2 py-1 pl-6 text-sm text-right focus:border-blue-500 focus:ring-1 focus:ring-blue-500"
+                      data-testid={`smeralda-price-${a.key}-${s.key}`}
+                    />
+                  </div>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 };

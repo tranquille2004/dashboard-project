@@ -772,7 +772,27 @@ const SmeraldaHomePage = () => {
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxImages, setLightboxImages] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [prices, setPrices] = useState(PRICES);
   const t = translations[lang];
+
+  // Load dynamic prices from site config (fallback to defaults if API fails or empty)
+  useEffect(() => {
+    const API = process.env.REACT_APP_BACKEND_URL;
+    fetch(`${API}/api/public/site/smeralda`)
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        const dbPrices = data?.config?.prices;
+        if (dbPrices && Object.keys(dbPrices).length > 0) {
+          // Merge: DB values override defaults, missing fields fallback to defaults
+          const merged = {};
+          for (const apt of Object.keys(PRICES)) {
+            merged[apt] = { ...PRICES[apt], ...(dbPrices[apt] || {}) };
+          }
+          setPrices(merged);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   // Track visitor with path
   useEffect(() => {
@@ -1143,12 +1163,12 @@ const SmeraldaHomePage = () => {
                 <h3 className="text-lg font-bold text-gray-900">{t.apartments.standard.title}</h3>
                 <p className="text-sm text-gray-500 mb-4">{t.prices.oneBed}</p>
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{PRICES.standard1.low}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{PRICES.standard1.mid1}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{PRICES.standard1.high1}</span></div>
-                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{PRICES.standard1.peak}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{PRICES.standard1.mid2}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{PRICES.standard1.low2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{prices.standard1.low}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{prices.standard1.mid1}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{prices.standard1.high1}</span></div>
+                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{prices.standard1.peak}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{prices.standard1.mid2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{prices.standard1.low2}</span></div>
                 </div>
               </div>
             </div>
@@ -1162,12 +1182,12 @@ const SmeraldaHomePage = () => {
                 <h3 className="text-lg font-bold text-gray-900">{t.apartments.standard.title}</h3>
                 <p className="text-sm text-gray-500 mb-4">{t.prices.twoBed}</p>
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{PRICES.standard2.low}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{PRICES.standard2.mid1}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{PRICES.standard2.high1}</span></div>
-                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{PRICES.standard2.peak}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{PRICES.standard2.mid2}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{PRICES.standard2.low2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{prices.standard2.low}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{prices.standard2.mid1}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{prices.standard2.high1}</span></div>
+                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{prices.standard2.peak}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{prices.standard2.mid2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{prices.standard2.low2}</span></div>
                 </div>
               </div>
             </div>
@@ -1182,12 +1202,12 @@ const SmeraldaHomePage = () => {
                 <h3 className="text-lg font-bold text-gray-900">{t.apartments.executive.title}</h3>
                 <p className="text-sm text-gray-500 mb-4">{t.apartments.executive.subtitle}</p>
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{PRICES.executive.low}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{PRICES.executive.mid1}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{PRICES.executive.high1}</span></div>
-                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{PRICES.executive.peak}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{PRICES.executive.mid2}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{PRICES.executive.low2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{prices.executive.low}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{prices.executive.mid1}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{prices.executive.high1}</span></div>
+                  <div className="flex justify-between bg-amber-50 -mx-2 px-2 py-1 rounded"><span className="text-amber-700">{t.prices.seasons.peak}</span><span className="font-bold text-amber-700">€{prices.executive.peak}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{prices.executive.mid2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{prices.executive.low2}</span></div>
                 </div>
               </div>
             </div>
@@ -1202,12 +1222,12 @@ const SmeraldaHomePage = () => {
                 <h3 className="text-lg font-bold text-gray-900">{t.apartments.mobilhome.title}</h3>
                 <p className="text-sm text-gray-500 mb-4">{t.apartments.mobilhome.subtitle}</p>
                 <div className="space-y-1.5 text-sm">
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{PRICES.mobilhome.low}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{PRICES.mobilhome.mid1}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{PRICES.mobilhome.high1}</span></div>
-                  <div className="flex justify-between bg-green-50 -mx-2 px-2 py-1 rounded"><span className="text-green-700">{t.prices.seasons.peak}</span><span className="font-bold text-green-700">€{PRICES.mobilhome.peak}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{PRICES.mobilhome.mid2}</span></div>
-                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{PRICES.mobilhome.low2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low}</span><span className="font-semibold">€{prices.mobilhome.low}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid1}</span><span className="font-semibold">€{prices.mobilhome.mid1}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.high1}</span><span className="font-semibold">€{prices.mobilhome.high1}</span></div>
+                  <div className="flex justify-between bg-green-50 -mx-2 px-2 py-1 rounded"><span className="text-green-700">{t.prices.seasons.peak}</span><span className="font-bold text-green-700">€{prices.mobilhome.peak}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.mid2}</span><span className="font-semibold">€{prices.mobilhome.mid2}</span></div>
+                  <div className="flex justify-between"><span className="text-gray-500">{t.prices.seasons.low2}</span><span className="font-semibold">€{prices.mobilhome.low2}</span></div>
                 </div>
               </div>
             </div>

@@ -719,6 +719,8 @@ class SiteConfig(BaseModel):
     # Opening hours
     opening_hours: Dict[str, Any] = {}
     closure_notice: Optional[str] = None
+    # Pricing (used by sites like Villa Smeralda)
+    prices: Dict[str, Any] = {}
     # Special Announcement (shown on homepage and reservation pages)
     special_announcement: Optional[str] = None
     special_announcement_active: bool = False
