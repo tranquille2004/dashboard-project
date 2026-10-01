@@ -22,6 +22,42 @@ const DAY_LABELS = {
 };
 const DAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
 
+// Build a human-friendly summary of closed times — e.g. "Maandagmiddag, dinsdagmiddag en zaterdagmiddag"
+const buildClosedSummary = (openingHours, language = 'nl') => {
+  if (!openingHours || typeof openingHours !== 'object') return null;
+  const labels = DAY_LABELS[language] || DAY_LABELS.nl;
+  const i18n = {
+    nl: { afternoon: 'middag', fullDay: 'de hele dag', and: 'en', closedOn: 'Gesloten op' },
+    fr: { afternoon: 'midi', fullDay: 'toute la journée', and: 'et', closedOn: 'Fermé le' },
+    en: { afternoon: ' afternoon', fullDay: ' all day', and: 'and', closedOn: 'Closed on' },
+    de: { afternoon: 'mittag', fullDay: 'den ganzen Tag', and: 'und', closedOn: 'Geschlossen am' },
+    es: { afternoon: ' por la tarde', fullDay: ' todo el día', and: 'y', closedOn: 'Cerrado' },
+    it: { afternoon: ' pomeriggio', fullDay: ' tutto il giorno', and: 'e', closedOn: 'Chiuso' }
+  };
+  const T = i18n[language] || i18n.nl;
+  const closedParts = [];
+  for (const day of DAY_ORDER) {
+    const d = openingHours[day];
+    if (!d) continue;
+    const dayName = labels[day];
+    if (d.closed) {
+      closedParts.push(`${dayName}${T.fullDay ? ' ' + T.fullDay : ''}`.trim());
+    } else if (typeof d === 'object') {
+      // Closed afternoon = no lunch service
+      const noLunch = !d.lunch_open && !d.lunch_close;
+      const hasDinner = d.dinner_open && d.dinner_close;
+      if (noLunch && hasDinner) {
+        closedParts.push(`${dayName}${T.afternoon}`);
+      }
+    }
+  }
+  if (closedParts.length === 0) return null;
+  // Join with commas + "and"
+  if (closedParts.length === 1) return closedParts[0];
+  const last = closedParts.pop();
+  return closedParts.join(', ') + ' ' + T.and + ' ' + last;
+};
+
 const formatDayHours = (hours, closedLabel) => {
   if (!hours || hours.closed) return closedLabel;
   if (typeof hours === 'string') return hours;
@@ -521,7 +557,7 @@ function HomePage({ siteConfig }) {
                   <MapPin className="w-8 h-8 text-[#7D3C32] flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-2">{t('closedOn')}</h3>
-                    <p className="text-gray-600">{t('closedDays')}</p>
+                    <p className="text-gray-600">{buildClosedSummary(siteConfig?.opening_hours, language) || t('closedDays')}</p>
                   </div>
                 </div>
               </div>
@@ -1392,8 +1428,8 @@ function OverOnsPage({ siteConfig }) {
   );
 }
 
-function OpeningstijdenPage() {
-  const { t } = useLanguage();
+function OpeningstijdenPage({ siteConfig }) {
+  const { t, language } = useLanguage();
   
   return (
     <div className="min-h-screen bg-[#FAF6F1]">
@@ -1433,7 +1469,7 @@ function OpeningstijdenPage() {
                   <MapPin className="w-8 h-8 text-[#7D3C32] flex-shrink-0 mt-1" />
                   <div>
                     <h3 className="text-xl font-bold text-gray-900 mb-2">{t('closedOn')}</h3>
-                    <p className="text-gray-600">{t('closedDays')}</p>
+                    <p className="text-gray-600">{buildClosedSummary(siteConfig?.opening_hours, language) || t('closedDays')}</p>
                   </div>
                 </div>
               </div>
@@ -1528,7 +1564,7 @@ function BottegaAppInner({ siteConfig }) {
       <Routes>
         <Route index element={<HomePage siteConfig={siteConfig} />} />
         <Route path="over-ons" element={<OverOnsPage siteConfig={siteConfig} />} />
-        <Route path="openingstijden" element={<OpeningstijdenPage />} />
+        <Route path="openingstijden" element={<OpeningstijdenPage siteConfig={siteConfig} />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="kaart" element={<KaartPage />} />
         <Route path="galerie" element={<GaleriePage />} />
