@@ -11,6 +11,64 @@ import axios from 'axios';
 
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
+// Dynamic Opening Hours renderer — reads from site_config.opening_hours set via admin dashboard
+const DAY_LABELS = {
+  nl: { monday: 'Maandag', tuesday: 'Dinsdag', wednesday: 'Woensdag', thursday: 'Donderdag', friday: 'Vrijdag', saturday: 'Zaterdag', sunday: 'Zondag', closed: 'Gesloten' },
+  fr: { monday: 'Lundi', tuesday: 'Mardi', wednesday: 'Mercredi', thursday: 'Jeudi', friday: 'Vendredi', saturday: 'Samedi', sunday: 'Dimanche', closed: 'Fermé' },
+  en: { monday: 'Monday', tuesday: 'Tuesday', wednesday: 'Wednesday', thursday: 'Thursday', friday: 'Friday', saturday: 'Saturday', sunday: 'Sunday', closed: 'Closed' },
+  de: { monday: 'Montag', tuesday: 'Dienstag', wednesday: 'Mittwoch', thursday: 'Donnerstag', friday: 'Freitag', saturday: 'Samstag', sunday: 'Sonntag', closed: 'Geschlossen' },
+  es: { monday: 'Lunes', tuesday: 'Martes', wednesday: 'Miércoles', thursday: 'Jueves', friday: 'Viernes', saturday: 'Sábado', sunday: 'Domingo', closed: 'Cerrado' },
+  it: { monday: 'Lunedì', tuesday: 'Martedì', wednesday: 'Mercoledì', thursday: 'Giovedì', friday: 'Venerdì', saturday: 'Sabato', sunday: 'Domenica', closed: 'Chiuso' }
+};
+const DAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+
+const formatDayHours = (hours, closedLabel) => {
+  if (!hours || hours.closed) return closedLabel;
+  if (typeof hours === 'string') return hours;
+  const parts = [];
+  if (hours.lunch_open && hours.lunch_close) parts.push(`${hours.lunch_open} - ${hours.lunch_close}`);
+  if (hours.dinner_open && hours.dinner_close) parts.push(`${hours.dinner_open} - ${hours.dinner_close}`);
+  return parts.length ? parts.join(', ') : closedLabel;
+};
+
+const DynamicOpeningHours = ({ openingHours, language = 'nl', borderStyle = false }) => {
+  const labels = DAY_LABELS[language] || DAY_LABELS.nl;
+  const closed = labels.closed;
+  const hasData = openingHours && typeof openingHours === 'object' && Object.keys(openingHours).length > 0;
+  if (!hasData) {
+    // Fallback to legacy hardcoded display
+    return (
+      <>
+        <div className={borderStyle ? 'flex justify-between items-center py-2 border-b border-gray-100' : 'flex justify-between items-center'}>
+          <span className="text-gray-700 font-medium">{language === 'nl' ? 'Ma - Za' : language === 'fr' ? 'Lun - Sam' : language === 'en' ? 'Mon - Sat' : language === 'de' ? 'Mo - Sa' : language === 'es' ? 'Lun - Sáb' : 'Lun - Sab'}</span>
+          <span className="text-gray-600">18:00 - 21:30</span>
+        </div>
+        <div className={borderStyle ? 'flex justify-between items-center py-2' : 'flex justify-between items-center'}>
+          <span className="text-gray-700 font-medium">{labels.sunday}</span>
+          <span className="text-gray-600">12:00 - 14:00, 18:00 - 21:30</span>
+        </div>
+      </>
+    );
+  }
+  return (
+    <>
+      {DAY_ORDER.map((day, idx) => {
+        const hours = openingHours[day];
+        const isLast = idx === DAY_ORDER.length - 1;
+        const rowClass = borderStyle
+          ? `flex justify-between items-center py-2 ${!isLast ? 'border-b border-gray-100' : ''}`
+          : 'flex justify-between items-center';
+        return (
+          <div key={day} className={rowClass}>
+            <span className="text-gray-700 font-medium">{labels[day]}</span>
+            <span className="text-gray-600">{formatDayHours(hours, closed)}</span>
+          </div>
+        );
+      })}
+    </>
+  );
+};
+
 // Track page visits - sends path to backend
 const trackPageVisit = async (path) => {
   try {
@@ -264,10 +322,10 @@ function Navigation({ activeSection, scrollToSection }) {
   );
 }
 
-function HomePage() {
+function HomePage({ siteConfig }) {
   const [activeSection, setActiveSection] = useState('home');
   const navigate = useNavigate();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
 
   // Handle scroll to section when coming from another page
@@ -439,14 +497,7 @@ function HomePage() {
             <div className="bg-white rounded-lg shadow-lg p-8">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('openingHours')}</h3>
               <div className="space-y-3" data-testid="opening-hours">
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-700 font-medium">{t('monSat')}</span>
-                  <span className="text-gray-600">18:00 - 21:30</span>
-                </div>
-                <div className="flex justify-between items-center">
-                  <span className="text-gray-700 font-medium">{t('sun')}</span>
-                  <span className="text-gray-600">12:00 - 14:00, 18:00 - 21:30</span>
-                </div>
+                <DynamicOpeningHours openingHours={siteConfig?.opening_hours} language={language} />
               </div>
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-sm text-gray-600">{t('takeawayInfo')}</p>
@@ -1284,8 +1335,8 @@ function Confirmation2Page() {
   );
 }
 
-function OverOnsPage() {
-  const { t } = useLanguage();
+function OverOnsPage({ siteConfig }) {
+  const { t, language } = useLanguage();
   
   return (
     <div className="min-h-screen bg-[#FAF6F1]">
@@ -1358,14 +1409,7 @@ function OpeningstijdenPage() {
             <div className="bg-white rounded-lg shadow-lg p-8">
               <h3 className="text-2xl font-bold text-gray-900 mb-6">{t('openingHours')}</h3>
               <div className="space-y-4" data-testid="opening-hours">
-                <div className="flex justify-between items-center py-2 border-b border-gray-100">
-                  <span className="text-gray-700 font-medium">{t('monSat')}</span>
-                  <span className="text-gray-600">18:00 - 21:30</span>
-                </div>
-                <div className="flex justify-between items-center py-2">
-                  <span className="text-gray-700 font-medium">{t('sun')}</span>
-                  <span className="text-gray-600">12:00 - 14:00, 18:00 - 21:30</span>
-                </div>
+                <DynamicOpeningHours openingHours={siteConfig?.opening_hours} language={language} borderStyle={true} />
               </div>
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-sm text-gray-600">{t('takeawayInfo')}</p>
@@ -1473,7 +1517,7 @@ function ContactPage() {
 }
 
 // Inner component that uses the tracking hook
-function BottegaAppInner() {
+function BottegaAppInner({ siteConfig }) {
   // Track every page view
   usePageTracking();
   
@@ -1482,8 +1526,8 @@ function BottegaAppInner() {
       <ScrollToTop />
       <URLSync />
       <Routes>
-        <Route index element={<HomePage />} />
-        <Route path="over-ons" element={<OverOnsPage />} />
+        <Route index element={<HomePage siteConfig={siteConfig} />} />
+        <Route path="over-ons" element={<OverOnsPage siteConfig={siteConfig} />} />
         <Route path="openingstijden" element={<OpeningstijdenPage />} />
         <Route path="contact" element={<ContactPage />} />
         <Route path="kaart" element={<KaartPage />} />
@@ -1493,7 +1537,7 @@ function BottegaAppInner() {
         <Route path="afhalen" element={<AfhalenPage />} />
         <Route path="confirmation" element={<ConfirmationPage />} />
         <Route path="confirmation2" element={<Confirmation2Page />} />
-        <Route path="*" element={<HomePage />} />
+        <Route path="*" element={<HomePage siteConfig={siteConfig} />} />
       </Routes>
     </>
   );
@@ -1515,7 +1559,7 @@ function BottegaApp() {
         type={siteConfig?.special_announcement_type || 'info'}
         active={siteConfig?.special_announcement_active}
       />
-      <BottegaAppInner />
+      <BottegaAppInner siteConfig={siteConfig} />
     </LanguageProvider>
   );
 }
