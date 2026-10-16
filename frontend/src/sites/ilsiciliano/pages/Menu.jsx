@@ -3,20 +3,25 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 import { Download, ExternalLink, QrCode } from 'lucide-react';
 
+const TOTAL_PAGES = 16;
+
 const Menu = () => {
   const { language } = useLanguage();
   const t = translations.menu;
 
-  // Public PDF path — served by backend /api/images/ and proxied through Cloudflare Worker /images/
-  const menuPdfPath = '/api/images/ilsiciliano/menu/il-siciliano-menu.pdf';
+  // Public PDF path (download) — served by backend through Cloudflare Worker
   const menuDownloadPath = '/images/ilsiciliano/menu/il-siciliano-menu.pdf';
 
-  // QR code ALWAYS points to the production menu PAGE (not the preview, not the raw PDF)
-  // This way customers land on the branded page with PDF viewer + download button
+  // QR code ALWAYS points to the production menu PAGE (not preview, not raw PDF)
   const menuFullUrl = 'https://www.ilsiciliano-santodomingo.com/menu';
 
   // Pre-generated branded QR hosted locally (gold on black, high error correction)
   const qrCodeUrl = '/downloads/il-siciliano-menu-qr-branded.png';
+
+  // Pre-rendered PDF pages as images (works on ALL devices incl. mobile)
+  const pages = Array.from({ length: TOTAL_PAGES }, (_, i) =>
+    `/images/ilsiciliano/menu/pages/page-${String(i + 1).padStart(2, '0')}.jpg`
+  );
 
   const copy = {
     scanTitle: {
@@ -44,20 +49,28 @@ const Menu = () => {
       it: 'Scarica QR code'
     },
     downloadDescription: {
-      nl: 'Download onze menukaart',
-      fr: 'Téléchargez notre carte',
-      en: 'Download our menu',
-      es: 'Descargue nuestro menú',
-      de: 'Laden Sie unsere Speisekarte herunter',
-      it: 'Scarica il nostro menu'
+      nl: 'Download onze menukaart als PDF',
+      fr: 'Téléchargez notre carte en PDF',
+      en: 'Download our menu as PDF',
+      es: 'Descargue nuestro menú en PDF',
+      de: 'Laden Sie unsere Speisekarte als PDF herunter',
+      it: 'Scarica il nostro menu in PDF'
+    },
+    pageLabel: {
+      nl: 'Pagina',
+      fr: 'Page',
+      en: 'Page',
+      es: 'Página',
+      de: 'Seite',
+      it: 'Pagina'
     }
   };
 
   return (
     <div className="min-h-screen bg-black pt-24 pb-16">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-12 animate-fade-in">
+        <div className="text-center mb-10 animate-fade-in">
           <h1 className="text-5xl md:text-6xl font-bold text-gold mb-4">
             {t.title[language]}
           </h1>
@@ -65,21 +78,31 @@ const Menu = () => {
           <div className="w-24 h-1 bg-gold mx-auto mt-6"></div>
         </div>
 
-        {/* Embedded PDF — directly visible on screen */}
-        <div className="mb-12 animate-fade-in">
-          <div className="bg-gradient-to-br from-gray-900 to-black p-3 sm:p-4 rounded-lg border-2 border-gold/30 shadow-2xl">
-            <iframe
-              src={menuPdfPath}
-              title="Menu Il Siciliano"
-              className="w-full rounded-lg bg-white"
-              style={{ height: '90vh', minHeight: '600px', border: 'none' }}
-              data-testid="menu-pdf-viewer"
-            />
+        {/* Menu pages gallery — directly visible on ALL devices (mobile + desktop) */}
+        <div className="mb-10 animate-fade-in" data-testid="menu-pages-gallery">
+          <div className="space-y-4 sm:space-y-6">
+            {pages.map((src, idx) => (
+              <div
+                key={src}
+                className="relative bg-gradient-to-br from-gray-900 to-black p-2 sm:p-3 rounded-lg border-2 border-gold/30 shadow-2xl overflow-hidden"
+              >
+                <img
+                  src={src}
+                  alt={`${copy.pageLabel[language]} ${idx + 1}`}
+                  loading={idx < 2 ? 'eager' : 'lazy'}
+                  className="w-full h-auto rounded-md bg-white block"
+                  data-testid={`menu-page-${idx + 1}`}
+                />
+                <div className="absolute top-3 right-3 bg-black/80 text-gold text-xs font-semibold px-3 py-1 rounded-full border border-gold/40">
+                  {copy.pageLabel[language]} {idx + 1} / {TOTAL_PAGES}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Download + QR Side by Side on Desktop, Stacked on Mobile */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-12">
+        {/* Download + QR — Side by Side on Desktop, Stacked on Mobile */}
+        <div className="grid lg:grid-cols-2 gap-6 mb-10">
           {/* Download Card */}
           <div className="bg-gradient-to-br from-gray-900 to-black p-8 rounded-lg border-2 border-gold/30 shadow-2xl text-center animate-fade-in flex flex-col justify-between">
             <div>
@@ -100,7 +123,7 @@ const Menu = () => {
               data-testid="menu-download-button"
             >
               <Download className="mr-2" size={20} />
-              {t.download[language]}
+              PDF
               <ExternalLink className="ml-2" size={20} />
             </a>
           </div>
@@ -140,7 +163,7 @@ const Menu = () => {
           </div>
         </div>
 
-        {/* Feature Images — Smaller below PDF */}
+        {/* Feature Images — Smaller below menu */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
             src="/images/ilsiciliano/gallery/gallery-03.jpg"
