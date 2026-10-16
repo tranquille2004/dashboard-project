@@ -9,7 +9,8 @@ const Menu = () => {
   const { language } = useLanguage();
   const t = translations.menu;
 
-  // Public PDF path (download) — served by backend through Cloudflare Worker
+  // Public PDF path — served by backend /api/images/ and proxied through Cloudflare Worker /images/
+  const menuPdfPath = '/api/images/ilsiciliano/menu/il-siciliano-menu.pdf';
   const menuDownloadPath = '/images/ilsiciliano/menu/il-siciliano-menu.pdf';
 
   // QR code ALWAYS points to the production menu PAGE (not preview, not raw PDF)
@@ -18,7 +19,7 @@ const Menu = () => {
   // Pre-generated branded QR hosted locally (gold on black, high error correction)
   const qrCodeUrl = '/downloads/il-siciliano-menu-qr-branded.png';
 
-  // Pre-rendered PDF pages as images (works on ALL devices incl. mobile)
+  // Pre-rendered PDF pages as images — only used on mobile (iframe PDF doesn't work on phones)
   const pages = Array.from({ length: TOTAL_PAGES }, (_, i) =>
     `/images/ilsiciliano/menu/pages/page-${String(i + 1).padStart(2, '0')}.jpg`
   );
@@ -68,9 +69,9 @@ const Menu = () => {
 
   return (
     <div className="min-h-screen bg-black pt-24 pb-16">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-10 animate-fade-in">
+        <div className="text-center mb-12 animate-fade-in">
           <h1 className="text-5xl md:text-6xl font-bold text-gold mb-4">
             {t.title[language]}
           </h1>
@@ -78,13 +79,26 @@ const Menu = () => {
           <div className="w-24 h-1 bg-gold mx-auto mt-6"></div>
         </div>
 
-        {/* Menu pages gallery — directly visible on ALL devices (mobile + desktop) */}
-        <div className="mb-10 animate-fade-in" data-testid="menu-pages-gallery">
-          <div className="space-y-4 sm:space-y-6">
+        {/* DESKTOP / TABLET: Embedded PDF iframe (original behavior) */}
+        <div className="mb-12 animate-fade-in hidden md:block" data-testid="menu-pdf-desktop">
+          <div className="bg-gradient-to-br from-gray-900 to-black p-3 sm:p-4 rounded-lg border-2 border-gold/30 shadow-2xl">
+            <iframe
+              src={menuPdfPath}
+              title="Menu Il Siciliano"
+              className="w-full rounded-lg bg-white"
+              style={{ height: '90vh', minHeight: '600px', border: 'none' }}
+              data-testid="menu-pdf-viewer"
+            />
+          </div>
+        </div>
+
+        {/* MOBILE: Scrollable image gallery (iframes don't render PDFs on mobile browsers) */}
+        <div className="mb-12 animate-fade-in md:hidden" data-testid="menu-pages-mobile">
+          <div className="space-y-4">
             {pages.map((src, idx) => (
               <div
                 key={src}
-                className="relative bg-gradient-to-br from-gray-900 to-black p-2 sm:p-3 rounded-lg border-2 border-gold/30 shadow-2xl overflow-hidden"
+                className="relative bg-gradient-to-br from-gray-900 to-black p-2 rounded-lg border-2 border-gold/30 shadow-2xl overflow-hidden"
               >
                 <img
                   src={src}
@@ -101,8 +115,8 @@ const Menu = () => {
           </div>
         </div>
 
-        {/* Download + QR — Side by Side on Desktop, Stacked on Mobile */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-10">
+        {/* Download + QR Side by Side on Desktop, Stacked on Mobile */}
+        <div className="grid lg:grid-cols-2 gap-6 mb-12">
           {/* Download Card */}
           <div className="bg-gradient-to-br from-gray-900 to-black p-8 rounded-lg border-2 border-gold/30 shadow-2xl text-center animate-fade-in flex flex-col justify-between">
             <div>
@@ -123,7 +137,7 @@ const Menu = () => {
               data-testid="menu-download-button"
             >
               <Download className="mr-2" size={20} />
-              PDF
+              {t.download[language]}
               <ExternalLink className="ml-2" size={20} />
             </a>
           </div>
@@ -163,7 +177,7 @@ const Menu = () => {
           </div>
         </div>
 
-        {/* Feature Images — Smaller below menu */}
+        {/* Feature Images — Smaller below PDF */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
             src="/images/ilsiciliano/gallery/gallery-03.jpg"
