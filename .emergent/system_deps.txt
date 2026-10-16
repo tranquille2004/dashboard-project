@@ -1,2 +1,4 @@
 ghostscript=10.0.0~dfsg-11+deb12u8
+imagemagick=8:6.9.11.60+dfsg-1.6+deb12u13
 poppler-utils=22.12.0-2+deb12u3
+webp=1.2.4-0.2+deb12u1
