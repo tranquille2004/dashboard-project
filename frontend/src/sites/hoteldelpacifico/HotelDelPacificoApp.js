@@ -424,7 +424,7 @@ const Navigation = ({ language, setLanguage, t }) => {
           {/* Logo */}
           <Link to="/site/hoteldelpacifico" className="flex items-center">
             <img 
-              src={IMG('/images/hoteldelpacifico/hotel-logo.png')} 
+              src={IMG('/api/images/hoteldelpacifico/hotel-logo.png')} 
               alt="Hotel del Pacífico" 
               className="h-16 w-auto"
             />
@@ -507,7 +507,7 @@ const Footer = ({ t }) => (
         <div className="md:col-span-1">
           <div className="mb-6">
             <img 
-              src={IMG('/images/hoteldelpacifico/hotel-logo.png')} 
+              src={IMG('/api/images/hoteldelpacifico/hotel-logo.png')} 
               alt="Hotel del Pacífico" 
               className="h-20 w-auto"
             />
@@ -590,7 +590,7 @@ const Footer = ({ t }) => (
             className="flex items-center gap-3"
           >
             <img 
-              src={IMG('/images/fworksbuilders-logo.png')}
+              src={IMG('/api/images/fworksbuilders-logo.png')}
               alt="fworksbuilders logo" 
               className="h-7 w-auto hover:opacity-80 transition-opacity"
             />
@@ -645,7 +645,7 @@ const HomePage = ({ t, announcement }) => (
         className="absolute inset-0 w-full h-full object-cover object-center"
         style={{ objectPosition: '50% 30%' }}
       >
-        <source src={IMG('/images/hoteldelpacifico/hotel-v8.mp4')} type="video/mp4" />
+        <source src={IMG('/api/images/hoteldelpacifico/hotel-v8.mp4')} type="video/mp4" />
       </video>
       
       {/* Green Overlay Filter */}
@@ -660,7 +660,7 @@ const HomePage = ({ t, announcement }) => (
         {/* Large Hotel Logo */}
         <div className="flex justify-center my-4">
           <img 
-            src={IMG('/images/hoteldelpacifico/hotel-logo.png')} 
+            src={IMG('/api/images/hoteldelpacifico/hotel-logo.png')} 
             alt="Hotel del Pacífico" 
             className="h-40 md:h-52 lg:h-64 w-auto"
           />
@@ -799,8 +799,8 @@ const HomePage = ({ t, announcement }) => (
 // ROOMS PAGE - LUXURY VERSION
 // ============================================
 const ROOM_IMAGES = [
-  '/images/hoteldelpacifico/rooms/DSC08298.jpg',
-  '/images/hoteldelpacifico/rooms/DSC08309.jpg'
+  '/api/images/hoteldelpacifico/rooms/DSC08298.jpg',
+  '/api/images/hoteldelpacifico/rooms/DSC08309.jpg'
 ];
 
 const ROOM_PRICING = {
@@ -869,7 +869,7 @@ const RoomsPage = ({ t, roomPrices }) => {
   <div className="bg-amber-50/30 pt-24">
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
-        <img src={IMG('/images/hoteldelpacifico/backgrounds/hotel-entrance.jpg')} alt="" className="w-full h-full object-cover" />
+        <img src={IMG('/api/images/hoteldelpacifico/backgrounds/hotel-entrance.jpg')} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-emerald-800/80" />
       </div>
       <div className="relative z-10">
@@ -937,7 +937,7 @@ const PricesPage = ({ t, roomPrices }) => {
   <div className="bg-amber-50/30 pt-24">
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
-        <img src={IMG('/images/hoteldelpacifico/backgrounds/hotel-social.jpg')} alt="" className="w-full h-full object-cover" />
+        <img src={IMG('/api/images/hoteldelpacifico/backgrounds/hotel-social.jpg')} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-emerald-800/80" />
       </div>
       <div className="relative z-10">
@@ -995,7 +995,7 @@ const DEFAULT_HOTEL_GALLERY = [
   'DSC08315.jpg', 'DSC08316.jpg', 'DSC08317.jpg', 'DSC08320.jpg',
   'DSC08322.jpg', 'DSC08326.jpg', 'DSC08328.jpg', 'DSC08330.jpg',
   'DSC08332.jpg', 'DSC08334.jpg', 'DSC08336.jpg'
-].map(f => `/images/hoteldelpacifico/rooms/${f}`);
+].map(f => `/api/images/hoteldelpacifico/rooms/${f}`);
 
 const PhotosPage = ({ t, hotelGallery }) => {
   const images = hotelGallery || DEFAULT_HOTEL_GALLERY;
@@ -1006,7 +1006,7 @@ const PhotosPage = ({ t, hotelGallery }) => {
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
         <img 
-          src={IMG('/images/hoteldelpacifico/rooms/DSC08298.jpg')} 
+          src={IMG('/api/images/hoteldelpacifico/rooms/DSC08298.jpg')} 
           alt="" 
           className="w-full h-full object-cover"
         />
@@ -1100,7 +1100,7 @@ const DEFAULT_RESTAURANT_GALLERY = [
   'DSC08045.jpg', 'DSC08053.jpg', 'DSC08062.jpg', 'DSC08070.jpg',
   'DSC08077.jpg', 'DSC08092.jpg', 'DSC08108.jpg', 'DSC08114.jpg',
   'DSC08133.jpg', 'DSC08145.jpg'
-].map(f => `/images/hoteldelpacifico/restaurant/${f}`);
+].map(f => `/api/images/hoteldelpacifico/restaurant/${f}`);
 
 const PatisserieGallery = ({ t, galleryImages }) => {
   const GALLERY = galleryImages || DEFAULT_RESTAURANT_GALLERY;
@@ -1298,7 +1298,7 @@ const MenuQRPage = ({ language }) => {
     return /iPad|iPhone|iPod/.test(ua) || (ua.includes('Mac') && navigator.maxTouchPoints > 1);
   }, []);
 
-  const pdfUrl = IMG('/images/hoteldelpacifico/documents/menu.pdf');
+  const pdfUrl = IMG('/api/images/hoteldelpacifico/documents/menu.pdf');
 
   // On iOS, open the PDF natively on mount — that's the only way to get full scroll/zoom
   React.useEffect(() => {
@@ -1326,7 +1326,7 @@ const MenuQRPage = ({ language }) => {
       <header className="flex items-center justify-between gap-2 px-3 py-2.5 bg-emerald-900 border-b border-emerald-700/40 flex-shrink-0">
         <div className="flex items-center gap-2 min-w-0">
           <img
-            src={IMG('/images/hoteldelpacifico/hotel-logo.png')}
+            src={IMG('/api/images/hoteldelpacifico/hotel-logo.png')}
             alt="Hotel del Pacífico"
             className="h-9 w-9 sm:h-10 sm:w-10 flex-shrink-0 object-contain"
             data-testid="menu-qr-logo"
@@ -1412,7 +1412,7 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
       {/* Background Image with Green Filter */}
       <div className="absolute inset-0 overflow-hidden">
         <img 
-          src={IMG('/images/hoteldelpacifico/restaurant/DSC07834.jpg')} 
+          src={IMG('/api/images/hoteldelpacifico/restaurant/DSC07834.jpg')} 
           alt="" 
           className="w-[200%] h-[200%] object-cover absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
         />
@@ -1423,7 +1423,7 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
       <div className="relative z-10">
         <p className="text-amber-300 text-xs tracking-[0.3em] uppercase">{t.nav.restaurant}</p>
         <img 
-          src={IMG('/images/hoteldelpacifico/la-orquidea-logo.png')} 
+          src={IMG('/api/images/hoteldelpacifico/la-orquidea-logo.png')} 
           alt="La Orquídea Café" 
           className="h-[400px] md:h-[450px] lg:h-[500px] w-auto mx-auto -my-8"
         />
@@ -1516,7 +1516,7 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
                 : 'Ver pantalla completa'}
             </button>
             <a
-              href={IMG('/images/hoteldelpacifico/documents/menu.pdf')}
+              href={IMG('/api/images/hoteldelpacifico/documents/menu.pdf')}
               download="Menu-Hotel-del-Pacifico.pdf"
               data-testid="menu-download-btn"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold transition-colors shadow-md"
@@ -1534,13 +1534,13 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
         {/* Embedded PDF viewer */}
         <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-amber-200" style={{ height: '85vh', minHeight: '600px' }}>
           <object
-            data={`${IMG('/images/hoteldelpacifico/documents/menu.pdf')}#view=FitH&toolbar=1&navpanes=0`}
+            data={`${IMG('/api/images/hoteldelpacifico/documents/menu.pdf')}#view=FitH&toolbar=1&navpanes=0`}
             type="application/pdf"
             className="w-full h-full"
             data-testid="menu-pdf-viewer"
           >
             <iframe
-              src={`https://docs.google.com/viewer?url=${encodeURIComponent(window.location.origin + IMG('/images/hoteldelpacifico/documents/menu.pdf'))}&embedded=true`}
+              src={`https://docs.google.com/viewer?url=${encodeURIComponent(window.location.origin + IMG('/api/images/hoteldelpacifico/documents/menu.pdf'))}&embedded=true`}
               className="w-full h-full"
               title="Restaurant Menu"
               loading="lazy"
@@ -1584,7 +1584,7 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
         </h3>
         <div className="flex items-center gap-2">
           <a
-            href={IMG('/images/hoteldelpacifico/documents/menu.pdf')}
+            href={IMG('/api/images/hoteldelpacifico/documents/menu.pdf')}
             download="Menu-Hotel-del-Pacifico.pdf"
             data-testid="menu-fullscreen-download-btn"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold"
@@ -1604,12 +1604,12 @@ const RestaurantPage = ({ t, language, restaurantGallery }) => {
       </div>
       <div className="flex-1 bg-white overflow-hidden">
         <object
-          data={`${IMG('/images/hoteldelpacifico/documents/menu.pdf')}#view=FitH&toolbar=1&navpanes=0`}
+          data={`${IMG('/api/images/hoteldelpacifico/documents/menu.pdf')}#view=FitH&toolbar=1&navpanes=0`}
           type="application/pdf"
           className="w-full h-full"
         >
           <iframe
-            src={`https://docs.google.com/viewer?url=${encodeURIComponent(window.location.origin + IMG('/images/hoteldelpacifico/documents/menu.pdf'))}&embedded=true`}
+            src={`https://docs.google.com/viewer?url=${encodeURIComponent(window.location.origin + IMG('/api/images/hoteldelpacifico/documents/menu.pdf'))}&embedded=true`}
             className="w-full h-full"
             title="Restaurant Menu Fullscreen"
           />
@@ -1629,7 +1629,7 @@ const AttractionsPage = ({ t }) => (
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
         <img 
-          src={IMG('/images/hoteldelpacifico/attractions/jelen-tenka.jpg')} 
+          src={IMG('/api/images/hoteldelpacifico/attractions/jelen-tenka.jpg')} 
           alt="" 
           className="w-full h-full object-cover"
         />
@@ -1658,7 +1658,7 @@ const AttractionsPage = ({ t }) => (
               title: t.attractions.tsachilas, 
               desc: t.attractions.tsachilasDesc, 
               icon: Users,
-              image: IMG('/images/hoteldelpacifico/attractions/tsachila.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/tsachila.jpg'),
               distance: '15-30 min',
               tip: 'Visita guiada recomendada',
               highlights: ['Cultura ancestral', 'Rituales tradicionales', 'Artesanías'],
@@ -1668,7 +1668,7 @@ const AttractionsPage = ({ t }) => (
               title: t.attractions.waterfalls, 
               desc: t.attractions.waterfallsDesc, 
               icon: Mountain,
-              image: IMG('/images/hoteldelpacifico/attractions/cascadas.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/cascadas.jpg'),
               distance: '20-45 min',
               tip: 'Llevar ropa cómoda',
               highlights: ['Cascada del Diablo', 'Cascada Napac', 'Senderos naturales'],
@@ -1678,7 +1678,7 @@ const AttractionsPage = ({ t }) => (
               title: t.attractions.malecon, 
               desc: t.attractions.maleconDesc, 
               icon: MapPin,
-              image: IMG('/images/hoteldelpacifico/attractions/sangabriel.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/sangabriel.jpg'),
               distance: '10 min',
               tip: 'Ideal para paseo al atardecer',
               highlights: ['Gastronomía local', 'Vista al río', 'Área recreativa'],
@@ -1688,7 +1688,7 @@ const AttractionsPage = ({ t }) => (
               title: t.attractions.jelenTenka, 
               desc: t.attractions.jelenTenkaDesc, 
               icon: Star,
-              image: IMG('/images/hoteldelpacifico/attractions/jelen-tenka.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/jelen-tenka.jpg'),
               distance: '25 min',
               tip: 'Reservar con anticipación',
               highlights: ['Experiencia inmersiva', 'Comida típica', 'Naturaleza'],
@@ -1698,7 +1698,7 @@ const AttractionsPage = ({ t }) => (
               title: t.attractions.bomboli || 'Bombolí',
               desc: t.attractions.bomboliDesc || 'Mirador icónico de Santo Domingo con vista panorámica de toda la ciudad. El lugar perfecto para fotos y disfrutar del atardecer.',
               icon: Mountain,
-              image: IMG('/images/hoteldelpacifico/attractions/bomboli.webp'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/bomboli.webp'),
               distance: '15 min',
               tip: 'Ideal para atardecer',
               highlights: ['Vista panorámica', 'Fotografía', 'Mirador'],
@@ -1708,7 +1708,7 @@ const AttractionsPage = ({ t }) => (
               title: 'Bombolí Shopping',
               desc: 'El centro comercial más moderno de Santo Domingo. Tiendas de marca, cine, patio de comidas y entretenimiento para toda la familia.',
               icon: ShoppingBag,
-              image: IMG('/images/hoteldelpacifico/attractions/bomboli-shopping.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/bomboli-shopping.jpg'),
               distance: '15 min',
               tip: 'Abierto todos los días',
               highlights: ['Tiendas', 'Cine', 'Patio de comidas'],
@@ -1718,7 +1718,7 @@ const AttractionsPage = ({ t }) => (
               title: 'La Cuadra',
               desc: 'Zona gastronómica y de entretenimiento con una amplia variedad de restaurantes, bares y tiendas. El lugar ideal para disfrutar de la vida nocturna.',
               icon: Utensils,
-              image: IMG('/images/hoteldelpacifico/attractions/cuadra.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/cuadra.jpg'),
               distance: '10 min',
               tip: 'Mejor experiencia de noche',
               highlights: ['Restaurantes', 'Bares', 'Vida nocturna'],
@@ -1728,7 +1728,7 @@ const AttractionsPage = ({ t }) => (
               title: 'Vía Aventura',
               desc: 'Ruta escénica perfecta para ciclismo y senderismo. A lo largo del camino encontrará empanadas típicas, parques acuáticos, restaurantes y diversas actividades al aire libre.',
               icon: Mountain,
-              image: IMG('/images/hoteldelpacifico/attractions/via-aventura.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/via-aventura.jpg'),
               distance: '20-40 min',
               tip: 'Ideal para actividades al aire libre',
               highlights: ['Ciclismo', 'Senderismo', 'Parques acuáticos', 'Gastronomía'],
@@ -1738,7 +1738,7 @@ const AttractionsPage = ({ t }) => (
               title: 'Parques Acuáticos - Julio Moreno',
               desc: 'En la comuna Julio Moreno, a lo largo de la Vía Aventura, encontrará decenas de parques acuáticos para disfrutar en familia. Toboganes, piscinas y diversión garantizada.',
               icon: Star,
-              image: IMG('/images/hoteldelpacifico/attractions/aquapark.jpg'),
+              image: IMG('/api/images/hoteldelpacifico/attractions/aquapark.jpg'),
               distance: '30-45 min',
               tip: 'Llevar ropa de baño y protector solar',
               highlights: ['Toboganes', 'Piscinas', 'Familia', 'Diversión'],
@@ -1845,7 +1845,7 @@ const DEFAULT_EVENTS = [
     time: '9:00 a 13:00',
     location: 'Hotel del Pacífico',
     price: '$20',
-    image: '/images/hoteldelpacifico/events/pinta-mascota.jpg',
+    image: '/api/images/hoteldelpacifico/events/pinta-mascota.jpg',
     is_active: true
   }
 ];
@@ -1877,7 +1877,7 @@ const EventsPage = ({ t, siteEvents }) => {
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
         <img 
-          src={IMG('/images/hoteldelpacifico/events/pinta-mascota.jpg')} 
+          src={IMG('/api/images/hoteldelpacifico/events/pinta-mascota.jpg')} 
           alt="" 
           className="w-full h-full object-cover"
         />
@@ -1980,7 +1980,7 @@ const ContactPage = ({ t }) => (
     <section className="relative py-20 text-white text-center overflow-hidden">
       <div className="absolute inset-0">
         <img 
-          src={IMG('/images/hoteldelpacifico/attractions/bomboli.webp')} 
+          src={IMG('/api/images/hoteldelpacifico/attractions/bomboli.webp')} 
           alt="" 
           className="w-full h-full object-cover"
           style={{ objectPosition: 'bottom' }}

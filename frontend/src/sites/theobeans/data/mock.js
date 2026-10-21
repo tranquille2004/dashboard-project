@@ -955,28 +955,28 @@ export const siteData = {
 
   founder: {
     name: "Veronica Valencia",
-    image: "/images/founder/founder.jpeg"
+    image: "/api/images/founder/founder.jpeg"
   },
 
   photos: [
-    "/images/gallery/photo1.jpg",
-    "/images/gallery/photo2.jpg",
-    "/images/gallery/photo3.jpg",
-    "/images/gallery/photo4.jpg",
-    "/images/gallery/photo5.jpg",
-    "/images/gallery/photo6.jpg",
-    "/images/gallery/photo7.jpg",
-    "/images/gallery/photo8.jpg",
-    "/images/gallery/photo9.jpg",
-    "/images/gallery/photo10.jpg",
-    "/images/gallery/photo11.jpg",
-    "/images/gallery/photo12.jpg",
-    "/images/gallery/photo4.jpg",
-    "/images/gallery/photo14.jpg",
-    "/images/gallery/photo15.jpg",
-    "/images/gallery/photo16.jpg",
-    "/images/gallery/tracabilite-hero.jpg",
-    "/images/gallery/qualite-hero.jpg",
+    "/api/images/gallery/photo1.jpg",
+    "/api/images/gallery/photo2.jpg",
+    "/api/images/gallery/photo3.jpg",
+    "/api/images/gallery/photo4.jpg",
+    "/api/images/gallery/photo5.jpg",
+    "/api/images/gallery/photo6.jpg",
+    "/api/images/gallery/photo7.jpg",
+    "/api/images/gallery/photo8.jpg",
+    "/api/images/gallery/photo9.jpg",
+    "/api/images/gallery/photo10.jpg",
+    "/api/images/gallery/photo11.jpg",
+    "/api/images/gallery/photo12.jpg",
+    "/api/images/gallery/photo4.jpg",
+    "/api/images/gallery/photo14.jpg",
+    "/api/images/gallery/photo15.jpg",
+    "/api/images/gallery/photo16.jpg",
+    "/api/images/gallery/tracabilite-hero.jpg",
+    "/api/images/gallery/qualite-hero.jpg",
     "https://customer-assets-jt897jd0.emergentagent.net/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/6c378fo5_481307583_574936232267794_7074522249175242484_n.jpg",
     "https://customer-assets-jt897jd0.emergentagent.net/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/gamsa24h_481215541_574936742267743_8233040145008398651_n.jpg",
     "https://customer-assets-jt897jd0.emergentagent.net/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/z2r11pgc_481006410_574933898934694_7962598872762105674_n.jpg",
@@ -985,16 +985,16 @@ export const siteData = {
   ],
 
   contact: {
-    heroImage: "/images/contact/contact-hero.jpg",
+    heroImage: "/api/images/contact/contact-hero.jpg",
     email: "theobeanscacao@gmail.com",
     phone: "+32 465 63 56 26",
     address: "Avenue Louise 421, 1050 Ixelles (Bruxelles) Belgique",
     facebook: "www.facebook.com/theobeanstobar",
     images: [
-      "/images/contact/contact1.jpeg",
-      "/images/contact/contact2.jpeg",
-      "/images/contact/contact3.jpeg",
-      "/images/contact/contact4.jpeg"
+      "/api/images/contact/contact1.jpeg",
+      "/api/images/contact/contact2.jpeg",
+      "/api/images/contact/contact3.jpeg",
+      "/api/images/contact/contact4.jpeg"
     ]
   }
 };

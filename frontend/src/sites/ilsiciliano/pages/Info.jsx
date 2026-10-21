@@ -167,7 +167,7 @@ const Info = () => {
           <div className="animate-slide-in-right">
             <div className="relative h-full min-h-[500px] rounded-lg overflow-hidden border border-gold/20 group">
               <img
-                src="/images/ilsiciliano/about/restaurant-interior.jpg"
+                src="/api/images/ilsiciliano/about/restaurant-interior.jpg"
                 alt="Il Siciliano — Restaurante"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -274,17 +274,17 @@ const Info = () => {
         {/* Images */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
-            src="/images/ilsiciliano/gallery/gallery-11.jpg"
+            src="/api/images/ilsiciliano/gallery/gallery-11.jpg"
             alt="La Trinacria - símbolo siciliano"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/images/ilsiciliano/gallery/gallery-12.jpg"
+            src="/api/images/ilsiciliano/gallery/gallery-12.jpg"
             alt="Nuestra bodega"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/images/ilsiciliano/gallery/gallery-13.jpg"
+            src="/api/images/ilsiciliano/gallery/gallery-13.jpg"
             alt="Ambiente del restaurante"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />

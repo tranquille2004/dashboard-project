@@ -17,7 +17,7 @@ const GroupMenu = () => {
       <Hero
         title={t.title}
         subtitle={t.subtitle}
-        image={IMG("/images/ascoli/gallery/img-5714_1_orig.jpg")}
+        image={IMG("/api/images/ascoli/gallery/img-5714_1_orig.jpg")}
       />
 
       <section className="py-16 bg-[#2a2a2a]">

@@ -1,7 +1,7 @@
 import React from 'react';
 import { Construction, Instagram, Facebook, MessageCircle, Mail } from 'lucide-react';
 
-const InConstruction = ({ siteName = "Hacienda Turística San Francisco", logo = "/images/sanfrancisco/logo/sanfrancisco-logo.png" }) => {
+const InConstruction = ({ siteName = "Hacienda Turística San Francisco", logo = "/api/images/sanfrancisco/logo/sanfrancisco-logo.png" }) => {
   return (
     <div className="min-h-screen flex items-center justify-center p-6" style={{ backgroundColor: '#0d0d0d', color: '#F5E6CA' }}>
       <div className="max-w-2xl w-full text-center">

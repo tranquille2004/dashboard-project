@@ -39,7 +39,7 @@ const Footer = () => {
         {/* Logo Header */}
         <div className="flex justify-center mb-10">
           <img
-            src="/images/ilsiciliano/logo/ilsiciliano-logo.png"
+            src="/api/images/ilsiciliano/logo/ilsiciliano-logo.png"
             alt="Il Siciliano - Trattoria Pizzería"
             className="h-32 md:h-40 w-auto"
           />
@@ -147,7 +147,7 @@ const Footer = () => {
           {/* Webmaster Contact */}
           <div className="mt-6 pt-4 border-t border-gold/5 flex items-center justify-center gap-3 text-xs opacity-70 hover:opacity-100 transition-opacity flex-wrap">
             <img 
-              src="/images/fworksbuilders-logo.png" 
+              src="/api/images/fworksbuilders-logo.png" 
               alt="fworksbuilders logo" 
               className="h-8 w-auto"
             />

@@ -162,7 +162,7 @@ const getPath = (path) => {
 // SEO Configuration for La Bottega
 const SEO_CONFIG = {
   siteName: 'La Bottega Italiana Herent',
-  defaultImage: '/images/bottega/gallery/bottega-exterior.jpg',
+  defaultImage: '/api/images/bottega/gallery/bottega-exterior.jpg',
   baseUrl: 'https://labottegaherent.be',
   pages: {
     home: {
@@ -223,7 +223,7 @@ function Footer() {
           
           {/* Webmaster Contact */}
           <div className="flex items-center justify-center gap-2 text-xs text-gray-500 flex-wrap">
-            <img src="/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
+            <img src="/api/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
             <span>Webmaster:</span>
             <a
               href="https://www.fworksbuilders.com"
@@ -285,7 +285,7 @@ function Navigation({ activeSection, scrollToSection }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <Link to={getPath('/')} className="flex items-center space-x-2">
-            <img src="/images/logo.jpg" alt="La Bottega Italiana" className="h-10 w-auto" />
+            <img src="/api/images/logo.jpg" alt="La Bottega Italiana" className="h-10 w-auto" />
             <div className="hidden sm:block">
               <h1 className="text-lg font-bold text-gray-900">La Bottega Italiana</h1>
               <p className="text-xs text-gray-600">Herent</p>
@@ -423,7 +423,7 @@ function HomePage({ siteConfig }) {
       {/* Hero Section */}
       <section id="home" className="relative h-screen flex items-center justify-center">
         <div className="absolute inset-0 z-0">
-          <img src="/images/gallery1.jpg" alt="Restaurant Interior" className="w-full h-full object-cover" />
+          <img src="/api/images/gallery1.jpg" alt="Restaurant Interior" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="relative z-10 text-center text-white px-4">
@@ -454,7 +454,7 @@ function HomePage({ siteConfig }) {
           {/* Features Grid */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
+              <img src="/api/images/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <ChefHat className="w-12 h-12 text-[#7D3C32]" />
@@ -465,7 +465,7 @@ function HomePage({ siteConfig }) {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
+              <img src="/api/images/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Utensils className="w-12 h-12 text-[#7D3C32]" />
@@ -476,7 +476,7 @@ function HomePage({ siteConfig }) {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
+              <img src="/api/images/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Wine className="w-12 h-12 text-[#7D3C32]" />
@@ -684,7 +684,7 @@ function HomePage({ siteConfig }) {
             
             {/* Webmaster Contact */}
             <div className="flex items-center justify-center gap-2 text-xs text-gray-500 flex-wrap">
-              <img src="/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
+              <img src="/api/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
               <span>Webmaster:</span>
               <a
                 href="https://www.fworksbuilders.com"
@@ -809,7 +809,7 @@ function KaartPage() {
               <button 
                 onClick={() => {
                   const link = document.createElement('a');
-                  link.href = '/images/bottega/kaart-bottega.pdf';
+                  link.href = '/api/images/bottega/kaart-bottega.pdf';
                   link.download = 'La-Bottega-Kaart.pdf';
                   document.body.appendChild(link);
                   link.click();
@@ -826,7 +826,7 @@ function KaartPage() {
           {/* PDF Viewer - Gecentreerd */}
           <div className="bg-white rounded-lg shadow-xl overflow-hidden mb-6 mx-auto" style={{ maxWidth: '900px' }}>
             <iframe
-              src="/images/bottega/kaart-bottega.pdf"
+              src="/api/images/bottega/kaart-bottega.pdf"
               className="w-full"
               style={{ height: '1200px', border: 'none' }}
               title="La Bottega Kaart"
@@ -838,7 +838,7 @@ function KaartPage() {
                 <button 
                   onClick={() => {
                     const link = document.createElement('a');
-                    link.href = '/images/bottega/kaart-bottega.pdf';
+                    link.href = '/api/images/bottega/kaart-bottega.pdf';
                     link.download = 'La-Bottega-Kaart.pdf';
                     document.body.appendChild(link);
                     link.click();
@@ -939,7 +939,7 @@ function GroepmenusPage() {
               <button 
                 onClick={() => {
                   const link = document.createElement('a');
-                  link.href = '/images/bottega/groepmenus-bottega.pdf';
+                  link.href = '/api/images/bottega/groepmenus-bottega.pdf';
                   link.download = 'La-Bottega-Groepmenus.pdf';
                   document.body.appendChild(link);
                   link.click();
@@ -1051,32 +1051,32 @@ function GaleriePage() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const images = [
-    "/images/gallery5.jpg",
-    "/images/gallery6.jpg",
-    "/images/gallery1.jpg",
-    "/images/new-photo1.jpg",
-    "/images/new-photo2.jpg",
-    "/images/new-photo3.jpg",
-    "/images/new-photo4.jpg",
-    "/images/new-photo5.jpg",
-    "/images/new-photo6.jpg",
-    "/images/new-photo7.jpg",
-    "/images/new-photo8.jpg",
-    "/images/new-photo9.jpg",
-    "/images/new-photo10.jpg",
-    "/images/new-photo11.webp",
-    "/images/new-photo12.webp",
-    "/images/new-photo13.webp",
-    "/images/new-photo14.webp",
-    "/images/new-photo15.webp",
-    "/images/new-photo16.webp",
-    "/images/new-photo17.jpg",
-    "/images/new-photo18.jpg",
-    "/images/new-photo19.jpg",
-    "/images/new-photo20.jpg",
-    "/images/new-photo21.jpg",
-    "/images/new-photo22.jpg",
-    "/images/new-photo23.jpg",
+    "/api/images/gallery5.jpg",
+    "/api/images/gallery6.jpg",
+    "/api/images/gallery1.jpg",
+    "/api/images/new-photo1.jpg",
+    "/api/images/new-photo2.jpg",
+    "/api/images/new-photo3.jpg",
+    "/api/images/new-photo4.jpg",
+    "/api/images/new-photo5.jpg",
+    "/api/images/new-photo6.jpg",
+    "/api/images/new-photo7.jpg",
+    "/api/images/new-photo8.jpg",
+    "/api/images/new-photo9.jpg",
+    "/api/images/new-photo10.jpg",
+    "/api/images/new-photo11.webp",
+    "/api/images/new-photo12.webp",
+    "/api/images/new-photo13.webp",
+    "/api/images/new-photo14.webp",
+    "/api/images/new-photo15.webp",
+    "/api/images/new-photo16.webp",
+    "/api/images/new-photo17.jpg",
+    "/api/images/new-photo18.jpg",
+    "/api/images/new-photo19.jpg",
+    "/api/images/new-photo20.jpg",
+    "/api/images/new-photo21.jpg",
+    "/api/images/new-photo22.jpg",
+    "/api/images/new-photo23.jpg",
   ];
 
   const openLightbox = (index) => {
@@ -1389,7 +1389,7 @@ function OverOnsPage({ siteConfig }) {
           {/* Features Grid */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
+              <img src="/api/images/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <ChefHat className="w-12 h-12 text-[#7D3C32]" />
@@ -1400,7 +1400,7 @@ function OverOnsPage({ siteConfig }) {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
+              <img src="/api/images/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Utensils className="w-12 h-12 text-[#7D3C32]" />
@@ -1411,7 +1411,7 @@ function OverOnsPage({ siteConfig }) {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/images/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
+              <img src="/api/images/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Wine className="w-12 h-12 text-[#7D3C32]" />

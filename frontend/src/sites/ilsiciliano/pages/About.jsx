@@ -3,7 +3,7 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 import { ChefHat, Users, Heart, X } from 'lucide-react';
 
-const EMANUELE_PHOTO = '/images/ilsiciliano/about/emanuele.jpg';
+const EMANUELE_PHOTO = '/api/images/ilsiciliano/about/emanuele.jpg';
 const TEAM_PHOTOS = [
   'https://customer-assets.emergentagent.com/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/p9nw2wv6_4.jpeg',
   'https://customer-assets.emergentagent.com/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/842243yx_3ok.jpeg',

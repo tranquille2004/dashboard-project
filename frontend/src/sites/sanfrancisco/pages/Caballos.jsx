@@ -62,7 +62,7 @@ const Caballos = () => {
       {/* Hero with background image */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/images/sanfrancisco/gallery/gallery-08.jpg" alt="Caballos" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
+          <img src="/api/images/sanfrancisco/gallery/gallery-08.jpg" alt="Caballos" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -78,7 +78,7 @@ const Caballos = () => {
         <div className="grid md:grid-cols-3 gap-8 mb-12">
           {experiences.map((exp, idx) => (
             <div key={idx} className="hover-lift bg-gradient-to-br from-gray-900 to-black rounded-lg border border-gold/20 overflow-hidden">
-              <img src={`/images/sanfrancisco/gallery/${exp.img}`} alt={exp.title[language]} className="w-full h-56 object-cover" loading="lazy" decoding="async" />
+              <img src={`/api/images/sanfrancisco/gallery/${exp.img}`} alt={exp.title[language]} className="w-full h-56 object-cover" loading="lazy" decoding="async" />
               <div className="p-6">
                 <h3 className="text-2xl font-bold text-gold mb-3">{exp.title[language]}</h3>
                 <p className="text-cream/80 mb-4 leading-relaxed" style={{color:'rgba(245,230,202,0.8)'}}>{exp.desc[language]}</p>

@@ -44,7 +44,7 @@ const usePageTracking = () => {
 
 const SEO_CONFIG = {
   siteName: "Hacienda Turística San Francisco",
-  defaultImage: '/images/sanfrancisco/logo/sanfrancisco-logo.png',
+  defaultImage: '/api/images/sanfrancisco/logo/sanfrancisco-logo.png',
   baseUrl: 'https://sanfrancisco-haciendaturistica.com',
   title: "Hacienda Turística San Francisco | Cabalgatas, Naturaleza, Cabañas — Santo Domingo, Ecuador",
   description: "Hacienda Turística San Francisco — Vive la experiencia campestre en familia. Cabalgatas, aventura, cabañas, restaurante, eventos. Vía a Quinindé Km 22, Santo Domingo, Ecuador.",

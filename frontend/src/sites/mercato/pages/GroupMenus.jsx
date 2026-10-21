@@ -149,7 +149,7 @@ const GroupMenus = () => {
           {/* PDF Download - Duidelijke knop */}
           <div className="mt-6">
             <a
-              href="/images/mercato/groepmenus-mercato.pdf"
+              href="/api/images/mercato/groepmenus-mercato.pdf"
               download="groepmenus-mercato.pdf"
               target="_blank"
               rel="noopener noreferrer"

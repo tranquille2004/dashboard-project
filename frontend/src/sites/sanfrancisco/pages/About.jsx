@@ -40,7 +40,7 @@ const About = () => {
 
         {/* Hero image + Story */}
         <div className="grid md:grid-cols-2 gap-12 mb-20 items-center">
-          <img src="/images/sanfrancisco/gallery/gallery-01.jpg" alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
+          <img src="/api/images/sanfrancisco/gallery/gallery-01.jpg" alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
           <div className="space-y-6 leading-relaxed text-cream/90 text-lg" style={{color:'#F5E6CA'}}>
             <p>{story[language]}</p>
           </div>
@@ -54,7 +54,7 @@ const About = () => {
             <p className="text-cream/80 text-lg max-w-2xl mx-auto" style={{color:'rgba(245,230,202,0.8)'}}>{labels.catalogDesc[language]}</p>
           </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
-            <a href="/images/sanfrancisco/pdf/catalogo-sanfrancisco.pdf" download="Catalogo-San-Francisco.pdf"
+            <a href="/api/images/sanfrancisco/pdf/catalogo-sanfrancisco.pdf" download="Catalogo-San-Francisco.pdf"
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gold text-black font-bold rounded-lg hover:bg-gold/90 transition-all duration-300 transform hover:scale-105 shadow-lg">
               <Download size={20} />
               {labels.download[language]}
@@ -64,7 +64,7 @@ const About = () => {
           {/* Embedded PDF preview */}
           <div className="relative w-full bg-black rounded-lg overflow-hidden border border-gold/20" style={{ paddingBottom: '141%' /* A4 ratio */ }}>
             <iframe
-              src="/images/sanfrancisco/pdf/catalogo-sanfrancisco.pdf#view=FitH"
+              src="/api/images/sanfrancisco/pdf/catalogo-sanfrancisco.pdf#view=FitH"
               title="Catálogo Hacienda San Francisco"
               className="absolute inset-0 w-full h-full"
               style={{ border: 0 }}

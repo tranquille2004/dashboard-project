@@ -163,7 +163,7 @@ const BambinoBox = () => {
             {t.badge[language]}
           </span>
           <img
-            src="/images/ilsiciliano/bambino/bambino-logo.png"
+            src="/api/images/ilsiciliano/bambino/bambino-logo.png"
             alt="Bambino Box"
             className="w-full max-w-md mx-auto mb-6 drop-shadow-2xl"
             data-testid="bambino-hero-logo"
@@ -176,8 +176,8 @@ const BambinoBox = () => {
         <div className="relative rounded-2xl overflow-hidden border-2 border-gold/40 shadow-[0_20px_50px_rgba(178,34,34,0.3)] bg-black mb-12">
           <video
             ref={introRef}
-            src="/images/ilsiciliano/bambino/video/intro-emanuele.mp4"
-            poster="/images/ilsiciliano/bambino/intro-thumb.jpg"
+            src="/api/images/ilsiciliano/bambino/video/intro-emanuele.mp4"
+            poster="/api/images/ilsiciliano/bambino/intro-thumb.jpg"
             className="w-full h-auto block"
             playsInline
             autoPlay
@@ -195,7 +195,7 @@ const BambinoBox = () => {
             <div className="relative">
               <div className="absolute inset-0 bg-gradient-radial from-gold/20 via-transparent to-transparent blur-3xl" />
               <img
-                src="/images/ilsiciliano/bambino/chef-bambino-1.png"
+                src="/api/images/ilsiciliano/bambino/chef-bambino-1.png"
                 alt="Chef Il Siciliano"
                 className="relative w-full max-w-xs lg:max-w-sm drop-shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
                 data-testid="bambino-chef-img"
@@ -222,7 +222,7 @@ const BambinoBox = () => {
             >
               <div className="bg-white p-4 md:p-5 rounded-2xl shadow-[0_20px_50px_rgba(212,175,55,0.25)] transition-all duration-300 group-hover:scale-105 group-hover:shadow-[0_25px_60px_rgba(212,175,55,0.4)]">
                 <img
-                  src="/images/ilsiciliano/bambino/qr-bambino-subscribe.png"
+                  src="/api/images/ilsiciliano/bambino/qr-bambino-subscribe.png"
                   alt="QR Code Bambino Box"
                   className="w-40 h-40 md:w-48 md:h-48 block"
                 />
@@ -240,8 +240,8 @@ const BambinoBox = () => {
           <div className="relative rounded-2xl overflow-hidden border-2 border-gold/30 shadow-[0_15px_40px_rgba(178,34,34,0.2)] bg-black w-full max-w-sm mx-auto">
             <video
               ref={videoRef}
-              src="/images/ilsiciliano/bambino/video/bambino-video.mp4#t=0.5"
-              poster="/images/ilsiciliano/bambino/bambino-thumb.jpg"
+              src="/api/images/ilsiciliano/bambino/video/bambino-video.mp4#t=0.5"
+              poster="/api/images/ilsiciliano/bambino/bambino-thumb.jpg"
               className="w-full h-auto block"
               playsInline
               controls
@@ -302,7 +302,7 @@ const BambinoBox = () => {
             </div>
             <div className="flex justify-center">
               <img
-                src="/images/ilsiciliano/bambino/club-bambino-card.png"
+                src="/api/images/ilsiciliano/bambino/club-bambino-card.png"
                 alt="Club Bambino - Tarjeta de Beneficios"
                 className="w-full max-w-lg rounded-2xl shadow-[0_25px_60px_rgba(0,0,0,0.6)]"
                 data-testid="bambino-club-card"

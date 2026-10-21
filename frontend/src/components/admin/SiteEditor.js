@@ -927,7 +927,7 @@ const SiteEditor = () => {
                             src={img.url.startsWith('/') ? img.url : img.url}
                             alt={img.alt_text || 'Gallery'}
                             className="w-full h-32 object-cover rounded-lg"
-                            onError={(e) => { e.target.src = '/images/placeholder.jpg'; }}
+                            onError={(e) => { e.target.src = '/api/images/placeholder.jpg'; }}
                           />
                           <button
                             onClick={() => deleteGalleryImage(img.image_id)}

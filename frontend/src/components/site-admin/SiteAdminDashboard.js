@@ -144,13 +144,13 @@ const SiteAdminDashboard = () => {
   // Site-specific theme (logo + colors) so the dashboard never shows the wrong branding
   const SITE_THEMES = {
     hoteldelpacifico: {
-      logo: '/images/hoteldelpacifico/hotel-logo.png',
+      logo: '/api/images/hoteldelpacifico/hotel-logo.png',
       headerBg: 'from-emerald-800 to-emerald-900',
       accent: 'emerald',
       bg: 'from-slate-50 to-emerald-50/30',
     },
     ilsiciliano: {
-      logo: '/images/ilsiciliano/logo/ilsiciliano-logo.png',
+      logo: '/api/images/ilsiciliano/logo/ilsiciliano-logo.png',
       headerBg: 'from-black to-gray-900',
       accent: 'red',
       bg: 'from-slate-50 to-amber-50/30',

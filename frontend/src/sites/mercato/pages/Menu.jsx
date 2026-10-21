@@ -68,17 +68,17 @@ const Menu = () => {
         {/* Feature Images - Smaller below PDF */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
-            src="/images/mercato/menu/aperol.webp"
+            src="/api/images/mercato/menu/aperol.webp"
             alt="Aperol Spritz"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/images/mercato/menu/pizza.jpg"
+            src="/api/images/mercato/menu/pizza.jpg"
             alt="Pizza"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/images/mercato/menu/dish1.jpg"
+            src="/api/images/mercato/menu/dish1.jpg"
             alt="Restaurant"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />

@@ -12,7 +12,7 @@ const Tracabilite = () => {
       <section 
         className="relative bg-cover bg-center py-32 md:py-40 px-4"
         style={{
-          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/images/gallery/tracabilite-hero.jpg')})`,
+          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/api/images/gallery/tracabilite-hero.jpg')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -60,7 +60,7 @@ const Tracabilite = () => {
           {/* Visual Element */}
           <div className="mt-12 rounded-lg overflow-hidden shadow-xl">
             <img
-              src={IMG("/images/gallery/photo14.jpg")}
+              src={IMG("/api/images/gallery/photo14.jpg")}
               alt="Cacao traceability"
               className="w-full h-96 object-cover"
               loading="lazy" style={{ opacity: 1 }}

@@ -11,7 +11,7 @@ const Varietes = () => {
       <section 
         className="relative bg-cover bg-center py-32 md:py-40 px-4 overflow-hidden"
         style={{
-          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/images/gallery/photo13.jpg')})`,
+          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/api/images/gallery/photo13.jpg')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -129,9 +129,9 @@ const Varietes = () => {
 
           {/* Image Gallery */}
           <div className="grid md:grid-cols-3 gap-4 mt-12">
-            <img src={IMG("/images/gallery/photo8.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
-            <img src={IMG("/images/gallery/photo9.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
-            <img src={IMG("/images/gallery/photo13.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
+            <img src={IMG("/api/images/gallery/photo8.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
+            <img src={IMG("/api/images/gallery/photo9.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
+            <img src={IMG("/api/images/gallery/photo13.jpg")} alt="Cacao" className="w-full h-48 object-cover rounded-lg shadow-md" loading="lazy" style={{ opacity: 1 }} />
           </div>
         </div>
       </section>

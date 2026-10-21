@@ -500,25 +500,25 @@ export const ADDRESS = 'Excelsiorlaan 36-38, 1930 Zaventem';
 export const VAT = 'BE 0793.291.833';
 
 // Photo catalog (113 unique photos)
-export const PHOTOS = Array.from({ length: 113 }, (_, i) => `/images/rccb/photos/photo-${String(i + 1).padStart(2, '0')}.jpg`);
+export const PHOTOS = Array.from({ length: 113 }, (_, i) => `/api/images/rccb/photos/photo-${String(i + 1).padStart(2, '0')}.jpg`);
 
 // Partner logos
 export const PARTNERS = [
-  { name: 'Carrefour', src: '/images/rccb/partners/carrefour.png' },
-  { name: 'Delhaize', src: '/images/rccb/partners/delhaize.png' },
-  { name: 'Decathlon', src: '/images/rccb/partners/decathlon.png' },
-  { name: 'MediaMarkt', src: '/images/rccb/partners/mediamarkt.png' },
-  { name: 'GlaxoSmithKline', src: '/images/rccb/partners/glaxosmithkline.png' },
-  { name: 'Sodexo', src: '/images/rccb/partners/sodexo.png' },
-  { name: 'Optical Center', src: '/images/rccb/partners/opticalcenter.png' },
-  { name: 'Poltrone & Sofà', src: '/images/rccb/partners/poltronesofa.png' },
-  { name: 'Pairi Daiza', src: '/images/rccb/partners/paizadaiza.png' },
-  { name: 'EPFC', src: '/images/rccb/partners/epfc.png' },
-  { name: 'La Caserne', src: '/images/rccb/partners/caserne.png' }
+  { name: 'Carrefour', src: '/api/images/rccb/partners/carrefour.png' },
+  { name: 'Delhaize', src: '/api/images/rccb/partners/delhaize.png' },
+  { name: 'Decathlon', src: '/api/images/rccb/partners/decathlon.png' },
+  { name: 'MediaMarkt', src: '/api/images/rccb/partners/mediamarkt.png' },
+  { name: 'GlaxoSmithKline', src: '/api/images/rccb/partners/glaxosmithkline.png' },
+  { name: 'Sodexo', src: '/api/images/rccb/partners/sodexo.png' },
+  { name: 'Optical Center', src: '/api/images/rccb/partners/opticalcenter.png' },
+  { name: 'Poltrone & Sofà', src: '/api/images/rccb/partners/poltronesofa.png' },
+  { name: 'Pairi Daiza', src: '/api/images/rccb/partners/paizadaiza.png' },
+  { name: 'EPFC', src: '/api/images/rccb/partners/epfc.png' },
+  { name: 'La Caserne', src: '/api/images/rccb/partners/caserne.png' }
 ];
 
 // Video compilation for hero (two distinct stable segments from the same source)
 export const VIDEOS = [
-  '/images/rccb/hero-1.mp4',
-  '/images/rccb/hero-2.mp4'
+  '/api/images/rccb/hero-1.mp4',
+  '/api/images/rccb/hero-2.mp4'
 ];

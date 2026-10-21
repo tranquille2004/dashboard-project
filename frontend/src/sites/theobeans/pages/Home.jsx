@@ -17,10 +17,10 @@ const Home = () => {
   ];
 
   const previewImages = [
-    '/images/gallery/photo1.jpg',
-    '/images/gallery/photo3.jpg',
-    '/images/gallery/photo5.jpg',
-    '/images/gallery/photo7.jpg',
+    '/api/images/gallery/photo1.jpg',
+    '/api/images/gallery/photo3.jpg',
+    '/api/images/gallery/photo5.jpg',
+    '/api/images/gallery/photo7.jpg',
   ];
 
   return (
@@ -141,7 +141,7 @@ const Home = () => {
               </p>
               <div className="mt-10 pt-8 border-t border-[#D4A574]/40">
                 <img
-                  src={IMG('/images/contact/contact-hero.jpg')}
+                  src={IMG('/api/images/contact/contact-hero.jpg')}
                   alt="Theo Beans Official Logo"
                   className="h-40 md:h-48 w-auto opacity-95"
                 />
@@ -241,7 +241,7 @@ const Home = () => {
       <section className="relative py-24 px-6 overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${IMG('/images/gallery/photo10.jpg')})` }}
+          style={{ backgroundImage: `url(${IMG('/api/images/gallery/photo10.jpg')})` }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#3E2723]/95 via-[#3E2723]/85 to-[#6D4C41]/80" />
 

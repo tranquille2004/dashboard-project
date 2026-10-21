@@ -12,7 +12,7 @@ const Objectif = () => {
       <section 
         className="relative bg-cover bg-center py-32 md:py-40 px-4"
         style={{
-          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/images/gallery/photo6.jpg')})`,
+          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/api/images/gallery/photo6.jpg')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}

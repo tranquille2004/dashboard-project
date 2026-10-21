@@ -64,7 +64,7 @@ const Footer = () => {
             </a>
             <div className="mt-6">
               <img 
-                src="/images/mercato/logo/mercato-logo.jpg" 
+                src="/api/images/mercato/logo/mercato-logo.jpg" 
                 alt="Mercato Logo" 
                 className="h-20 w-auto opacity-80"
                 loading="lazy"
@@ -80,7 +80,7 @@ const Footer = () => {
           {/* Webmaster Contact */}
           <div className="mt-6 pt-4 border-t border-gold/5 flex items-center justify-center gap-3 text-xs opacity-70 hover:opacity-100 transition-opacity flex-wrap">
             <img 
-              src="/images/fworksbuilders-logo.png" 
+              src="/api/images/fworksbuilders-logo.png" 
               alt="fworksbuilders logo" 
               className="h-8 w-auto"
             />

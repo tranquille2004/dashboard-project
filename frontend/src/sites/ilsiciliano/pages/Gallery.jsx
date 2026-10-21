@@ -7,7 +7,7 @@ const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 const FALLBACK_IMAGES = Array.from({ length: 26 }, (_, i) => {
   const num = (i + 1).toString().padStart(2, '0');
-  return `/images/ilsiciliano/gallery/gallery-${num}.jpg`;
+  return `/api/images/ilsiciliano/gallery/gallery-${num}.jpg`;
 });
 
 const Gallery = () => {
