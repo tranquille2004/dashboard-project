@@ -4,6 +4,7 @@ import { siteData } from '../data/mock';
 import { useLanguage } from '../context/LanguageContext';
 import SEO from '@/components/SEO';
 import { IMG } from '@/utils/imageHelper';
+import HeroMedia from '../components/HeroMedia';
 import { Leaf, Sprout, Award, MapPin, ArrowRight, ChevronDown } from 'lucide-react';
 
 const Home = () => {
@@ -37,13 +38,7 @@ const Home = () => {
 
       {/* HERO — full-screen with cacao imagery and dark warm gradient */}
       <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
-        {/* Background image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{
-            backgroundImage: `url('https://customer-assets-jt897jd0.emergentagent.net/job_d9bb699b-4a81-4d6f-b624-bd86a4a2f156/artifacts/bhj6fxyw_466079765_494532916974793_4236688815685442536_n.jpg')`,
-          }}
-        />
+        <HeroMedia />
         {/* Warm cacao gradient overlay */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#2B1810]/70 via-[#3E2723]/60 to-[#1F0F09]/85" />
         {/* Subtle texture */}
@@ -88,28 +83,6 @@ const Home = () => {
         {/* Scroll indicator */}
         <div className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 z-10 animate-bounce pointer-events-none">
           <ChevronDown className="text-[#F5E6D3]/70 w-6 h-6" />
-        </div>
-      </section>
-
-      {/* PLANTATION VIDEO */}
-      <section className="py-20 md:py-28 px-6 bg-[#2B1810] relative overflow-hidden" data-testid="plantation-video-section">
-        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
-          <div className="relative max-w-[260px] md:max-w-[300px] mx-auto w-full">
-            <div className="absolute -top-4 -left-4 w-full h-full border-2 border-[#D4A574]/60 rounded-sm" />
-            <video
-              src="/api/img/theobeans/video/plantage.mp4"
-              poster="/api/img/theobeans/video/plantage-poster.jpg"
-              autoPlay muted loop playsInline preload="auto"
-              className="relative w-full aspect-[9/16] object-cover rounded-sm shadow-2xl"
-              data-testid="plantation-video"
-            />
-          </div>
-          <div>
-            <p className="text-[#D4A574] text-xs tracking-[0.4em] uppercase mb-3 font-medium">{t.home.plantationLabel}</p>
-            <h2 className="text-3xl md:text-4xl font-light text-[#F5E6D3] leading-tight" data-testid="plantation-title">{t.home.plantationTitle}</h2>
-            <div className="w-16 h-[2px] bg-[#D4A574] mt-6 mb-8" />
-            <p className="text-[#F5E6D3]/85 leading-loose text-base md:text-lg">{t.home.plantationText}</p>
-          </div>
         </div>
       </section>
 
