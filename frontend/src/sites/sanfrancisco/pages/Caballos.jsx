@@ -20,7 +20,7 @@ const Caballos = () => {
 
   const experiences = [
     {
-      img: 'gallery-05.jpg',
+      img: 'caballos-paseo.jpg',
       title: { es:'Paseo a Caballo (15 min)', en:'Horse Ride (15 min)', fr:'Balade à Cheval (15 min)', it:'Passeggiata a Cavallo (15 min)', de:'Reittour (15 Min)' },
       desc: {
         es:'Recorre senderos tranquilos en una experiencia segura y guiada. Perfecto para todas las edades y niveles.',
