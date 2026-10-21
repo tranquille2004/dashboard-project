@@ -35,3 +35,8 @@ albertopantoja, hoteldelpacifico, ilsiciliano, sanfrancisco, **rccb** (added 202
 
 ## Credentials
 See `/app/memory/test_credentials.md`
+
+## 2026-06 Update
+- SF Caballos: "Paseo en Carroza" photo replaced with user photo (caballos-carroza.jpg, uploaded to Object Storage). Waiting for 2 more photos (Paseo a Caballo, Sesión de Fotos). Hero unchanged.
+- Fixed backend lint (insert_one copies, bare except).
+- Pending P1: dynamic opening hours Cantina/Mercato/Ascoli.

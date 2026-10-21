@@ -465,7 +465,7 @@ async def check_reservation_activity():
                             dt = datetime.fromisoformat(last_time.replace("Z", "+00:00"))
                             formatted_time = dt.strftime("%d-%m-%Y %H:%M")
                             alert_msg = f"Geen reservaties sinds {formatted_time}. Meer dan 2 uur geleden."
-                        except:
+                        except Exception:
                             alert_msg = f"Geen reservaties sinds {last_time}. Meer dan 2 uur geleden."
                     else:
                         alert_msg = "Nog geen reservaties geregistreerd (confirmation page niet bezocht)"
@@ -1148,13 +1148,13 @@ async def create_site(request: Request, user: User = Depends(get_current_user)):
     site_dict = site.model_dump()
     site_dict["created_at"] = site_dict["created_at"].isoformat()
     site_dict["updated_at"] = site_dict["updated_at"].isoformat()
-    await db.sites.insert_one(site_dict)
+    await db.sites.insert_one(site_dict.copy())
     
     # Create default config
     config = SiteConfig(site_id=site.site_id)
     config_dict = config.model_dump()
     config_dict["updated_at"] = config_dict["updated_at"].isoformat()
-    await db.site_configs.insert_one(config_dict)
+    await db.site_configs.insert_one(config_dict.copy())
     
     return site_dict
 
@@ -1195,7 +1195,7 @@ async def get_site_config(site_id: str, user: User = Depends(get_current_user)):
         config = SiteConfig(site_id=site_id)
         config_dict = config.model_dump()
         config_dict["updated_at"] = config_dict["updated_at"].isoformat()
-        await db.site_configs.insert_one(config_dict)
+        await db.site_configs.insert_one(config_dict.copy())
         return config_dict
     return config
 
@@ -1223,7 +1223,7 @@ async def create_menu_item(site_id: str, request: Request, user: User = Depends(
     item = MenuItem(**body)
     item_dict = item.model_dump()
     item_dict["created_at"] = item_dict["created_at"].isoformat()
-    await db.menu_items.insert_one(item_dict)
+    await db.menu_items.insert_one(item_dict.copy())
     return item_dict
 
 @admin_router.put("/sites/{site_id}/menu/{item_id}")
@@ -1255,7 +1255,7 @@ async def create_group_menu(site_id: str, request: Request, user: User = Depends
     menu = GroupMenu(**body)
     menu_dict = menu.model_dump()
     menu_dict["created_at"] = menu_dict["created_at"].isoformat()
-    await db.group_menus.insert_one(menu_dict)
+    await db.group_menus.insert_one(menu_dict.copy())
     return menu_dict
 
 @admin_router.put("/sites/{site_id}/group-menus/{menu_id}")
@@ -1287,7 +1287,7 @@ async def create_gallery_image(site_id: str, request: Request, user: User = Depe
     image = GalleryImage(**body)
     image_dict = image.model_dump()
     image_dict["created_at"] = image_dict["created_at"].isoformat()
-    await db.gallery_images.insert_one(image_dict)
+    await db.gallery_images.insert_one(image_dict.copy())
     return image_dict
 
 @admin_router.delete("/sites/{site_id}/gallery/{image_id}")
@@ -1334,7 +1334,7 @@ async def create_site_admin(site_id: str, request: Request, user: User = Depends
     )
     admin_dict = admin.model_dump()
     admin_dict["created_at"] = admin_dict["created_at"].isoformat()
-    await db.site_admins.insert_one(admin_dict)
+    await db.site_admins.insert_one(admin_dict.copy())
     
     # Remove password_hash from response
     del admin_dict["password_hash"]
@@ -1618,7 +1618,7 @@ async def create_own_menu_item(request: Request, admin: dict = Depends(get_curre
     item = MenuItem(**body)
     item_dict = item.model_dump()
     item_dict["created_at"] = item_dict["created_at"].isoformat()
-    await db.menu_items.insert_one(item_dict)
+    await db.menu_items.insert_one(item_dict.copy())
     return item_dict
 
 @site_admin_router.put("/menu/{item_id}")
@@ -1678,7 +1678,7 @@ async def add_own_gallery_image(request: Request, admin: dict = Depends(get_curr
     image = GalleryImage(**body)
     image_dict = image.model_dump()
     image_dict["created_at"] = image_dict["created_at"].isoformat()
-    await db.gallery_images.insert_one(image_dict)
+    await db.gallery_images.insert_one(image_dict.copy())
     return image_dict
 
 @site_admin_router.delete("/gallery/{image_id}")
@@ -4364,7 +4364,7 @@ async def seed_sites_on_startup():
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
         }
-        await db.site_admins.insert_one(admin_dict)
+        await db.site_admins.insert_one(admin_dict.copy())
         logger.info("Auto-seeded hotel admin: admin@hoteldelpacifico.net")
     else:
         await db.site_admins.update_one(
@@ -4417,7 +4417,7 @@ async def seed_sites_on_startup():
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
         }
-        await db.site_admins.insert_one(admin_dict)
+        await db.site_admins.insert_one(admin_dict.copy())
         logger.info("Auto-seeded San Francisco admin: admin@sanfrancisco-haciendaturistica.com")
     else:
         await db.site_admins.update_one(
@@ -4440,7 +4440,7 @@ async def seed_sites_on_startup():
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
         }
-        await db.site_admins.insert_one(admin_dict)
+        await db.site_admins.insert_one(admin_dict.copy())
         logger.info("Auto-seeded Il Siciliano admin: admin@ilsiciliano-santodomingo.com")
     else:
         await db.site_admins.update_one(

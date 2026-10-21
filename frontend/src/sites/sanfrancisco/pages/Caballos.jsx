@@ -32,7 +32,7 @@ const Caballos = () => {
       price: '$25 / persona'
     },
     {
-      img: 'gallery-06.jpg',
+      img: 'caballos-carroza.jpg',
       title: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' },
       desc: {
         es:'Una experiencia encantadora, perfecta para compartir en pareja, familia o eventos especiales.',
