@@ -48,3 +48,4 @@ See `/app/memory/test_credentials.md`
 - Admin uploads (/api/site-admin/upload) auto-convert to WebP max 1920px (limit 25MB).
 - RULE: for every new photo use /app/memory/scripts/add_photo.py <url> <rel.jpg> (saves jpg, uploads jpg+webp, updates manifest). Restart backend after manifest change.
 - SF Caballos hero = caballos-portada.jpg (horse statue). Cards eager-loaded.
+- Theobeans Home: new plantation video section under hero (theobeans/video/plantage.mp4 10s 720p muted loop, poster webp), texts plantationLabel/Title/Text in 5 langs in data/mock.js. ffmpeg via imageio-ffmpeg python pkg.

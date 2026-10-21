@@ -91,6 +91,28 @@ const Home = () => {
         </div>
       </section>
 
+      {/* PLANTATION VIDEO */}
+      <section className="py-20 md:py-28 px-6 bg-[#2B1810] relative overflow-hidden" data-testid="plantation-video-section">
+        <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 md:gap-20 items-center">
+          <div className="relative max-w-[260px] md:max-w-[300px] mx-auto w-full">
+            <div className="absolute -top-4 -left-4 w-full h-full border-2 border-[#D4A574]/60 rounded-sm" />
+            <video
+              src="/api/img/theobeans/video/plantage.mp4"
+              poster="/api/img/theobeans/video/plantage-poster.jpg"
+              autoPlay muted loop playsInline preload="auto"
+              className="relative w-full aspect-[9/16] object-cover rounded-sm shadow-2xl"
+              data-testid="plantation-video"
+            />
+          </div>
+          <div>
+            <p className="text-[#D4A574] text-xs tracking-[0.4em] uppercase mb-3 font-medium">{t.home.plantationLabel}</p>
+            <h2 className="text-3xl md:text-4xl font-light text-[#F5E6D3] leading-tight" data-testid="plantation-title">{t.home.plantationTitle}</h2>
+            <div className="w-16 h-[2px] bg-[#D4A574] mt-6 mb-8" />
+            <p className="text-[#F5E6D3]/85 leading-loose text-base md:text-lg">{t.home.plantationText}</p>
+          </div>
+        </div>
+      </section>
+
       {/* FOUNDER STORY — refined, with cacao pod accent */}
       <section className="py-20 md:py-28 px-6 bg-[#F5EDE0] relative overflow-hidden">
         {/* Decorative circle */}
