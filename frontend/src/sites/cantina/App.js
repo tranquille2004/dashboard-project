@@ -124,7 +124,7 @@ function Navigation({ language, setLanguage, t }) {
     <nav className="main-nav">
       <div className="nav-container">
         <Link to="/" className="logo">
-          <img src="/api/images/logo-cantina.jpg" alt="La Cantina Italiana" />
+          <img src="/api/img/logo-cantina.jpg" alt="La Cantina Italiana" />
         </Link>
 
         <div className={`nav-links ${menuOpen ? 'active' : ''}`}>
@@ -157,7 +157,7 @@ function HomePage({ t }) {
     <div className="page home-page">
       {/* Hero Section */}
       <section className="hero-section">
-        <img src="/api/images/hero-background.jpg" alt="La Cantina Italiana" className="hero-background-image" />
+        <img src="/api/img/hero-background.jpg" alt="La Cantina Italiana" className="hero-background-image" />
         <div className="hero-overlay"></div>
         <div className="hero-content">
           <h1 className="hero-title">{t.hero.title}</h1>
@@ -184,7 +184,7 @@ function HomePage({ t }) {
             </Button>
           </div>
           <div className="image-content">
-            <img src="/api/images/gallery/cantina6_1_orig.jpg" alt="Restaurant" />
+            <img src="/api/img/gallery/cantina6_1_orig.jpg" alt="Restaurant" />
           </div>
         </div>
       </section>
@@ -193,17 +193,17 @@ function HomePage({ t }) {
       <section className="features-section">
         <div className="features-grid">
           <div className="feature-card">
-            <img src="/api/images/truffels-quality.jpg" alt="Quality" />
+            <img src="/api/img/truffels-quality.jpg" alt="Quality" />
             <h3>{t.features.quality.title}</h3>
             <p>{t.features.quality.text}</p>
           </div>
           <div className="feature-card">
-            <img src="/api/images/gallery/unnamed-17_orig.webp" alt="Fresh" />
+            <img src="/api/img/gallery/unnamed-17_orig.webp" alt="Fresh" />
             <h3>{t.features.fresh.title}</h3>
             <p>{t.features.fresh.text}</p>
           </div>
           <div className="feature-card">
-            <img src="/api/images/gallery/cantina5_1_orig.jpg" alt="Ambiance" />
+            <img src="/api/img/gallery/cantina5_1_orig.jpg" alt="Ambiance" />
             <h3>{t.features.ambiance.title}</h3>
             <p>{t.features.ambiance.text}</p>
           </div>
@@ -239,7 +239,7 @@ function KaartPage({ t }) {
           <h3>{t.menu.downloadTitle}</h3>
           <p>{t.menu.downloadText}</p>
           <a 
-            href="/api/images/menu-pdf.pdf" 
+            href="/api/img/menu-pdf.pdf" 
             target="_blank" 
             rel="noopener noreferrer"
             className="btn-primary"
@@ -253,12 +253,12 @@ function KaartPage({ t }) {
       <div className="kaart-photos-section">
         <div className="kaart-photos-grid">
           <img 
-            src="/api/images/kaart-photo-1.webp" 
+            src="/api/img/kaart-photo-1.webp" 
             alt="La Cantina Italiana gerecht" 
             className="kaart-photo"
           />
           <img 
-            src="/api/images/kaart-photo-2.webp" 
+            src="/api/img/kaart-photo-2.webp" 
             alt="La Cantina Italiana gerecht" 
             className="kaart-photo"
           />
@@ -284,7 +284,7 @@ function GroepmenusPage({ t }) {
           {t.groupMenus.reserveNow}
         </Button>
         <a 
-          href="/api/images/groepmenus.pdf" 
+          href="/api/img/groepmenus.pdf" 
           target="_blank" 
           rel="noopener noreferrer"
           className="btn-secondary"
@@ -499,7 +499,7 @@ function GroepmenusPage({ t }) {
           {t.groupMenus.reserveNow}
         </Button>
         <a 
-          href="/api/images/groepmenus.pdf" 
+          href="/api/img/groepmenus.pdf" 
           target="_blank" 
           rel="noopener noreferrer"
           className="btn-secondary"
@@ -611,7 +611,7 @@ function AboutPage({ t }) {
           <p>{t.about.text1}</p>
           <p>{t.about.text2}</p>
         </div>
-        <img src="/api/images/gallery/cantina5_1_orig.jpg" alt="Restaurant" />
+        <img src="/api/img/gallery/cantina5_1_orig.jpg" alt="Restaurant" />
       </div>
     </div>
   );
@@ -626,41 +626,41 @@ function FotosPage({ t }) {
       </div>
       <div className="photos-grid">
         {[
-          '/api/images/gallery/cantina6_1_orig.jpg',
-          '/api/images/gallery/cantina2_1_orig.jpg',
-          '/api/images/gallery/terras_1_orig.jpg',
-          '/api/images/gallery/cantina3_1_orig.jpg',
-          '/api/images/gallery/cantina5_1_orig.jpg',
-          '/api/images/gallery/miss3_1_orig.jpg',
-          '/api/images/gallery/cantina4_1_orig.jpg',
-          '/api/images/gallery/10389018-741265545940692-8511352417181622409-n_1_orig.jpg',
-          '/api/images/gallery/480608790-1265821735087354-387451127714861448-n_orig.jpg',
-          '/api/images/gallery/11707610-929200300480548-5266153072232831757-n_orig.webp',
-          '/api/images/gallery/image-1_orig.webp',
-          '/api/images/gallery/unnamed-1_orig.webp',
-          '/api/images/gallery/unnamed-2_orig.webp',
-          '/api/images/gallery/unnamed-3_orig.webp',
-          '/api/images/gallery/unnamed-4_orig.webp',
-          '/api/images/gallery/unnamed-5_orig.webp',
-          '/api/images/gallery/unnamed-6_orig.webp',
-          '/api/images/gallery/unnamed-7_orig.webp',
-          '/api/images/gallery/unnamed-8_orig.webp',
-          '/api/images/gallery/unnamed-9_orig.webp',
-          '/api/images/gallery/unnamed-10_orig.webp',
-          '/api/images/gallery/unnamed-11_orig.webp',
-          '/api/images/gallery/unnamed-12_orig.webp',
-          '/api/images/gallery/unnamed-13_orig.webp',
-          '/api/images/gallery/unnamed-14_orig.webp',
-          '/api/images/gallery/unnamed-15_orig.webp',
-          '/api/images/gallery/unnamed-16_orig.webp',
-          '/api/images/gallery/unnamed-17_orig.webp',
-          '/api/images/gallery/unnamed-18_orig.webp',
-          '/api/images/gallery/unnamed-19_orig.webp',
-          '/api/images/gallery/unnamed-20_orig.webp',
-          '/api/images/gallery/unnamed-21_orig.webp',
-          '/api/images/gallery/unnamed-22_orig.webp',
-          '/api/images/gallery/unnamed-23_orig.webp',
-          '/api/images/gallery/unnamed-24_orig.webp'
+          '/api/img/gallery/cantina6_1_orig.jpg',
+          '/api/img/gallery/cantina2_1_orig.jpg',
+          '/api/img/gallery/terras_1_orig.jpg',
+          '/api/img/gallery/cantina3_1_orig.jpg',
+          '/api/img/gallery/cantina5_1_orig.jpg',
+          '/api/img/gallery/miss3_1_orig.jpg',
+          '/api/img/gallery/cantina4_1_orig.jpg',
+          '/api/img/gallery/10389018-741265545940692-8511352417181622409-n_1_orig.jpg',
+          '/api/img/gallery/480608790-1265821735087354-387451127714861448-n_orig.jpg',
+          '/api/img/gallery/11707610-929200300480548-5266153072232831757-n_orig.webp',
+          '/api/img/gallery/image-1_orig.webp',
+          '/api/img/gallery/unnamed-1_orig.webp',
+          '/api/img/gallery/unnamed-2_orig.webp',
+          '/api/img/gallery/unnamed-3_orig.webp',
+          '/api/img/gallery/unnamed-4_orig.webp',
+          '/api/img/gallery/unnamed-5_orig.webp',
+          '/api/img/gallery/unnamed-6_orig.webp',
+          '/api/img/gallery/unnamed-7_orig.webp',
+          '/api/img/gallery/unnamed-8_orig.webp',
+          '/api/img/gallery/unnamed-9_orig.webp',
+          '/api/img/gallery/unnamed-10_orig.webp',
+          '/api/img/gallery/unnamed-11_orig.webp',
+          '/api/img/gallery/unnamed-12_orig.webp',
+          '/api/img/gallery/unnamed-13_orig.webp',
+          '/api/img/gallery/unnamed-14_orig.webp',
+          '/api/img/gallery/unnamed-15_orig.webp',
+          '/api/img/gallery/unnamed-16_orig.webp',
+          '/api/img/gallery/unnamed-17_orig.webp',
+          '/api/img/gallery/unnamed-18_orig.webp',
+          '/api/img/gallery/unnamed-19_orig.webp',
+          '/api/img/gallery/unnamed-20_orig.webp',
+          '/api/img/gallery/unnamed-21_orig.webp',
+          '/api/img/gallery/unnamed-22_orig.webp',
+          '/api/img/gallery/unnamed-23_orig.webp',
+          '/api/img/gallery/unnamed-24_orig.webp'
         ].map((photo, idx) => (
           <img key={idx} src={photo} alt={`Gallery ${idx + 1}`} />
         ))}
@@ -796,7 +796,7 @@ function Footer({ t, language }) {
           <a href="https://www.facebook.com/lacantinaitalianatervuren/" target="_blank" rel="noopener noreferrer" className="social-link">
             <Facebook /> Facebook
           </a>
-          <img src="/api/images/logo-cantina.jpg" alt="Logo" className="footer-logo" />
+          <img src="/api/img/logo-cantina.jpg" alt="Logo" className="footer-logo" />
         </div>
       </div>
       <div className="footer-bottom">
@@ -805,7 +805,7 @@ function Footer({ t, language }) {
           Ziet u een fout op deze site? Of zoekt u een professionele website? Contacteer de webmaster via WhatsApp.
         </p>
         <div className="webmaster-info">
-          <img src="/api/images/fworksbuilders.png" alt="fworksbuilders" className="webmaster-logo" />
+          <img src="/api/img/fworksbuilders.png" alt="fworksbuilders" className="webmaster-logo" />
           <span className="webmaster-text">Webmaster: <a href="https://www.fworksbuilders.com" target="_blank" rel="noopener noreferrer" className="webmaster-link"><strong>fworksbuilders</strong></a> - <a href="https://wa.me/32494516064" target="_blank" rel="noopener noreferrer" className="whatsapp-link">+32 494 51 60 64 (WhatsApp)</a></span>
         </div>
       </div>

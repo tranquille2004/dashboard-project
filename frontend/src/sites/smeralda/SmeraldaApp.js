@@ -10,7 +10,7 @@ const IMG = (path) => {
   if (path.startsWith('http')) return path;
   const isProduction = window.location.hostname.includes('.emergent.host');
   if (isProduction && path.startsWith('/images/')) {
-    return '/api' + path;
+    return '/api/img' + path.slice(7);
   }
   return path;
 };
@@ -26,19 +26,19 @@ const SEO_CONFIG = {
 };
 
 // fworks logo for footer
-const FWORKS_LOGO = IMG('/api/images/fworksbuilders.png');
+const FWORKS_LOGO = IMG('/api/img/fworksbuilders.png');
 
 // Generate image arrays
 const generateImages = (prefix, count) => 
-  Array.from({ length: count }, (_, i) => IMG(`/api/images/smeralda/${prefix}-${i + 1}.jpg`));
+  Array.from({ length: count }, (_, i) => IMG(`/api/img/smeralda/${prefix}-${i + 1}.jpg`));
 
 // Images organized by type
 const IMAGES = {
-  logo: IMG('/api/images/smeralda/logo-full.png'),
-  heroMain: IMG('/api/images/smeralda/hero-pool-main.jpg'), // Single hero image - pool with palm trees
+  logo: IMG('/api/img/smeralda/logo-full.png'),
+  heroMain: IMG('/api/img/smeralda/hero-pool-main.jpg'), // Single hero image - pool with palm trees
   standard: generateImages('std', 71),
   executive: generateImages('exec', 15),
-  mobilhome: Array.from({ length: 17 }, (_, i) => IMG(`/api/images/smeralda/mobilhome/mh-${i + 1}.jpg`)),
+  mobilhome: Array.from({ length: 17 }, (_, i) => IMG(`/api/img/smeralda/mobilhome/mh-${i + 1}.jpg`)),
   exterior: generateImages('ext', 48),
 };
 
@@ -1546,10 +1546,10 @@ const SmeraldaHomePage = () => {
 const APARTMENT_BOOKING = [
   { id: 'apt-1', label: 1, cover: null, url: 'https://www.vacation-bookings.com/d/13019778?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard1' },
   { id: 'apt-2', label: 2, cover: null, url: 'https://www.vacation-bookings.com/d/13139751?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard1' },
-  { id: 'apt-3', label: 3, cover: '/api/images/smeralda/apartments/apt-3-cover.jpg', url: 'https://www.vacation-bookings.com/d/13083100?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
+  { id: 'apt-3', label: 3, cover: '/api/img/smeralda/apartments/apt-3-cover.jpg', url: 'https://www.vacation-bookings.com/d/13083100?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
   { id: 'apt-4', label: 4, cover: null, url: 'https://www.vacation-bookings.com/d/13140325?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
-  { id: 'apt-5', label: 5, cover: '/api/images/smeralda/apartments/apt-5-cover.jpg', url: 'https://www.vacation-bookings.com/d/13140346?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'executive', subtype: 'executive1' },
-  { id: 'apt-6', label: 6, cover: '/api/images/smeralda/apartments/apt-6-cover.jpg', url: 'https://www.vacation-bookings.com/d/20586572?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
+  { id: 'apt-5', label: 5, cover: '/api/img/smeralda/apartments/apt-5-cover.jpg', url: 'https://www.vacation-bookings.com/d/13140346?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'executive', subtype: 'executive1' },
+  { id: 'apt-6', label: 6, cover: '/api/img/smeralda/apartments/apt-6-cover.jpg', url: 'https://www.vacation-bookings.com/d/20586572?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
   { id: 'mobilhome', label: null, cover: null, url: 'https://www.vacation-bookings.com/d/20586571?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'mobilhome', subtype: 'mobilhome1' },
 ];
 

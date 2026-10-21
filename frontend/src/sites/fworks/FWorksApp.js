@@ -697,7 +697,7 @@ const portfolioItems = [
     type: { nl: 'Italiaans Restaurant', fr: 'Restaurant Italien', en: 'Italian Restaurant', es: 'Restaurante Italiano', it: 'Ristorante Italiano' },
     location: 'Tervuren',
     url: 'https://lacantinaitaliana.net',
-    image: '/api/images/cantina/hero-background.jpg',
+    image: '/api/img/cantina/hero-background.jpg',
     features: ['Reservaties', 'Meertalig', 'Menu']
   },
   {
@@ -705,7 +705,7 @@ const portfolioItems = [
     type: { nl: 'Italiaans Restaurant', fr: 'Restaurant Italien', en: 'Italian Restaurant', es: 'Restaurante Italiano', it: 'Ristorante Italiano' },
     location: 'Herent',
     url: 'https://labottegaherent.com',
-    image: '/api/images/bottega/gallery/3_1_orig.jpg',
+    image: '/api/img/bottega/gallery/3_1_orig.jpg',
     features: ['Reservaties', 'Afhalen', 'Groepsmenu\'s']
   },
   {
@@ -713,7 +713,7 @@ const portfolioItems = [
     type: { nl: 'Italiaans Restaurant', fr: 'Restaurant Italien', en: 'Italian Restaurant', es: 'Restaurante Italiano', it: 'Ristorante Italiano' },
     location: 'Zaventem',
     url: 'https://ascolizaventem.com',
-    image: '/api/images/ascoli/gallery/20689781-1380875678699421-9174551204022883676-o_1_orig.jpg',
+    image: '/api/img/ascoli/gallery/20689781-1380875678699421-9174551204022883676-o_1_orig.jpg',
     features: ['Reservaties', 'Galerij', 'Evenementen']
   },
   {
@@ -721,7 +721,7 @@ const portfolioItems = [
     type: { nl: 'Pizzeria & Restaurant', fr: 'Pizzeria & Restaurant', en: 'Pizzeria & Restaurant', es: 'Pizzería y Restaurante', it: 'Pizzeria e Ristorante' },
     location: 'Zaventem',
     url: 'https://ristorantemercato.be',
-    image: '/api/images/logo/mercato-logo.jpg',
+    image: '/api/img/logo/mercato-logo.jpg',
     features: ['Reservaties', 'Afhalen', 'Menu']
   },
   {
@@ -729,7 +729,7 @@ const portfolioItems = [
     type: { nl: 'Cacao Export', fr: 'Export de Cacao', en: 'Cacao Export', es: 'Exportación de Cacao', it: 'Esportazione Cacao' },
     location: 'Ecuador',
     url: 'https://theobeans-export.com',
-    image: '/api/images/theobeans/gallery/qualite-hero.jpg',
+    image: '/api/img/theobeans/gallery/qualite-hero.jpg',
     features: ['Meertalig', 'Galerij', 'Contact']
   },
   {
@@ -737,7 +737,7 @@ const portfolioItems = [
     type: { nl: 'GPS Tracking', fr: 'Suivi GPS', en: 'GPS Tracking', es: 'Rastreo GPS', it: 'Tracciamento GPS' },
     location: 'Ecuador',
     url: 'https://tracemaster-rastreadores.com',
-    image: '/api/images/tracemaster/chargeur1_orig.jpg',
+    image: '/api/img/tracemaster/chargeur1_orig.jpg',
     features: ['E-commerce', 'WhatsApp', 'Producten']
   },
   {
@@ -745,7 +745,7 @@ const portfolioItems = [
     type: { nl: 'Vakantieverhuur', fr: 'Location de Vacances', en: 'Holiday Rental', es: 'Alquiler Vacacional', it: 'Affitto Vacanze' },
     location: 'Sardinië, Italië',
     url: 'https://smeraldavacanze.it',
-    image: '/api/images/smeralda/bg-header.png',
+    image: '/api/img/smeralda/bg-header.png',
     features: ['Reservaties', 'Meertalig', 'Galerij']
   },
   {
@@ -753,7 +753,7 @@ const portfolioItems = [
     type: { nl: 'Politieke Campagne', fr: 'Campagne Politique', en: 'Political Campaign', es: 'Campaña Política', it: 'Campagna Politica' },
     location: 'Santo Domingo, Ecuador',
     url: 'https://www.albertopantoja.com',
-    image: '/api/images/albertopantoja/Alberto/472952303_18477340369043721_5011479368151296835_n.jpg',
+    image: '/api/img/albertopantoja/Alberto/472952303_18477340369043721_5011479368151296835_n.jpg',
     features: ['Meertalig', 'Galerij', 'Video\'s']
   },
   {
@@ -761,7 +761,7 @@ const portfolioItems = [
     type: { nl: 'Hotel & Restaurant', fr: 'Hôtel & Restaurant', en: 'Hotel & Restaurant', es: 'Hotel y Restaurante', it: 'Hotel e Ristorante' },
     location: 'Santo Domingo, Ecuador',
     url: 'https://www.hoteldelpacifico.net',
-    image: '/api/images/hoteldelpacifico/backgrounds/hotel-entrance.jpg',
+    image: '/api/img/hoteldelpacifico/backgrounds/hotel-entrance.jpg',
     features: ['Meertalig', 'Galerij', 'Dashboard']
   },
   {
@@ -769,7 +769,7 @@ const portfolioItems = [
     type: { nl: 'Trattoria & Pizzería', fr: 'Trattoria & Pizzería', en: 'Trattoria & Pizzería', es: 'Trattoria y Pizzería', it: 'Trattoria e Pizzería' },
     location: 'Santo Domingo, Ecuador',
     url: 'https://ilsiciliano-santodomingo.com',
-    image: '/api/images/ilsiciliano/home/hero-background.jpg',
+    image: '/api/img/ilsiciliano/home/hero-background.jpg',
     features: ['Meertalig', 'Menu', 'Galerij']
   },
   {
@@ -777,7 +777,7 @@ const portfolioItems = [
     type: { nl: 'Schoonmaakdiensten', fr: 'Services de nettoyage', en: 'Cleaning services', es: 'Servicios de limpieza', it: 'Servizi di pulizia' },
     location: 'België / Belgium',
     url: 'https://rccbgroup.com',
-    image: '/api/images/rccb/photos/photo-05.jpg',
+    image: '/api/img/rccb/photos/photo-05.jpg',
     features: ['Meertalig', 'Galerij', 'Contact']
   },
   {
@@ -785,7 +785,7 @@ const portfolioItems = [
     type: { nl: 'Hacienda Turística', fr: 'Hacienda Touristique', en: 'Tourist Hacienda', es: 'Hacienda Turística', it: 'Hacienda Turistica' },
     location: 'Santo Domingo, Ecuador',
     url: 'https://sanfrancisco-haciendaturistica.com',
-    image: '/api/images/sanfrancisco/logo/sanfrancisco-logo.png',
+    image: '/api/img/sanfrancisco/logo/sanfrancisco-logo.png',
     features: ['Meertalig', 'WhatsApp', 'Galerij']
   }
 ];
@@ -854,7 +854,7 @@ const Navigation = ({ t, lang, setLang }) => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <a href="#home" onClick={(e) => { e.preventDefault(); scrollToSection('home'); }} className="flex items-center space-x-3">
-            <img src="/api/images/fworks-logo.png" alt="fworksbuilders" className="h-12 w-auto" />
+            <img src="/api/img/fworks-logo.png" alt="fworksbuilders" className="h-12 w-auto" />
             <span className="text-xl font-bold text-white hidden sm:block">fworksbuilders</span>
           </a>
 
@@ -1375,7 +1375,7 @@ const Footer = ({ t }) => (
       {/* Legal Information */}
       <div className="text-center">
         <p className="text-xs text-gray-600 flex items-center justify-center space-x-2">
-          <img src="/api/images/fworks-logo.png" alt="fworksbuilders" className="h-4 w-auto opacity-60" />
+          <img src="/api/img/fworks-logo.png" alt="fworksbuilders" className="h-4 w-auto opacity-60" />
           <span>fworksbuilders • RUC: 1759884990001 • Via Aventura, Santo Domingo, Ecuador</span>
         </p>
         <p className="text-xs text-gray-700 mt-2">© {new Date().getFullYear()} fworksbuilders. {t.footer.rights}.</p>

@@ -64,7 +64,7 @@ const Navigation = () => {
         <div className="flex justify-between items-center h-20">
           <Link to="/" className="flex items-center" data-testid="logo-link">
             <img
-              src="/api/images/tracemaster/logoecuadorpetit.jpg"
+              src="/api/img/tracemaster/logoecuadorpetit.jpg"
               alt="Tracemaster Logo"
               className="h-12 w-auto"
             />
@@ -145,7 +145,7 @@ const Footer = () => (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
           <img
-            src="/api/images/tracemaster/logoecuadorpetit.jpg"
+            src="/api/img/tracemaster/logoecuadorpetit.jpg"
             alt="Tracemaster Logo"
             className="h-12 w-auto mb-4"
           />
@@ -212,7 +212,7 @@ const Home = () => {
     <div className="min-h-screen" data-testid="home-page">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-900 via-red-900/20 to-gray-900 pt-20">
-        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('/api/images/tracemaster/1214590717.webp')" }}></div>
+        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{ backgroundImage: "url('/api/img/tracemaster/1214590717.webp')" }}></div>
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="text-center md:text-left animate-fadeIn">
@@ -394,8 +394,8 @@ const Productos = () => {
   const images = [
     "https://customer-assets.emergentagent.com/job_trace-jotform/artifacts/j4ekq9pu_toepassingen-gps-trackers-auto-vk-300x300-1%20%281%29.JPG",
     "https://customer-assets.emergentagent.com/job_trace-jotform/artifacts/v5f5qps1_tracemaster-1-1.JPG",
-    "/api/images/tracemaster/100pro-uitleg-600x600.webp",
-    "/api/images/tracemaster/app-web-1-600x600.webp",
+    "/api/img/tracemaster/100pro-uitleg-600x600.webp",
+    "/api/img/tracemaster/app-web-1-600x600.webp",
   ];
 
   return (
@@ -605,13 +605,13 @@ const Productos = () => {
 const Adaptador = () => {
   const [lightboxImage, setLightboxImage] = useState(null);
   
-  const mainImage = "/api/images/tracemaster/chargeur1_orig.jpg";
+  const mainImage = "/api/img/tracemaster/chargeur1_orig.jpg";
   
   const thumbnails = [
-    "/api/images/tracemaster/vooraanzicht-vaste-adapter-300x300.webp",
-    "/api/images/tracemaster/chargeur2_orig.jpg",
-    "/api/images/tracemaster/chargeur3_orig.jpg",
-    "/api/images/tracemaster/chargeur4_orig.jpg",
+    "/api/img/tracemaster/vooraanzicht-vaste-adapter-300x300.webp",
+    "/api/img/tracemaster/chargeur2_orig.jpg",
+    "/api/img/tracemaster/chargeur3_orig.jpg",
+    "/api/img/tracemaster/chargeur4_orig.jpg",
   ];
 
   return (
@@ -784,7 +784,7 @@ Si el rastreador GPS permanece fuera de línea, puede intentar reiniciarlo con e
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <img
-              src="/api/images/tracemaster/tracemaster-logo-rood-1_1.webp"
+              src="/api/img/tracemaster/tracemaster-logo-rood-1_1.webp"
               alt="Tracemaster Logo"
               className="h-16 mx-auto mb-6"
             />
@@ -1086,7 +1086,7 @@ const Contacto = () => {
                 </div>
               </div>
               <img
-                src="/api/images/tracemaster/whatsapp-business-logo.jpg"
+                src="/api/img/tracemaster/whatsapp-business-logo.jpg"
                 alt="WhatsApp Business"
                 className="mt-6 h-16 rounded-lg"
               />

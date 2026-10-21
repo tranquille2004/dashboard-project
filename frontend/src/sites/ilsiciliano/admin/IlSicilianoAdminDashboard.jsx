@@ -13,7 +13,7 @@ import {
 const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 // On production the admin dashboard runs on the emergent host (no Cloudflare proxy),
-// so static `/api/images/...` paths return HTML there. Prefix relative paths with the
+// so static `/api/img/...` paths return HTML there. Prefix relative paths with the
 // public domain (served via Cloudflare) so images always resolve in the dashboard.
 const PUBLIC_IMG_HOST = 'https://ilsiciliano.fworksbuilders.com';
 const resolveImg = (url) => {
@@ -163,7 +163,7 @@ const IlSicilianoAdminDashboard = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
             <img
-              src="/api/images/ilsiciliano/logo/ilsiciliano-logo.png"
+              src="/api/img/ilsiciliano/logo/ilsiciliano-logo.png"
               alt="Il Siciliano"
               className="h-12 w-auto"
             />

@@ -102,7 +102,7 @@ const Navigation = ({ lang, setLang, t }) => {
       <div className="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between">
         <Link to={`${prefix}/`} className="flex items-center gap-3 group" data-testid="rccb-logo-link">
           <img
-            src={IMG('/api/images/rccb/logo.png')}
+            src={IMG('/api/img/rccb/logo.png')}
             alt="RCCB"
             className={`transition-all duration-500 ${scrolled ? 'h-10' : 'h-12'}`}
           />
@@ -264,7 +264,7 @@ const Footer = ({ t }) => {
         <div className="md:col-span-2">
           <div className="flex items-center gap-3 mb-5">
             <div className="bg-white rounded-lg p-2">
-              <img src={IMG('/api/images/rccb/logo.png')} alt="RCCB" className="h-10" />
+              <img src={IMG('/api/img/rccb/logo.png')} alt="RCCB" className="h-10" />
             </div>
             <div>
               <div className="text-white font-semibold text-lg">RCCB Group</div>
@@ -881,7 +881,7 @@ const ContactPage = ({ t }) => {
             </div>
             <div className="shrink-0 bg-white/95 rounded-2xl p-6 md:p-8 shadow-2xl">
               <img
-                src={IMG('/api/images/rccb/logo.png')}
+                src={IMG('/api/img/rccb/logo.png')}
                 alt="RCCB Group"
                 className="h-40 md:h-56 w-auto"
                 data-testid="rccb-large-logo"

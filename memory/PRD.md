@@ -44,3 +44,7 @@ See `/app/memory/test_credentials.md`
 - Image speed: backend in-memory LRU cache in serve_image (200MB total, 3MB/item) + Worker edge cache (caches.default) via serveImage() in docs/cloudflare-worker-final.js — user must paste worker into Cloudflare. Applies to all sites.
 - Image speed fix 2: all hardcoded "/images/..." paths in frontend/src (740 in 65 files) now point directly to "/api/images/..." (prod used to first fetch /images -> HTML, then rewrite via index.html observer = wasted request). Verified 0 broken images on all 13 sites in preview.
 - USER RULE: ALWAYS send the COMPLETE Cloudflare Worker code (whole file) in chat, never partial snippets/diffs.
+- WebP: all 1176 site images converted (webp in storage at fworks-sites/webp/<rel>.webp, list in backend/webp_manifest.json). New route /api/img/{path} serves webp variant else falls back to /api/images. Frontend now uses /api/img/ everywhere (new URLs bust old CF cache).
+- Admin uploads (/api/site-admin/upload) auto-convert to WebP max 1920px (limit 25MB).
+- RULE: for every new photo use /app/memory/scripts/add_photo.py <url> <rel.jpg> (saves jpg, uploads jpg+webp, updates manifest). Restart backend after manifest change.
+- SF Caballos hero = caballos-portada.jpg (horse statue). Cards eager-loaded.

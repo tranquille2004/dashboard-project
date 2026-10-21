@@ -27,7 +27,7 @@ export const getImageUrl = (path) => {
   
   // If it starts with /images/, convert to /api/images/ on production
   if (path.startsWith('/images/') && isProduction()) {
-    return '/api' + path;
+    return '/api/img' + path.slice(7);
   }
   
   return path;

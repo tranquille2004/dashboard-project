@@ -62,8 +62,8 @@ const Home = () => {
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0" style={{ transform: `translateY(${scrollY * 0.3}px)` }}>
           <video
-            src="/api/images/sanfrancisco/video/hero-compilation.mp4"
-            poster="/api/images/sanfrancisco/video/hero-poster.jpg"
+            src="/api/img/sanfrancisco/video/hero-compilation.mp4"
+            poster="/api/img/sanfrancisco/video/hero-poster.jpg"
             autoPlay muted loop playsInline preload="auto"
             className="w-full h-full object-cover"
             aria-hidden="true"
@@ -78,7 +78,7 @@ const Home = () => {
 
         <div className="relative z-10 px-4 sm:px-8 lg:px-16 animate-fade-in w-full max-w-7xl mx-auto text-center">
           <div className="mb-6 flex justify-center">
-            <img src="/api/images/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco" className="h-48 md:h-64 lg:h-72 w-auto drop-shadow-[0_10px_40px_rgba(0,0,0,0.7)]" />
+            <img src="/api/img/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco" className="h-48 md:h-64 lg:h-72 w-auto drop-shadow-[0_10px_40px_rgba(0,0,0,0.7)]" />
           </div>
           <p className="text-2xl md:text-3xl text-gold font-light mb-3 tracking-widest drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
             🐎 {t.brand.tagline[language]}

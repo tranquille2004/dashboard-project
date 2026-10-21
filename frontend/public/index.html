@@ -68,8 +68,8 @@
                 if (!isProduction) return;
                 
                 function rewritePath(path) {
-                    if (typeof path === 'string' && path.startsWith('/images/') && !path.startsWith('/api/images/')) {
-                        return '/api' + path;
+                    if (typeof path === 'string' && path.startsWith('/images/') && !path.startsWith('/api/img/')) {
+                        return '/api/img' + path.slice(7);
                     }
                     return path;
                 }
@@ -86,8 +86,8 @@
                 // Fix background-image styles
                 function fixBackgroundImages(element) {
                     var style = element.getAttribute('style');
-                    if (style && style.includes('/images/') && !style.includes('/api/images/')) {
-                        element.setAttribute('style', style.replace(/url\(['"]?(\/images\/)/g, "url('/api/images/"));
+                    if (style && style.includes('/images/') && !style.includes('/api/img/')) {
+                        element.setAttribute('style', style.replace(/url\(['"]?(\/images\/)/g, "url('/api/img/"));
                     }
                 }
                 

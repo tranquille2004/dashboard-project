@@ -47,7 +47,7 @@ const Navigation = () => {
           {/* Logo */}
           <Link to={homePath} className="flex items-center space-x-3">
             <img 
-              src="/api/images/mercato/logo/mercato-logo.jpg" 
+              src="/api/img/mercato/logo/mercato-logo.jpg" 
               alt="Mercato Logo" 
               className="h-16 w-auto"
             />

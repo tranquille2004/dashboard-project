@@ -84,12 +84,12 @@ const Reserve = () => {
         {/* Image Banner */}
         <div className="grid md:grid-cols-2 gap-6 mt-12">
           <img
-            src="/api/images/mercato/gallery/img-20160704-110159_orig.jpg"
+            src="/api/img/mercato/gallery/img-20160704-110159_orig.jpg"
             alt="Restaurant Interior"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20"
           />
           <img
-            src="/api/images/mercato/gallery/3_1_orig.jpg"
+            src="/api/img/mercato/gallery/3_1_orig.jpg"
             alt="Dining"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20"
           />

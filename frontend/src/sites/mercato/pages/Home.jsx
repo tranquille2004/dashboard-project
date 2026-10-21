@@ -8,7 +8,7 @@ import { ChevronRight, UtensilsCrossed } from 'lucide-react';
 // SEO Configuration for Ristorante Mercato
 const SEO_CONFIG = {
   siteName: 'Ristorante Pizzeria Mercato',
-  defaultImage: '/api/images/mercato/home/hero.jpg',
+  defaultImage: '/api/img/mercato/home/hero.jpg',
   baseUrl: 'https://ristorantemercato.be',
   title: 'Ristorante Pizzeria Mercato | Italiaans Restaurant',
   description: 'Ristorante Pizzeria Mercato - Authentiek Italiaans restaurant met verse pizza uit de houtoven, pasta en Italiaanse specialiteiten. Reserveer nu!',
@@ -67,7 +67,7 @@ const Home = () => {
           }}
         >
           <img
-            src="/api/images/mercato/home/hero-background.jpg"
+            src="/api/img/mercato/home/hero-background.jpg"
             alt="Mercato Restaurant"
             className="w-full h-full object-cover"
           />
@@ -154,7 +154,7 @@ const Home = () => {
             </div>
             <div className="animate-slide-in-right">
               <img
-                src="/api/images/mercato/home/interior.jpg"
+                src="/api/img/mercato/home/interior.jpg"
                 alt="Restaurant Interior"
                 className="rounded-lg shadow-2xl border border-gold/20 hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -170,17 +170,17 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                img: '/api/images/mercato/menu/dish1.jpg',
+                img: '/api/img/mercato/menu/dish1.jpg',
                 title: { nl: 'Italiaanse Kwaliteit', fr: 'Qualité Italienne', en: 'Italian Quality', es: 'Calidad Italiana', de: 'Italienische Qualität', it: 'Qualità Italiana' },
                 desc: { nl: 'Authentieke Italiaanse ingrediënten', fr: 'Ingrédients italiens authentiques', en: 'Authentic Italian ingredients', es: 'Ingredientes italianos auténticos', de: 'Authentische italienische Zutaten', it: 'Ingredienti italiani autentici' }
               },
               {
-                img: '/api/images/mercato/menu/pizza.jpg',
+                img: '/api/img/mercato/menu/pizza.jpg',
                 title: { nl: 'Verse Bereiding', fr: 'Préparation Fraîche', en: 'Fresh Preparation', es: 'Preparación Fresca', de: 'Frische Zubereitung', it: 'Preparazione Fresca' },
                 desc: { nl: 'Dagelijks vers bereid', fr: 'Préparé frais quotidiennement', en: 'Freshly prepared daily', es: 'Preparado fresco diariamente', de: 'Täglich frisch zubereitet', it: 'Preparato fresco ogni giorno' }
               },
               {
-                img: '/api/images/mercato/home/ambiance.jpg',
+                img: '/api/img/mercato/home/ambiance.jpg',
                 title: { nl: 'Elegante Ambiance', fr: 'Ambiance Élégante', en: 'Elegant Ambiance', es: 'Ambiente Elegante', de: 'Elegantes Ambiente', it: 'Ambiente Elegante' },
                 desc: { nl: 'Verfijnde eetervaring', fr: 'Expérience culinaire raffinée', en: 'Refined dining experience', es: 'Experiencia gastronómica refinada', de: 'Raffiniertes Speiseerlebnis', it: 'Esperienza culinaria raffinata' }
               }

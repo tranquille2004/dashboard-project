@@ -1,3 +1,4 @@
+import json
 from collections import OrderedDict
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends, File, UploadFile
 from fastapi.responses import JSONResponse
@@ -1541,6 +1542,18 @@ async def update_own_site_config(request: Request, admin: dict = Depends(get_cur
     config = await db.site_configs.find_one({"site_id": admin["site_id"]}, {"_id": 0})
     return config
 
+def optimize_image_to_webp(data: bytes) -> bytes:
+    from PIL import Image, ImageOps
+    import io
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(data)))
+    has_alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+    im = im.convert("RGBA" if has_alpha else "RGB")
+    im.thumbnail((1920, 1920))
+    buf = io.BytesIO()
+    im.save(buf, "WEBP", quality=85 if has_alpha else 75, method=6)
+    return buf.getvalue()
+
+
 @site_admin_router.post("/upload")
 async def upload_site_image(file: UploadFile = File(...), folder: str = "gallery", admin: dict = Depends(get_current_site_admin)):
     """Upload image directly to Object Storage - no deploy/migrate needed"""
@@ -1554,25 +1567,31 @@ async def upload_site_image(file: UploadFile = File(...), folder: str = "gallery
     
     # Read file data (max 10MB)
     data = await file.read()
-    if len(data) > 10 * 1024 * 1024:
-        raise HTTPException(status_code=400, detail="File too large (max 10MB)")
+    if len(data) > 25 * 1024 * 1024:
+        raise HTTPException(status_code=400, detail="File too large (max 25MB)")
     
     # Build storage path
     site_slug = admin["site_id"].replace("site_", "")
-    ext = file.filename.rsplit(".", 1)[-1] if "." in file.filename else "jpg"
     import time
     filename = f"{int(time.time())}_{file.filename}"
+    content_type = file.content_type
+
+    # Auto-optimize: resize to max 1920px and convert to WebP for fast loading
+    if content_type != "image/gif":
+        data = optimize_image_to_webp(data)
+        content_type = "image/webp"
+        filename = filename.rsplit(".", 1)[0] + ".webp"
     storage_path = f"images/{site_slug}/{folder}/{filename}"
     
     try:
-        result = put_object(storage_path, data, file.content_type)
+        put_object(storage_path, data, content_type)
         # Store record in migrated_images so the image API can find it
         await db.migrated_images.update_one(
             {"original_path": f"/{storage_path}"},
             {"$set": {
                 "original_path": f"/{storage_path}",
                 "storage_path": storage_path,
-                "content_type": file.content_type,
+                "content_type": content_type,
                 "size": len(data),
                 "migrated_at": datetime.now(timezone.utc).isoformat()
             }},
@@ -2295,6 +2314,30 @@ _image_cache = OrderedDict()
 _image_cache_bytes = 0
 IMAGE_CACHE_MAX_ITEM = 3 * 1024 * 1024
 IMAGE_CACHE_MAX_TOTAL = 200 * 1024 * 1024
+
+_WEBP_MANIFEST_FILE = ROOT_DIR / "webp_manifest.json"
+WEBP_VARIANTS = set(json.loads(_WEBP_MANIFEST_FILE.read_text())) if _WEBP_MANIFEST_FILE.exists() else set()
+
+
+@api_router.get("/img/{path:path}")
+async def serve_image_webp(path: str, request: Request):
+    """Same as /images but serves the optimized WebP variant when available."""
+    if path in WEBP_VARIANTS:
+        key = f"webp:{path}"
+        cached = _image_cache.get(key)
+        if not cached:
+            try:
+                cached = get_object(f"{APP_NAME}/webp/{path}.webp")[0], "image/webp"
+                global _image_cache_bytes
+                _image_cache[key] = cached
+                _image_cache_bytes += len(cached[0])
+            except Exception as e:
+                logging.warning(f"WebP variant missing for {path}: {e}")
+        if cached:
+            return Response(content=cached[0], media_type="image/webp",
+                            headers={"Cache-Control": "public, max-age=31536000, immutable", "Access-Control-Allow-Origin": "*"})
+    return await serve_image(path, request)
+
 
 @api_router.get("/images/{path:path}")
 async def serve_image(path: str, request: Request):

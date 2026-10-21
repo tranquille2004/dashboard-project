@@ -43,7 +43,7 @@ function Footer() {
           
           {/* Webmaster Contact */}
           <div className="flex items-center justify-center gap-2 text-xs text-gray-500 flex-wrap">
-            <img src="/api/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
+            <img src="/api/img/fworksbuilders-logo.png" alt="f.works" className="h-5" />
             <span>Webmaster:</span>
             <a
               href="https://www.fworksbuilders.com"
@@ -99,7 +99,7 @@ function Navigation({ activeSection, scrollToSection }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           <Link to="/" className="flex items-center space-x-2">
-            <img src="/api/images/logo.jpg" alt="La Bottega Italiana" className="h-10 w-auto" />
+            <img src="/api/img/logo.jpg" alt="La Bottega Italiana" className="h-10 w-auto" />
             <div className="hidden sm:block">
               <h1 className="text-lg font-bold text-gray-900">La Bottega Italiana</h1>
               <p className="text-xs text-gray-600">Herent</p>
@@ -230,7 +230,7 @@ function HomePage() {
       {/* Hero Section */}
       <section id="home" className="relative h-screen flex items-center justify-center">
         <div className="absolute inset-0 z-0">
-          <img src="/api/images/gallery1.jpg" alt="Restaurant Interior" className="w-full h-full object-cover" />
+          <img src="/api/img/gallery1.jpg" alt="Restaurant Interior" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/50"></div>
         </div>
         <div className="relative z-10 text-center text-white px-4">
@@ -269,7 +269,7 @@ function HomePage() {
           {/* Features Grid */}
           <div className="grid md:grid-cols-3 gap-8 mb-16">
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/api/images/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
+              <img src="/api/img/new-photo21.jpg" alt="Italiaanse Kwaliteit" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <ChefHat className="w-12 h-12 text-[#7D3C32]" />
@@ -280,7 +280,7 @@ function HomePage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/api/images/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
+              <img src="/api/img/new-photo23.jpg" alt="Verse Bereiding" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Utensils className="w-12 h-12 text-[#7D3C32]" />
@@ -291,7 +291,7 @@ function HomePage() {
             </div>
 
             <div className="bg-white rounded-lg shadow-lg overflow-hidden transform hover:scale-105 transition-all">
-              <img src="/api/images/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
+              <img src="/api/img/gallery4.jpg" alt="Elegante Ambiance" className="w-full h-64 object-cover" />
               <div className="p-6 text-center">
                 <div className="flex justify-center mb-4">
                   <Wine className="w-12 h-12 text-[#7D3C32]" />
@@ -506,7 +506,7 @@ function HomePage() {
             
             {/* Webmaster Contact */}
             <div className="flex items-center justify-center gap-2 text-xs text-gray-500 flex-wrap">
-              <img src="/api/images/fworksbuilders-logo.png" alt="f.works" className="h-5" />
+              <img src="/api/img/fworksbuilders-logo.png" alt="f.works" className="h-5" />
               <span>Webmaster:</span>
               <a
                 href="https://www.fworksbuilders.com"
@@ -857,32 +857,32 @@ function GaleriePage() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const images = [
-    "/api/images/gallery5.jpg",
-    "/api/images/gallery6.jpg",
-    "/api/images/gallery1.jpg",
-    "/api/images/new-photo1.jpg",
-    "/api/images/new-photo2.jpg",
-    "/api/images/new-photo3.jpg",
-    "/api/images/new-photo4.jpg",
-    "/api/images/new-photo5.jpg",
-    "/api/images/new-photo6.jpg",
-    "/api/images/new-photo7.jpg",
-    "/api/images/new-photo8.jpg",
-    "/api/images/new-photo9.jpg",
-    "/api/images/new-photo10.jpg",
-    "/api/images/new-photo11.webp",
-    "/api/images/new-photo12.webp",
-    "/api/images/new-photo13.webp",
-    "/api/images/new-photo14.webp",
-    "/api/images/new-photo15.webp",
-    "/api/images/new-photo16.webp",
-    "/api/images/new-photo17.jpg",
-    "/api/images/new-photo18.jpg",
-    "/api/images/new-photo19.jpg",
-    "/api/images/new-photo20.jpg",
-    "/api/images/new-photo21.jpg",
-    "/api/images/new-photo22.jpg",
-    "/api/images/new-photo23.jpg",
+    "/api/img/gallery5.jpg",
+    "/api/img/gallery6.jpg",
+    "/api/img/gallery1.jpg",
+    "/api/img/new-photo1.jpg",
+    "/api/img/new-photo2.jpg",
+    "/api/img/new-photo3.jpg",
+    "/api/img/new-photo4.jpg",
+    "/api/img/new-photo5.jpg",
+    "/api/img/new-photo6.jpg",
+    "/api/img/new-photo7.jpg",
+    "/api/img/new-photo8.jpg",
+    "/api/img/new-photo9.jpg",
+    "/api/img/new-photo10.jpg",
+    "/api/img/new-photo11.webp",
+    "/api/img/new-photo12.webp",
+    "/api/img/new-photo13.webp",
+    "/api/img/new-photo14.webp",
+    "/api/img/new-photo15.webp",
+    "/api/img/new-photo16.webp",
+    "/api/img/new-photo17.jpg",
+    "/api/img/new-photo18.jpg",
+    "/api/img/new-photo19.jpg",
+    "/api/img/new-photo20.jpg",
+    "/api/img/new-photo21.jpg",
+    "/api/img/new-photo22.jpg",
+    "/api/img/new-photo23.jpg",
   ];
 
   const openLightbox = (index) => {

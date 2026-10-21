@@ -22,7 +22,7 @@ const About = () => {
         <div className="grid md:grid-cols-2 gap-12 mb-16">
           <div className="space-y-6">
             <img
-              src="/api/images/mercato/about/lorenzo.jpg"
+              src="/api/img/mercato/about/lorenzo.jpg"
               alt="Lorenzo Di Siervi"
               className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20"
             />
@@ -74,13 +74,13 @@ const About = () => {
         {/* Additional Images */}
         <div className="grid md:grid-cols-2 gap-8 mt-16">
           <img
-            src="/api/images/mercato/about/restaurant-interior.jpg"
+            src="/api/img/mercato/about/restaurant-interior.jpg"
             alt="Restaurant Interior"
             className="w-full h-72 object-contain rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500 bg-gray-900"
             loading="lazy"
           />
           <img
-            src="/api/images/mercato/about/dining.jpeg"
+            src="/api/img/mercato/about/dining.jpeg"
             alt="Italian Dining"
             className="w-full h-72 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
             loading="lazy"

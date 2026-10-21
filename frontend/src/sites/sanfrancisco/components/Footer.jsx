@@ -24,7 +24,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex justify-center mb-10">
           <Link to={homePath}>
-            <img src="/api/images/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco Hacienda Turística" className="h-28 md:h-36 w-auto" />
+            <img src="/api/img/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco Hacienda Turística" className="h-28 md:h-36 w-auto" />
           </Link>
         </div>
 
@@ -76,7 +76,7 @@ const Footer = () => {
           <div className="mt-4 flex items-center justify-center gap-3 flex-wrap">
             <span className="text-cream/60" style={{color:'rgba(245,230,202,0.6)'}}>{labels.webBy[language]}</span>
             <a href="https://www.fworksbuilders.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center hover:opacity-80 transition-opacity">
-              <img src="/api/images/fworksbuilders-logo.png" alt="fworksbuilders" className="h-8 w-auto" />
+              <img src="/api/img/fworksbuilders-logo.png" alt="fworksbuilders" className="h-8 w-auto" />
             </a>
           </div>
         </div>

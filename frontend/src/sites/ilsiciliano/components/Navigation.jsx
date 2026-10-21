@@ -46,7 +46,7 @@ const Navigation = () => {
           {/* Logo */}
           <Link to={homePath} className="flex items-center space-x-3">
             <img 
-              src="/api/images/ilsiciliano/logo/ilsiciliano-logo.png" 
+              src="/api/img/ilsiciliano/logo/ilsiciliano-logo.png" 
               alt="Il Siciliano - Trattoria Pizzería" 
               className="h-16 w-auto"
             />

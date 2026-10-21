@@ -54,7 +54,7 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link to={homePath} className="flex items-center">
-            <img src="/api/images/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco Hacienda Turística" className="h-14 w-auto" />
+            <img src="/api/img/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco Hacienda Turística" className="h-14 w-auto" />
           </Link>
 
           <div className="hidden xl:flex items-center space-x-1">

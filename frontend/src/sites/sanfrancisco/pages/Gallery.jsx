@@ -20,7 +20,7 @@ const Gallery = () => {
   // 94 photos
   const images = Array.from({ length: 94 }, (_, i) => {
     const num = (i + 1).toString().padStart(2, '0');
-    return `/api/images/sanfrancisco/gallery/gallery-${num}.jpg`;
+    return `/api/img/sanfrancisco/gallery/gallery-${num}.jpg`;
   });
 
   return (

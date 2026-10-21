@@ -38,7 +38,7 @@ const OnlineWerken = () => {
   const [msgPerDay, setMsgPerDay] = useState(150); // start: 150 berichten/dag
   const [daysPerWeek, setDaysPerWeek] = useState(5);
 
-  const logoSrc = '/api/images/fworks-logo.png?v=2';
+  const logoSrc = '/api/img/fworks-logo.png?v=2';
   const dailyIncome = msgPerDay * RATE_PER_MESSAGE;
   const weeklyIncome = dailyIncome * daysPerWeek;
   const monthlyIncome = weeklyIncome * 4.33;

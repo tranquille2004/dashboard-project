@@ -14,7 +14,7 @@ const Info = () => {
       <Hero
         title={t.title}
         subtitle={t.subtitle}
-        image={IMG("/api/images/ascoli/gallery/img-5714_1_orig.jpg")}
+        image={IMG("/api/img/ascoli/gallery/img-5714_1_orig.jpg")}
       />
 
       <section className="py-24 bg-[#2a2a2a]">

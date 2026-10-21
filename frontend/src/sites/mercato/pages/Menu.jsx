@@ -8,7 +8,7 @@ const Menu = () => {
   const t = translations.menu;
 
   // PDF URL for embedded viewer
-  const menuImageUrl = '/api/images/mercato/menu-mercato-2026.jpg';
+  const menuImageUrl = '/api/img/mercato/menu-mercato-2026.jpg';
 
   return (
     <div className="min-h-screen bg-black pt-24 pb-16">
@@ -68,17 +68,17 @@ const Menu = () => {
         {/* Feature Images - Smaller below PDF */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
-            src="/api/images/mercato/menu/aperol.webp"
+            src="/api/img/mercato/menu/aperol.webp"
             alt="Aperol Spritz"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/api/images/mercato/menu/pizza.jpg"
+            src="/api/img/mercato/menu/pizza.jpg"
             alt="Pizza"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/api/images/mercato/menu/dish1.jpg"
+            src="/api/img/mercato/menu/dish1.jpg"
             alt="Restaurant"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />

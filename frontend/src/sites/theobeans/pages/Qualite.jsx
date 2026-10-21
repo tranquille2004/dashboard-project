@@ -11,7 +11,7 @@ const Qualite = () => {
       <section 
         className="relative bg-cover bg-center py-32 md:py-40 px-4"
         style={{
-          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/api/images/gallery/qualite-hero.jpg')})`,
+          backgroundImage: `linear-gradient(rgba(109, 76, 65, 0.70), rgba(109, 76, 65, 0.70)), url(${IMG('/api/img/gallery/qualite-hero.jpg')})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
@@ -49,7 +49,7 @@ const Qualite = () => {
           <div className="mt-16 grid md:grid-cols-2 gap-6">
             <div className="rounded-lg overflow-hidden shadow-lg">
               <img
-                src={IMG("/api/images/gallery/photo10.jpg")}
+                src={IMG("/api/img/gallery/photo10.jpg")}
                 alt="Cacao process"
                 className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
                 loading="lazy" style={{ opacity: 1 }}
@@ -57,7 +57,7 @@ const Qualite = () => {
             </div>
             <div className="rounded-lg overflow-hidden shadow-lg">
               <img
-                src={IMG("/api/images/gallery/photo12.jpg")}
+                src={IMG("/api/img/gallery/photo12.jpg")}
                 alt="Cacao quality"
                 className="w-full h-64 object-cover hover:scale-105 transition-transform duration-500"
                 loading="lazy" style={{ opacity: 1 }}

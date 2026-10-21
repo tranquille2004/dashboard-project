@@ -48,7 +48,7 @@ const Footer = () => {
                 className="hover:opacity-80 transition-opacity"
               >
                 <img 
-                  src={IMG("/api/images/fworks-logo.png")}
+                  src={IMG("/api/img/fworks-logo.png")}
                   alt="f.works builders" 
                   className="h-12 w-auto"
                 />

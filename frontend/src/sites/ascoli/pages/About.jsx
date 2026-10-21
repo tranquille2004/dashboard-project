@@ -37,7 +37,7 @@ const About = () => {
       <Hero
         title={t.title}
         subtitle={t.subtitle}
-        image={IMG("/api/images/ascoli/gallery/img-5497_1_orig.jpg")}
+        image={IMG("/api/img/ascoli/gallery/img-5497_1_orig.jpg")}
       />
 
       {/* Story Section */}
@@ -91,12 +91,12 @@ const About = () => {
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <img
-              src="/api/images/ascoli/gallery/20689781-1380875678699421-9174551204022883676-o_1_orig.jpg"
+              src="/api/img/ascoli/gallery/20689781-1380875678699421-9174551204022883676-o_1_orig.jpg"
               alt="Restaurant"
               className="w-full h-80 object-cover rounded-sm"
             />
             <img
-              src="/api/images/ascoli/gallery/45280374-1885058464947804-146153777123033088-o_2_orig.jpg"
+              src="/api/img/ascoli/gallery/45280374-1885058464947804-146153777123033088-o_2_orig.jpg"
               alt="Restaurant"
               className="w-full h-80 object-cover rounded-sm"
             />

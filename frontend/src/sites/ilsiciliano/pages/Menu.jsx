@@ -10,8 +10,8 @@ const Menu = () => {
   const t = translations.menu;
 
   // Public PDF path — served by backend /api/images/ and proxied through Cloudflare Worker /images/
-  const menuPdfPath = '/api/images/ilsiciliano/menu/il-siciliano-menu.pdf';
-  const menuDownloadPath = '/api/images/ilsiciliano/menu/il-siciliano-menu.pdf';
+  const menuPdfPath = '/api/img/ilsiciliano/menu/il-siciliano-menu.pdf';
+  const menuDownloadPath = '/api/img/ilsiciliano/menu/il-siciliano-menu.pdf';
 
   // QR code ALWAYS points to the production menu PAGE (not preview, not raw PDF)
   const menuFullUrl = 'https://www.ilsiciliano-santodomingo.com/menu';
@@ -21,7 +21,7 @@ const Menu = () => {
 
   // Pre-rendered PDF pages as images — only used on mobile (iframe PDF doesn't work on phones)
   const pages = Array.from({ length: TOTAL_PAGES }, (_, i) =>
-    `/api/images/ilsiciliano/menu/pages/page-${String(i + 1).padStart(2, '0')}.jpg`
+    `/api/img/ilsiciliano/menu/pages/page-${String(i + 1).padStart(2, '0')}.jpg`
   );
 
   const copy = {
@@ -180,17 +180,17 @@ const Menu = () => {
         {/* Feature Images — Smaller below PDF */}
         <div className="grid md:grid-cols-3 gap-6">
           <img
-            src="/api/images/ilsiciliano/gallery/gallery-03.jpg"
+            src="/api/img/ilsiciliano/gallery/gallery-03.jpg"
             alt="Antipasto siciliano"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/api/images/ilsiciliano/menu/pizza.jpg"
+            src="/api/img/ilsiciliano/menu/pizza.jpg"
             alt="Pizza"
             className="w-full h-48 object-cover object-[75%_25%] rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />
           <img
-            src="/api/images/ilsiciliano/menu/dish1.jpg"
+            src="/api/img/ilsiciliano/menu/dish1.jpg"
             alt="Pasta signature"
             className="w-full h-48 object-cover rounded-lg shadow-xl border border-gold/20 hover:scale-105 transition-transform duration-500"
           />

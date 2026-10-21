@@ -32,7 +32,7 @@ const Animales = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/images/sanfrancisco/gallery/gallery-15.jpg" alt="Animales" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
+          <img src="/api/img/sanfrancisco/gallery/gallery-15.jpg" alt="Animales" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -51,7 +51,7 @@ const Animales = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {photoIndexes.map(i => (
-            <img key={i} src={`/api/images/sanfrancisco/gallery/gallery-${i.toString().padStart(2,'0')}.jpg`} alt={`Animal ${i}`} className="w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" />
+            <img key={i} src={`/api/img/sanfrancisco/gallery/gallery-${i.toString().padStart(2,'0')}.jpg`} alt={`Animal ${i}`} className="w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" />
           ))}
         </div>
       </div>

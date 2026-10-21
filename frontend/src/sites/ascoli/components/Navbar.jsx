@@ -62,7 +62,7 @@ const Navbar = () => {
             {/* Logo */}
             <Link to={homePath} className="flex items-center">
               <img
-                src={IMG("/api/images/ascoli/logo/ascoli.jpg")}
+                src={IMG("/api/img/ascoli/logo/ascoli.jpg")}
                 alt="L'Ascoli"
                 className="h-12 w-auto"
                 style={{

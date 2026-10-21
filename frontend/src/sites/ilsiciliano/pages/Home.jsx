@@ -8,7 +8,7 @@ import { ChevronRight } from 'lucide-react';
 // SEO Configuration for Il Siciliano
 const SEO_CONFIG = {
   siteName: 'Il Siciliano',
-  defaultImage: '/api/images/ilsiciliano/home/hero.jpg',
+  defaultImage: '/api/img/ilsiciliano/home/hero.jpg',
   baseUrl: 'https://ilsiciliano.fworksbuilders.com',
   title: 'Il Siciliano | Trattoria Pizzería — Santo Domingo, Ecuador',
   description: 'Il Siciliano — auténtica cocina italiana en Santo Domingo de los Tsáchilas. Pasta fresca, pizza italiana, especialidades de Italia. Reserva tu mesa.',
@@ -60,7 +60,7 @@ const Home = () => {
       {/* Mobile-only logo bar above the video */}
       <div className="md:hidden bg-black flex justify-center items-center pt-24 pb-6">
         <img
-          src="/api/images/ilsiciliano/logo/ilsiciliano-logo.png"
+          src="/api/img/ilsiciliano/logo/ilsiciliano-logo.png"
           alt="Il Siciliano"
           className="h-32 w-auto"
         />
@@ -71,8 +71,8 @@ const Home = () => {
         {/* Video backdrop: compilation of restaurant action */}
         <div className="absolute inset-0 z-0">
           <video
-            src="/api/images/ilsiciliano/home/video/hero-compilation.mp4"
-            poster="/api/images/ilsiciliano/home/video/hero-poster.jpg"
+            src="/api/img/ilsiciliano/home/video/hero-compilation.mp4"
+            poster="/api/img/ilsiciliano/home/video/hero-poster.jpg"
             autoPlay
             muted
             loop
@@ -98,7 +98,7 @@ const Home = () => {
           {/* Logo only visible on desktop (mobile shows logo bar above the video) */}
           <div className="mb-8 hidden md:flex justify-center md:justify-start">
             <img
-              src="/api/images/ilsiciliano/logo/ilsiciliano-logo.png"
+              src="/api/img/ilsiciliano/logo/ilsiciliano-logo.png"
               alt="Il Siciliano"
               className="h-40 md:h-56 lg:h-64 w-auto drop-shadow-[0_10px_40px_rgba(0,0,0,0.7)]"
             />
@@ -134,10 +134,10 @@ const Home = () => {
         {/* Background image: Emanuele in the kitchen */}
         <div className="absolute inset-0 z-0">
           <div className="w-full h-full flex">
-            <img src="/api/images/ilsiciliano/inicio/emanuele-1.jpeg" alt="Emanuele 1" className="flex-1 h-full object-cover" loading="lazy" />
-            <img src="/api/images/ilsiciliano/inicio/emanuele-2.jpeg" alt="Emanuele 2" className="flex-1 h-full object-cover hidden sm:block" loading="lazy" />
-            <img src="/api/images/ilsiciliano/inicio/emanuele-4.jpeg" alt="Emanuele 4" className="flex-1 h-full object-cover hidden md:block" loading="lazy" />
-            <img src="/api/images/ilsiciliano/inicio/emanuele-3.jpeg" alt="Emanuele 3" className="flex-1 h-full object-cover hidden lg:block" loading="lazy" />
+            <img src="/api/img/ilsiciliano/inicio/emanuele-1.jpeg" alt="Emanuele 1" className="flex-1 h-full object-cover" loading="lazy" />
+            <img src="/api/img/ilsiciliano/inicio/emanuele-2.jpeg" alt="Emanuele 2" className="flex-1 h-full object-cover hidden sm:block" loading="lazy" />
+            <img src="/api/img/ilsiciliano/inicio/emanuele-4.jpeg" alt="Emanuele 4" className="flex-1 h-full object-cover hidden md:block" loading="lazy" />
+            <img src="/api/img/ilsiciliano/inicio/emanuele-3.jpeg" alt="Emanuele 3" className="flex-1 h-full object-cover hidden lg:block" loading="lazy" />
           </div>
           {/* Cinematic warm filter for readability and Italian mood */}
           <div
@@ -201,17 +201,17 @@ const Home = () => {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                img: '/api/images/ilsiciliano/menu/dish1.jpg',
+                img: '/api/img/ilsiciliano/menu/dish1.jpg',
                 title: { nl: 'Calidad Italiana', fr: 'Qualité Italienne', en: 'Italian Quality', es: 'Calidad Italiana', de: 'Italienische Qualität', it: 'Qualità Italiana' },
                 desc: { nl: 'Ingredientes sicilianos auténticos', fr: 'Ingrédients italiens authentiques', en: 'Authentic Italian ingredients', es: 'Ingredientes italianos auténticos', de: 'Authentische italienische Zutaten', it: 'Ingredienti italiani autentici' }
               },
               {
-                img: '/api/images/ilsiciliano/menu/pizza.jpg',
+                img: '/api/img/ilsiciliano/menu/pizza.jpg',
                 title: { nl: 'Verse Bereiding', fr: 'Préparation Fraîche', en: 'Fresh Preparation', es: 'Preparación Fresca', de: 'Frische Zubereitung', it: 'Preparazione Fresca' },
                 desc: { nl: 'productos hecho al mano diariamente', fr: 'productos hecho al mano diariamente', en: 'productos hecho al mano diariamente', es: 'productos hecho al mano diariamente', de: 'productos hecho al mano diariamente', it: 'productos hecho al mano diariamente' }
               },
               {
-                img: '/api/images/ilsiciliano/home/ambiance.jpg',
+                img: '/api/img/ilsiciliano/home/ambiance.jpg',
                 title: { nl: 'Elegante Ambiance', fr: 'Ambiance Élégante', en: 'Elegant Ambiance', es: 'Ambiente Elegante', de: 'Elegantes Ambiente', it: 'Ambiente Elegante' },
                 desc: { nl: 'Verfijnde eetervaring', fr: 'Expérience culinaire raffinée', en: 'Refined dining experience', es: 'Experiencia gastronómica refinada', de: 'Raffiniertes Speiseerlebnis', it: 'Esperienza culinaria raffinata' }
               }
