@@ -62,12 +62,16 @@ def put_object(path: str, data: bytes, content_type: str) -> dict:
     resp.raise_for_status()
     return resp.json()
 
+_storage_session = requests.Session()
+_storage_session.mount("https://", requests.adapters.HTTPAdapter(pool_connections=4, pool_maxsize=32))
+
+
 def get_object(path: str) -> tuple:
     """Download file from object storage"""
     key = init_storage()
     if not key:
         raise Exception("Storage not initialized")
-    resp = requests.get(
+    resp = _storage_session.get(
         f"{STORAGE_URL}/objects/{path}",
         headers={"X-Storage-Key": key}, timeout=60
     )
@@ -2327,7 +2331,7 @@ async def serve_image_webp(path: str, request: Request):
         cached = _image_cache.get(key)
         if not cached:
             try:
-                cached = get_object(f"{APP_NAME}/webp/{path}.webp")[0], "image/webp"
+                cached = (await asyncio.to_thread(get_object, f"{APP_NAME}/webp/{path}.webp"))[0], "image/webp"
                 global _image_cache_bytes
                 _image_cache[key] = cached
                 _image_cache_bytes += len(cached[0])
@@ -2356,7 +2360,7 @@ async def serve_image(path: str, request: Request):
         record = None if data is not None else await db.migrated_images.find_one({"original_path": f"/images/{path}"})
         if data is None and record and record.get("storage_path"):
             try:
-                data, content_type = get_object(record["storage_path"])
+                data, content_type = (await asyncio.to_thread(get_object, record["storage_path"]))
                 content_type = record.get("content_type") or content_type
             except Exception as e:
                 logging.warning(f"Failed to get from storage via record, trying direct: {e}")
@@ -2365,7 +2369,7 @@ async def serve_image(path: str, request: Request):
         if data is None:
             try:
                 storage_path = f"{APP_NAME}/images/{path}"
-                data, content_type = get_object(storage_path)
+                data, content_type = (await asyncio.to_thread(get_object, storage_path))
             except Exception:
                 pass
 
@@ -2449,7 +2453,7 @@ async def serve_audio(path: str, request: Request):
         record = await db.migrated_images.find_one({"original_path": f"/audio/{path}"})
         if record and record.get("storage_path"):
             try:
-                data, content_type = get_object(record["storage_path"])
+                data, content_type = (await asyncio.to_thread(get_object, record["storage_path"]))
                 content_type = record.get("content_type") or content_type
             except Exception as e:
                 logging.warning(f"Failed to get audio from storage record: {e}")
@@ -2457,7 +2461,7 @@ async def serve_audio(path: str, request: Request):
         if data is None:
             try:
                 storage_path = f"{APP_NAME}/audio/{path}"
-                data, content_type = get_object(storage_path)
+                data, content_type = (await asyncio.to_thread(get_object, storage_path))
             except Exception:
                 pass
 
@@ -4221,7 +4225,7 @@ async def serve_image_direct(path: str):
         if record and record.get("storage_path"):
             # Serve from object storage
             try:
-                data, content_type = get_object(record["storage_path"])
+                data, content_type = (await asyncio.to_thread(get_object, record["storage_path"]))
                 return Response(content=data, media_type=record.get("content_type", content_type))
             except Exception as e:
                 logging.warning(f"Failed to get from storage: {e}")
