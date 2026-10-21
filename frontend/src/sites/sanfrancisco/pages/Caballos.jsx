@@ -44,7 +44,7 @@ const Caballos = () => {
       price: '$50 / 5 personas'
     },
     {
-      img: 'gallery-07.jpg',
+      img: 'caballos-fotos.jpg',
       title: { es:'Sesión de Fotos con Caballo', en:'Photo Session with Horse', fr:'Séance Photo avec Cheval', it:'Sessione Foto con Cavallo', de:'Fotoshooting mit Pferd' },
       desc: {
         es:'Una experiencia elegante y diferente para fotos memorables junto a nuestros caballos.',

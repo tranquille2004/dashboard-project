@@ -40,3 +40,4 @@ See `/app/memory/test_credentials.md`
 - SF Caballos: "Paseo en Carroza" photo replaced with user photo (caballos-carroza.jpg, uploaded to Object Storage). Waiting for 2 more photos (Paseo a Caballo, Sesión de Fotos). Hero unchanged.
 - Fixed backend lint (insert_one copies, bare except).
 - Pending P1: dynamic opening hours Cantina/Mercato/Ascoli.
+- SF Caballos: "Sesión de Fotos con Caballo" photo replaced (caballos-fotos.jpg, Object Storage). Only "Paseo a Caballo" (gallery-05.jpg) still waiting. Upload helper: /app/memory/scripts/upload_sf.py <public path>
