@@ -1,3 +1,4 @@
+from collections import OrderedDict
 from fastapi import FastAPI, APIRouter, HTTPException, Request, Response, Depends, File, UploadFile
 from fastapi.responses import JSONResponse
 from dotenv import load_dotenv
@@ -2290,18 +2291,27 @@ async def export_migration_records():
 
 
 
+_image_cache = OrderedDict()
+_image_cache_bytes = 0
+IMAGE_CACHE_MAX_ITEM = 3 * 1024 * 1024
+IMAGE_CACHE_MAX_TOTAL = 200 * 1024 * 1024
+
 @api_router.get("/images/{path:path}")
 async def serve_image(path: str, request: Request):
     """Serve images/videos from object storage or local fallback.
     Supports HTTP Range requests so video scrubbing works."""
     try:
-        # Resolve bytes + content_type from storage or local fallback
+        # Resolve bytes + content_type from memory cache, storage or local fallback
         data = None
         content_type = None
+        cached = _image_cache.get(path)
+        if cached:
+            _image_cache.move_to_end(path)
+            data, content_type = cached
 
         # First check if migrated to object storage via DB record
-        record = await db.migrated_images.find_one({"original_path": f"/images/{path}"})
-        if record and record.get("storage_path"):
+        record = None if data is not None else await db.migrated_images.find_one({"original_path": f"/images/{path}"})
+        if data is None and record and record.get("storage_path"):
             try:
                 data, content_type = get_object(record["storage_path"])
                 content_type = record.get("content_type") or content_type
@@ -2329,6 +2339,14 @@ async def serve_image(path: str, request: Request):
 
         if data is None:
             raise HTTPException(status_code=404, detail="Image not found")
+
+        if not cached and len(data) <= IMAGE_CACHE_MAX_ITEM:
+            global _image_cache_bytes
+            _image_cache[path] = (data, content_type)
+            _image_cache_bytes += len(data)
+            while _image_cache_bytes > IMAGE_CACHE_MAX_TOTAL:
+                _, (old_data, _) = _image_cache.popitem(last=False)
+                _image_cache_bytes -= len(old_data)
 
         total = len(data)
         range_header = request.headers.get("range") or request.headers.get("Range")

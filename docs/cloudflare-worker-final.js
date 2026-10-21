@@ -139,8 +139,39 @@ function renderInConstruction(siteKey) {
 // MAIN HANDLER
 // =====================================================
 
+// IMAGES: proxy /images/ to /api/images/ with Cloudflare edge cache (Range requests bypass cache)
+async function serveImage(request, ctx, pathname) {
+  const apiUrl = PREVIEW_URL + '/api' + pathname;
+  const range = request.headers.get('Range');
+  const cache = caches.default;
+  const cacheKey = new Request(new URL(request.url).origin + pathname, { method: 'GET' });
+
+  if (!range && request.method === 'GET') {
+    const hit = await cache.match(cacheKey);
+    if (hit) return hit;
+  }
+
+  try {
+    const upstream = await fetch(apiUrl, { headers: range ? { 'Range': range } : {} });
+    const headers = new Headers();
+    headers.set('Content-Type', upstream.headers.get('Content-Type') || 'image/jpeg');
+    headers.set('Cache-Control', upstream.ok ? 'public, max-age=31536000, immutable' : 'no-cache, no-store, must-revalidate');
+    headers.set('Access-Control-Allow-Origin', '*');
+    headers.set('Accept-Ranges', 'bytes');
+    if (upstream.headers.get('Content-Range')) headers.set('Content-Range', upstream.headers.get('Content-Range'));
+    if (upstream.headers.get('Content-Length')) headers.set('Content-Length', upstream.headers.get('Content-Length'));
+    const response = new Response(upstream.body, { status: upstream.status, headers });
+    if (!range && upstream.status === 200 && request.method === 'GET') {
+      ctx.waitUntil(cache.put(cacheKey, response.clone()));
+    }
+    return response;
+  } catch (e) {
+    return new Response('Image not found', { status: 404, headers: { 'Cache-Control': 'no-cache' } });
+  }
+}
+
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const hostname = url.hostname;
     const pathname = url.pathname;
@@ -153,23 +184,7 @@ export default {
     // Voor "In Constructie" domeinen: serveer images/video via proxy, HTML = construction page
     if (hostname in IN_CONSTRUCTION) {
       if (pathname.startsWith('/images/')) {
-        const apiUrl = PREVIEW_URL + '/api' + pathname;
-        try {
-          const upstream = await fetch(apiUrl, {
-            headers: { 'Range': request.headers.get('Range') || '' }
-          });
-          const cacheControl = upstream.ok ? 'public, max-age=31536000' : 'no-cache, no-store, must-revalidate';
-          const headers = new Headers();
-          headers.set('Content-Type', upstream.headers.get('Content-Type') || 'image/jpeg');
-          headers.set('Cache-Control', cacheControl);
-          headers.set('Access-Control-Allow-Origin', '*');
-          headers.set('Accept-Ranges', 'bytes');
-          if (upstream.headers.get('Content-Range')) headers.set('Content-Range', upstream.headers.get('Content-Range'));
-          if (upstream.headers.get('Content-Length')) headers.set('Content-Length', upstream.headers.get('Content-Length'));
-          return new Response(upstream.body, { status: upstream.status, headers });
-        } catch (e) {
-          return new Response('Image not found', { status: 404 });
-        }
+        return serveImage(request, ctx, pathname);
       }
       return renderInConstruction(IN_CONSTRUCTION[hostname]);
     }
@@ -204,23 +219,7 @@ export default {
 
     // IMAGES: Proxy /images/ to /api/images/ (with Range support for video scrubbing)
     if (pathname.startsWith('/images/')) {
-      const apiUrl = PREVIEW_URL + '/api' + pathname;
-      try {
-        const upstream = await fetch(apiUrl, {
-          headers: { 'Range': request.headers.get('Range') || '' }
-        });
-        const cacheControl = upstream.ok ? 'public, max-age=31536000' : 'no-cache, no-store, must-revalidate';
-        const headers = new Headers();
-        headers.set('Content-Type', upstream.headers.get('Content-Type') || 'image/jpeg');
-        headers.set('Cache-Control', cacheControl);
-        headers.set('Access-Control-Allow-Origin', '*');
-        headers.set('Accept-Ranges', 'bytes');
-        if (upstream.headers.get('Content-Range')) headers.set('Content-Range', upstream.headers.get('Content-Range'));
-        if (upstream.headers.get('Content-Length')) headers.set('Content-Length', upstream.headers.get('Content-Length'));
-        return new Response(upstream.body, { status: upstream.status, headers });
-      } catch (e) {
-        return new Response('Image not found', { status: 404, headers: { 'Cache-Control': 'no-cache' } });
-      }
+      return serveImage(request, ctx, pathname);
     }
 
     // SEO FILES

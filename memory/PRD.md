@@ -41,3 +41,4 @@ See `/app/memory/test_credentials.md`
 - Fixed backend lint (insert_one copies, bare except).
 - Pending P1: dynamic opening hours Cantina/Mercato/Ascoli.
 - SF Caballos: "Sesión de Fotos con Caballo" photo replaced (caballos-fotos.jpg, Object Storage). Only "Paseo a Caballo" (gallery-05.jpg) still waiting. Upload helper: /app/memory/scripts/upload_sf.py <public path>
+- Image speed: backend in-memory LRU cache in serve_image (200MB total, 3MB/item) + Worker edge cache (caches.default) via serveImage() in docs/cloudflare-worker-final.js — user must paste worker into Cloudflare. Applies to all sites.
