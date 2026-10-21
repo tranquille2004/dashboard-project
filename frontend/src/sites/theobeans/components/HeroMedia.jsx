@@ -37,8 +37,8 @@ export const HeroMedia = () => {
         style={{ opacity: showVideo ? 1 : 0, transition: 'opacity 1.6s ease-in-out' }}
         data-testid="hero-video"
       >
-        <source src="/api/img/theobeans/video/plantage.mp4" type="video/mp4" />
-        <source src="/api/img/theobeans/video/plantage.webm" type="video/webm" />
+        <source src="/api/img/theobeans/video/plantage-v2.mp4" type="video/mp4" />
+        <source src="/api/img/theobeans/video/plantage-v2.webm" type="video/webm" />
       </video>
       <style>{`
         @keyframes tbKenBurns { from { transform: scale(1); } to { transform: scale(1.12); } }
