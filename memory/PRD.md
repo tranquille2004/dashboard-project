@@ -53,3 +53,4 @@ See `/app/memory/test_credentials.md`
 - Theobeans Home (revised): separate video section REMOVED; hero now uses components/HeroMedia.jsx: photo w/ Ken Burns 6s -> crossfade to plantage video (mp4+webm, 10s) -> back to photo, loop. Same warm overlay.
 - Theobeans hero video v2: plantage-v2.mp4/webm = first 10s (calmest per motion analysis), deshake stabilized, full vertical video centered over blurred landscape fill 1280x720.
 - SF Quiénes Somos (About.jsx): photo replaced with quienes-somos.jpg (rider on brown horse). Fixed preview compile error: null guard in frontend/plugins/visual-edits/babel-metadata-plugin.js (importPath.parentPath.parentPath).
+- SF Hospedaje hero: hospedaje-portada.jpg (hammock gazebo + jacuzzi), objectPosition center 60%.

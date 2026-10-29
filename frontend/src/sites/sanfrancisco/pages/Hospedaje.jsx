@@ -63,7 +63,7 @@ const Hospedaje = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/gallery-02.jpg" alt="Hospedaje" className="w-full h-full object-cover" fetchpriority="high" decoding="async" />
+          <img src="/api/img/sanfrancisco/gallery/hospedaje-portada.jpg" alt="Hospedaje" className="w-full h-full object-cover" style={{objectPosition: "center 60%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
