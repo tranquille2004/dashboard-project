@@ -40,7 +40,7 @@ const About = () => {
 
         {/* Hero image + Story */}
         <div className="grid md:grid-cols-2 gap-12 mb-20 items-center">
-          <img src="/api/img/sanfrancisco/gallery/gallery-01.jpg" alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
+          <img src="/api/img/sanfrancisco/gallery/quienes-somos.jpg" alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
           <div className="space-y-6 leading-relaxed text-cream/90 text-lg" style={{color:'#F5E6CA'}}>
             <p>{story[language]}</p>
           </div>

@@ -52,3 +52,4 @@ See `/app/memory/test_credentials.md`
 - ROOT CAUSE slow images (fixed): sync get_object() inside async serve_image blocked event loop -> all image requests serialized. Now asyncio.to_thread + pooled requests.Session. 20 parallel uncached: 3.7s staircase -> ~0.6s.
 - Theobeans Home (revised): separate video section REMOVED; hero now uses components/HeroMedia.jsx: photo w/ Ken Burns 6s -> crossfade to plantage video (mp4+webm, 10s) -> back to photo, loop. Same warm overlay.
 - Theobeans hero video v2: plantage-v2.mp4/webm = first 10s (calmest per motion analysis), deshake stabilized, full vertical video centered over blurred landscape fill 1280x720.
+- SF Quiénes Somos (About.jsx): photo replaced with quienes-somos.jpg (rider on brown horse). Fixed preview compile error: null guard in frontend/plugins/visual-edits/babel-metadata-plugin.js (importPath.parentPath.parentPath).
