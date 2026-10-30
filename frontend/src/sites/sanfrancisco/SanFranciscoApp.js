@@ -7,6 +7,7 @@ import { BasePathProvider } from "./contexts/BasePathContext";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
+import PageLightbox from "./components/PageLightbox";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Hospedaje from "./pages/Hospedaje";
@@ -63,6 +64,7 @@ function SanFranciscoAppInner({ siteConfig }) {
         type={siteConfig?.special_announcement_type || 'info'}
         active={siteConfig?.special_announcement_active}
       />
+      <PageLightbox>
       <Routes>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
@@ -76,6 +78,7 @@ function SanFranciscoAppInner({ siteConfig }) {
         <Route path="gallery" element={<Gallery />} />
         <Route path="*" element={<Home />} />
       </Routes>
+      </PageLightbox>
       <Footer />
     </>
   );

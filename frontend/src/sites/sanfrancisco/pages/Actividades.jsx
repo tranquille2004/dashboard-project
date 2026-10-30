@@ -39,7 +39,7 @@ const Actividades = () => {
 
   const extrasList = [
     { img: 'gallery-23.jpg', name: { es:'Paseo a Caballo', en:'Horse Ride', fr:'Balade à Cheval', it:'Cavalcata', de:'Reittour' }, price: '$25 / persona' },
-    { img: 'gallery-24.jpg', name: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' }, price: '$50 / 5 pers.' },
+    { img: 'actividades-carroza-sm.jpg', name: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' }, price: '$50 / 5 pers.' },
     { img: 'gallery-25.jpg', name: { es:'Columpio Extremo', en:'Extreme Swing', fr:'Balançoire Extrême', it:'Altalena Estrema', de:'Extremschaukel' }, price: '$10 / persona' },
     { img: 'gallery-22.jpg', name: { es:'Bicicleta Aérea', en:'Sky Bike', fr:'Vélo Aérien', it:'Bicicletta Aerea', de:'Luftrad' }, price: '$10 / persona' }
   ];
