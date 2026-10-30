@@ -26,6 +26,7 @@ const Hospedaje = () => {
   const plans = [
     {
       key: 'escapada',
+      img: 'hospedaje-escapada.jpg',
       name: { es:'Escapada Real en Pareja', en:'Royal Couple Getaway', fr:'Escapade Royale en Couple', it:'Fuga Reale per Coppia', de:'Königliche Auszeit zu Zweit' },
       tag: { es:'Romance · Naturaleza · Relax', en:'Romance · Nature · Relaxation', fr:'Romance · Nature · Détente', it:'Romanticismo · Natura · Relax', de:'Romantik · Natur · Entspannung' },
       capacity: '2 adultos',
@@ -42,6 +43,7 @@ const Hospedaje = () => {
     },
     {
       key: 'familiar',
+      img: 'gallery-04.jpg',
       name: { es:'Aventura Familiar', en:'Family Adventure', fr:'Aventure en Famille', it:'Avventura Familiare', de:'Familienabenteuer' },
       tag: { es:'Naturaleza · Familia · Cultura Campestre', en:'Nature · Family · Country Culture', fr:'Nature · Famille · Culture Champêtre', it:'Natura · Famiglia · Cultura Campestre', de:'Natur · Familie · Landkultur' },
       capacity: '2 adultos + 2 niños',
@@ -77,9 +79,9 @@ const Hospedaje = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid lg:grid-cols-2 gap-8 mb-12">
-          {plans.map((plan, idx) => (
+          {plans.map((plan) => (
             <div key={plan.key} className="hover-lift bg-gradient-to-br from-gray-900 to-black rounded-lg border border-gold/30 overflow-hidden">
-              <img src={`/api/img/sanfrancisco/gallery/gallery-${(idx + 3).toString().padStart(2,'0')}.jpg`} alt={plan.name[language]} className="w-full h-64 object-cover" loading="lazy" decoding="async" />
+              <img src={`/api/img/sanfrancisco/gallery/${plan.img}`} alt={plan.name[language]} className="w-full h-64 object-cover" loading="lazy" decoding="async" />
               <div className="p-8">
                 <p className="text-gold uppercase tracking-widest text-xs font-semibold mb-2">{plan.tag[language]}</p>
                 <h3 className="text-3xl font-bold text-cream mb-3" style={{color:'#F5E6CA'}}>{plan.name[language]}</h3>

@@ -54,3 +54,4 @@ See `/app/memory/test_credentials.md`
 - Theobeans hero video v2: plantage-v2.mp4/webm = first 10s (calmest per motion analysis), deshake stabilized, full vertical video centered over blurred landscape fill 1280x720.
 - SF Quiénes Somos (About.jsx): photo replaced with quienes-somos.jpg (rider on brown horse). Fixed preview compile error: null guard in frontend/plugins/visual-edits/babel-metadata-plugin.js (importPath.parentPath.parentPath).
 - SF Hospedaje hero: hospedaje-portada.jpg (hammock gazebo + jacuzzi), objectPosition center 60%.
+- SF Hospedaje plans now have per-plan img field: escapada=hospedaje-escapada.jpg (room view on hammock), familiar=gallery-04.jpg.
