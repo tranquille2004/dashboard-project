@@ -38,7 +38,7 @@ const Actividades = () => {
   };
 
   const extrasList = [
-    { img: 'gallery-23.jpg', name: { es:'Paseo a Caballo', en:'Horse Ride', fr:'Balade à Cheval', it:'Cavalcata', de:'Reittour' }, price: '$25 / persona' },
+    { img: 'actividades-caballo2-sm.jpg', pos: 'center 30%', name: { es:'Paseo a Caballo', en:'Horse Ride', fr:'Balade à Cheval', it:'Cavalcata', de:'Reittour' }, price: '$25 / persona' },
     { img: 'actividades-carroza-sm.jpg', name: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' }, price: '$50 / 5 pers.' },
     { img: 'actividades-columpio-sm.jpg', name: { es:'Columpio Extremo', en:'Extreme Swing', fr:'Balançoire Extrême', it:'Altalena Estrema', de:'Extremschaukel' }, price: '$10 / persona' },
     { img: 'gallery-22.jpg', name: { es:'Bicicleta Aérea', en:'Sky Bike', fr:'Vélo Aérien', it:'Bicicletta Aerea', de:'Luftrad' }, price: '$10 / persona' }
@@ -97,7 +97,7 @@ const Actividades = () => {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           {extrasList.map((ex, idx) => (
             <div key={idx} className="hover-lift bg-gradient-to-br from-gray-900 to-black rounded-lg border border-gold/20 overflow-hidden">
-              <img src={`/api/img/sanfrancisco/gallery/${ex.img}`} alt={ex.name[language]} className="w-full h-40 object-cover" loading="lazy" decoding="async" />
+              <img src={`/api/img/sanfrancisco/gallery/${ex.img}`} style={{ objectPosition: ex.pos || 'center' }} alt={ex.name[language]} className="w-full h-40 object-cover" loading="lazy" decoding="async" />
               <div className="p-5">
                 <h3 className="text-lg font-bold text-cream mb-2" style={{color:'#F5E6CA'}}>{ex.name[language]}</h3>
                 <p className="text-2xl font-bold text-gold">{ex.price}</p>

@@ -62,3 +62,5 @@ See `/app/memory/test_credentials.md`
 - SF: global PageLightbox (components/PageLightbox.jsx) wraps Routes: click any content img (not in a/button/[data-no-lightbox], >=120px) -> fullscreen, prev/next, keys, swipe, counter. Gallery page excluded (own lightbox). Actividades Carroza = actividades-carroza-sm.jpg. Animales now 10 photos (+animales-6/7: ostriches, mini pony), grid lg 5 cols.
 - SF Actividades Columpio Extremo = actividades-columpio-sm.jpg
 - SF Actividades Pase del Día image = actividades-pase-sm.jpg (family in pool)
+- SF Actividades Paseo a Caballo = actividades-caballo-sm.jpg (pos center 62%). Extras support pos.
+- (update) Paseo a Caballo now actividades-caballo2-sm.jpg (cropped sky away), pos center 30%.
