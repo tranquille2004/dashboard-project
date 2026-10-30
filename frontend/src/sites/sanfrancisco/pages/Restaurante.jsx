@@ -32,6 +32,7 @@ const Restaurante = () => {
       it:'Piatti tradizionali preparati con ingredienti freschi e locali. Specialità ecuadoriane e opzioni per tutta la famiglia.',
       de:'Traditionelle Gerichte mit frischen, lokalen Zutaten. Ecuadorianische Spezialitäten und Optionen für die ganze Familie.'
     },
+    galleryTitle: { es:'Nuestros Platos', en:'Our Dishes', fr:'Nos Plats', it:'I Nostri Piatti', de:'Unsere Gerichte' },
     comingSoon: { es:'Carta completa próximamente', en:'Full menu coming soon', fr:'Carte complète bientôt', it:'Menu completo prossimamente', de:'Vollständige Karte bald verfügbar' },
     reserveLabel: { es:'Reservar mesa por WhatsApp', en:'Reserve a table via WhatsApp', fr:'Réserver une table sur WhatsApp', it:'Prenota un tavolo via WhatsApp', de:'Tisch per WhatsApp reservieren' }
   };
@@ -65,6 +66,15 @@ const Restaurante = () => {
             <h2 className="text-2xl font-bold text-gold mb-3">{labels.mainTitle[language]}</h2>
             <p className="text-cream/80 leading-relaxed" style={{color:'rgba(245,230,202,0.8)'}}>{labels.mainDesc[language]}</p>
             <p className="text-gold mt-4 text-sm italic">— {labels.comingSoon[language]} —</p>
+          </div>
+        </div>
+
+        <div className="mb-14" data-testid="restaurant-gallery">
+          <h2 className="text-3xl font-bold text-gold text-center mb-8">{labels.galleryTitle[language]}</h2>
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+            {[1, 2, 3, 4, 5].map((n) => (
+              <img key={n} src={`/api/img/sanfrancisco/gallery/restaurante-${n}-sm.jpg`} alt={`${labels.galleryTitle[language]} ${n}`} className="w-full aspect-[3/4] object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`restaurant-photo-${n}`} />
+            ))}
           </div>
         </div>
 

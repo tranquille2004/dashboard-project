@@ -67,3 +67,4 @@ See `/app/memory/test_credentials.md`
 - SF Animales: +animales-8-sm.jpg (family with llamas) first, wide col-span-2; grid lg 4 cols (11 photos = 12 slots).
 - SF Actividades hero = actividades-portada-sm.jpg (tower+sky bike, 1300px).
 - SF Actividades Bicicleta Aérea = actividades-bicicleta-sm.jpg
+- SF Restaurante: "Nuestros Platos" gallery (restaurante-1..5-sm.jpg, 900px vertical, 5 cols) between cards and WhatsApp button; title in 5 langs.
