@@ -6,12 +6,12 @@ import server
 from PIL import Image, ImageOps
 
 src, rel = sys.argv[1], sys.argv[2]
-max_px = int(sys.argv[3]) if len(sys.argv) > 3 else 1920
+max_px = int(sys.argv[3]) if len(sys.argv) > 3 else 1600
 raw = urllib.request.urlopen(src).read() if src.startswith('http') else open(src, 'rb').read()
 im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert('RGB')
 im.thumbnail((max_px, max_px))
-jpg = io.BytesIO(); im.save(jpg, 'JPEG', quality=78, optimize=True, progressive=True)
-webp = io.BytesIO(); im.save(webp, 'WEBP', quality=75, method=6)
+jpg = io.BytesIO(); im.save(jpg, 'JPEG', quality=74, optimize=True, progressive=True)
+webp = io.BytesIO(); im.save(webp, 'WEBP', quality=68, method=6)
 open(f'/app/frontend/public/images/{rel}', 'wb').write(jpg.getvalue())
 server.put_object(f"{server.APP_NAME}/images/{rel}", jpg.getvalue(), 'image/jpeg')
 server.put_object(f"{server.APP_NAME}/webp/{rel}.webp", webp.getvalue(), 'image/webp')

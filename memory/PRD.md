@@ -55,3 +55,4 @@ See `/app/memory/test_credentials.md`
 - SF Quiénes Somos (About.jsx): photo replaced with quienes-somos.jpg (rider on brown horse). Fixed preview compile error: null guard in frontend/plugins/visual-edits/babel-metadata-plugin.js (importPath.parentPath.parentPath).
 - SF Hospedaje hero: hospedaje-portada.jpg (hammock gazebo + jacuzzi), objectPosition center 60%.
 - SF Hospedaje plans now have per-plan img field: escapada=hospedaje-escapada.jpg (room view on hammock), familiar=gallery-04.jpg.
+- RULE (user): keep photos light. add_photo.py defaults now max 1600px, jpg q74, webp q68. Cards: use max 1000px. All SF custom photos re-made as *-sm.jpg (cards 45-88KB, heroes ~160-177KB webp).

@@ -26,7 +26,7 @@ const Hospedaje = () => {
   const plans = [
     {
       key: 'escapada',
-      img: 'hospedaje-escapada.jpg',
+      img: 'hospedaje-escapada-sm.jpg',
       name: { es:'Escapada Real en Pareja', en:'Royal Couple Getaway', fr:'Escapade Royale en Couple', it:'Fuga Reale per Coppia', de:'Königliche Auszeit zu Zweit' },
       tag: { es:'Romance · Naturaleza · Relax', en:'Romance · Nature · Relaxation', fr:'Romance · Nature · Détente', it:'Romanticismo · Natura · Relax', de:'Romantik · Natur · Entspannung' },
       capacity: '2 adultos',
@@ -43,7 +43,8 @@ const Hospedaje = () => {
     },
     {
       key: 'familiar',
-      img: 'gallery-04.jpg',
+      img: 'hospedaje-familiar-sm.jpg',
+      imgPos: 'center 11%',
       name: { es:'Aventura Familiar', en:'Family Adventure', fr:'Aventure en Famille', it:'Avventura Familiare', de:'Familienabenteuer' },
       tag: { es:'Naturaleza · Familia · Cultura Campestre', en:'Nature · Family · Country Culture', fr:'Nature · Famille · Culture Champêtre', it:'Natura · Famiglia · Cultura Campestre', de:'Natur · Familie · Landkultur' },
       capacity: '2 adultos + 2 niños',
@@ -65,7 +66,7 @@ const Hospedaje = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/hospedaje-portada.jpg" alt="Hospedaje" className="w-full h-full object-cover" style={{objectPosition: "center 60%"}} fetchpriority="high" decoding="async" />
+          <img src="/api/img/sanfrancisco/gallery/hospedaje-portada-sm.jpg" alt="Hospedaje" className="w-full h-full object-cover" style={{objectPosition: "center 60%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -81,7 +82,7 @@ const Hospedaje = () => {
         <div className="grid lg:grid-cols-2 gap-8 mb-12">
           {plans.map((plan) => (
             <div key={plan.key} className="hover-lift bg-gradient-to-br from-gray-900 to-black rounded-lg border border-gold/30 overflow-hidden">
-              <img src={`/api/img/sanfrancisco/gallery/${plan.img}`} alt={plan.name[language]} className="w-full h-64 object-cover" loading="lazy" decoding="async" />
+              <img src={`/api/img/sanfrancisco/gallery/${plan.img}`} alt={plan.name[language]} className="w-full h-64 object-cover" style={{ objectPosition: plan.imgPos || "center" }} loading="lazy" decoding="async" />
               <div className="p-8">
                 <p className="text-gold uppercase tracking-widest text-xs font-semibold mb-2">{plan.tag[language]}</p>
                 <h3 className="text-3xl font-bold text-cream mb-3" style={{color:'#F5E6CA'}}>{plan.name[language]}</h3>

@@ -20,7 +20,7 @@ const Caballos = () => {
 
   const experiences = [
     {
-      img: 'caballos-paseo.jpg',
+      img: 'caballos-paseo-sm.jpg',
       title: { es:'Paseo a Caballo (15 min)', en:'Horse Ride (15 min)', fr:'Balade à Cheval (15 min)', it:'Passeggiata a Cavallo (15 min)', de:'Reittour (15 Min)' },
       desc: {
         es:'Recorre senderos tranquilos en una experiencia segura y guiada. Perfecto para todas las edades y niveles.',
@@ -32,7 +32,7 @@ const Caballos = () => {
       price: '$25 / persona'
     },
     {
-      img: 'caballos-carroza.jpg',
+      img: 'caballos-carroza-sm.jpg',
       title: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' },
       desc: {
         es:'Una experiencia encantadora, perfecta para compartir en pareja, familia o eventos especiales.',
@@ -44,7 +44,7 @@ const Caballos = () => {
       price: '$50 / 5 personas'
     },
     {
-      img: 'caballos-fotos.jpg',
+      img: 'caballos-fotos-sm.jpg',
       title: { es:'Sesión de Fotos con Caballo', en:'Photo Session with Horse', fr:'Séance Photo avec Cheval', it:'Sessione Foto con Cavallo', de:'Fotoshooting mit Pferd' },
       desc: {
         es:'Una experiencia elegante y diferente para fotos memorables junto a nuestros caballos.',
@@ -62,7 +62,7 @@ const Caballos = () => {
       {/* Hero with background image */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/caballos-portada.jpg" alt="Caballos" className="w-full h-full object-cover" style={{objectPosition: "center 45%"}} fetchpriority="high" decoding="async" />
+          <img src="/api/img/sanfrancisco/gallery/caballos-portada-sm.jpg" alt="Caballos" className="w-full h-full object-cover" style={{objectPosition: "center 45%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
