@@ -41,7 +41,7 @@ const Actividades = () => {
     { img: 'actividades-caballo2-sm.jpg', pos: 'center 30%', name: { es:'Paseo a Caballo', en:'Horse Ride', fr:'Balade à Cheval', it:'Cavalcata', de:'Reittour' }, price: '$25 / persona' },
     { img: 'actividades-carroza-sm.jpg', name: { es:'Paseo en Carroza', en:'Carriage Ride', fr:'Tour en Calèche', it:'Giro in Carrozza', de:'Kutschfahrt' }, price: '$50 / 5 pers.' },
     { img: 'actividades-columpio-sm.jpg', name: { es:'Columpio Extremo', en:'Extreme Swing', fr:'Balançoire Extrême', it:'Altalena Estrema', de:'Extremschaukel' }, price: '$10 / persona' },
-    { img: 'gallery-22.jpg', name: { es:'Bicicleta Aérea', en:'Sky Bike', fr:'Vélo Aérien', it:'Bicicletta Aerea', de:'Luftrad' }, price: '$10 / persona' }
+    { img: 'actividades-bicicleta-sm.jpg', pos: 'center 55%', name: { es:'Bicicleta Aérea', en:'Sky Bike', fr:'Vélo Aérien', it:'Bicicletta Aerea', de:'Luftrad' }, price: '$10 / persona' }
   ];
 
   return (
