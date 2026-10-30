@@ -25,6 +25,7 @@ const Animales = () => {
   };
 
   const photos = [
+    { file: 'animales-8-sm.jpg', wide: true, pos: 'center 35%' },
     { file: 'gallery-12.jpg' },
     { file: 'animales-1-sm.jpg' },
     { file: 'animales-4-sm.jpg', pos: 'center 20%' },
@@ -59,9 +60,9 @@ const Animales = () => {
           <p className="text-cream/90 text-center leading-relaxed text-lg" style={{color:'rgba(245,230,202,0.9)'}}>{labels.intro[language]}</p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {photos.map((p, i) => (
-            <img key={p.file} src={`/api/img/sanfrancisco/gallery/${p.file}`} alt={`Animal ${i + 1}`} style={{ objectPosition: p.pos || 'center' }} className="w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`animal-photo-${i + 1}`} />
+            <img key={p.file} src={`/api/img/sanfrancisco/gallery/${p.file}`} alt={`Animal ${i + 1}`} style={{ objectPosition: p.pos || 'center' }} className={`${p.wide ? 'col-span-2' : ''} w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all`} loading="lazy" decoding="async" data-testid={`animal-photo-${i + 1}`} />
           ))}
         </div>
       </div>
