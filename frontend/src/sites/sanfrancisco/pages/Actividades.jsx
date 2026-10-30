@@ -65,7 +65,7 @@ const Actividades = () => {
         {/* Day Pass card */}
         <div className="bg-gradient-to-br from-gray-900 to-black rounded-lg border border-gold/30 overflow-hidden mb-12">
           <div className="grid md:grid-cols-2">
-            <img src="/api/img/sanfrancisco/gallery/gallery-16.jpg" alt="Pase del día" className="w-full h-full min-h-[300px] object-cover" loading="lazy" decoding="async" />
+            <img src="/api/img/sanfrancisco/gallery/actividades-pase-sm.jpg" alt="Pase del día" className="w-full h-full min-h-[300px] object-cover" loading="lazy" decoding="async" />
             <div className="p-8">
               <h2 className="text-3xl font-bold text-gold mb-2">{labels.passTitle[language]}</h2>
               <p className="text-cream/80 mb-6" style={{color:'rgba(245,230,202,0.8)'}}>{labels.passDesc[language]}</p>
