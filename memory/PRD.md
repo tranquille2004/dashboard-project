@@ -60,3 +60,4 @@ See `/app/memory/test_credentials.md`
 - SF Animales grid: 8 photos (kept gallery-12/19/20 = old pos 3,10,11; added animales-1..5-sm.jpg: pony, ducks x2, rooster, couple+swans).
 - SF Actividades: extras now have img field. Bicicleta Aérea = gallery-22 (sky bike tower, moved from Pase del Día). Pase del Día = gallery-16 (pool). Extras Caballo/Carroza/Columpio still show gallery-23/24/25 (swans/ducks) - suggested to user to fix.
 - SF: global PageLightbox (components/PageLightbox.jsx) wraps Routes: click any content img (not in a/button/[data-no-lightbox], >=120px) -> fullscreen, prev/next, keys, swipe, counter. Gallery page excluded (own lightbox). Actividades Carroza = actividades-carroza-sm.jpg. Animales now 10 photos (+animales-6/7: ostriches, mini pony), grid lg 5 cols.
+- SF Actividades Columpio Extremo = actividades-columpio-sm.jpg
