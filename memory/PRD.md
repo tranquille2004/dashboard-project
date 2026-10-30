@@ -57,3 +57,4 @@ See `/app/memory/test_credentials.md`
 - SF Hospedaje plans now have per-plan img field: escapada=hospedaje-escapada.jpg (room view on hammock), familiar=gallery-04.jpg.
 - RULE (user): keep photos light. add_photo.py defaults now max 1600px, jpg q74, webp q68. Cards: use max 1000px. All SF custom photos re-made as *-sm.jpg (cards 45-88KB, heroes ~160-177KB webp).
 - SF Restaurante hero: restaurante-portada-sm.jpg (El Olivo building). NOTE: user often checks live before deploy finishes; verified live bundle had all photos on 2026-10-30.
+- SF Animales grid: 8 photos (kept gallery-12/19/20 = old pos 3,10,11; added animales-1..5-sm.jpg: pony, ducks x2, rooster, couple+swans).

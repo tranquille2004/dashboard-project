@@ -24,8 +24,16 @@ const Animales = () => {
     }
   };
 
-  // Show 12 photos in a grid (from gallery)
-  const photoIndexes = [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21];
+  const photos = [
+    { file: 'gallery-12.jpg' },
+    { file: 'animales-1-sm.jpg' },
+    { file: 'animales-4-sm.jpg', pos: 'center 20%' },
+    { file: 'gallery-19.jpg' },
+    { file: 'animales-2-sm.jpg' },
+    { file: 'animales-5-sm.jpg', pos: 'center 80%' },
+    { file: 'gallery-20.jpg' },
+    { file: 'animales-3-sm.jpg' },
+  ];
 
   return (
     <div className="min-h-screen bg-black">
@@ -50,8 +58,8 @@ const Animales = () => {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {photoIndexes.map(i => (
-            <img key={i} src={`/api/img/sanfrancisco/gallery/gallery-${i.toString().padStart(2,'0')}.jpg`} alt={`Animal ${i}`} className="w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" />
+          {photos.map((p, i) => (
+            <img key={p.file} src={`/api/img/sanfrancisco/gallery/${p.file}`} alt={`Animal ${i + 1}`} style={{ objectPosition: p.pos || 'center' }} className="w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`animal-photo-${i + 1}`} />
           ))}
         </div>
       </div>
