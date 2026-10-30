@@ -65,3 +65,4 @@ See `/app/memory/test_credentials.md`
 - SF Actividades Paseo a Caballo = actividades-caballo-sm.jpg (pos center 62%). Extras support pos.
 - (update) Paseo a Caballo now actividades-caballo2-sm.jpg (cropped sky away), pos center 30%.
 - SF Animales: +animales-8-sm.jpg (family with llamas) first, wide col-span-2; grid lg 4 cols (11 photos = 12 slots).
+- SF Actividades hero = actividades-portada-sm.jpg (tower+sky bike, 1300px).
