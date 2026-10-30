@@ -71,9 +71,9 @@ const Restaurante = () => {
 
         <div className="mb-14" data-testid="restaurant-gallery">
           <h2 className="text-3xl font-bold text-gold text-center mb-8">{labels.galleryTitle[language]}</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <img key={n} src={`/api/img/sanfrancisco/gallery/restaurante-${n}-sm.jpg`} alt={`${labels.galleryTitle[language]} ${n}`} className="w-full aspect-[3/4] object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`restaurant-photo-${n}`} />
+          <div className="flex flex-wrap justify-center gap-4">
+            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+              <img key={n} src={`/api/img/sanfrancisco/gallery/restaurante-${n}-sm.jpg`} alt={`${labels.galleryTitle[language]} ${n}`} className="w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] aspect-[3/4] object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`restaurant-photo-${n}`} />
             ))}
           </div>
         </div>
