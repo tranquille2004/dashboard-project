@@ -32,7 +32,7 @@ const Footer = () => {
           <div>
             <h3 className="text-gold font-bold text-lg mb-4 uppercase tracking-wider">{labels.contact[language]}</h3>
             <div className="space-y-3 text-sm">
-              <a href={`tel:+593999060566`} className="flex items-center gap-2 hover:text-gold transition-colors">
+              <a href={`tel:${translations.contact.phone.replace(/[^\d+]/g, "")}`} className="flex items-center gap-2 hover:text-gold transition-colors">
                 <Phone size={16} className="text-gold" />
                 <span>{t.contact.phone}</span>
               </a>

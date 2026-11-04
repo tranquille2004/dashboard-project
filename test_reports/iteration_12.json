@@ -1,0 +1,40 @@
+{
+  "summary": "Tested the San Francisco Hacienda client dashboard (photos, contact and prices editor) end to end: backend API with pytest and UI/integration with Playwright. Every requested flow worked: login, dashboard tabs, the SF logo, current photos shown (6 main photos + 11/7/94 gallery photos), replacing hero_animales, adding and deleting an Animales gallery photo (11->12->11 in the dashboard and on the public page), and saving the escapada price and phone (shown on hospedaje, contacto and the footer). Regression passed with 0 broken images on home, caballos, hospedaje, actividades, restaurante (7 restaurant-photo), about, gallery (94 thumbs plus lightbox), animales and contacto. Bug found: tap-to-call tel: links are hardcoded, so they still dial the old number after the phone is changed. Original state restored: PUT /api/site-admin/content {} was sent and GET /api/public/content/sanfrancisco now returns {}.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/site-admin/content", "issue": "No permission check and no Pydantic schema. Any logged-in site admin can store any dict (no size or shape limits). The whole content object is overwritten, so two open tabs can overwrite each other's changes."},
+      {"endpoint": "POST /api/site-admin/upload", "issue": "The original filename (spaces, accents, special characters) is put into the storage path without cleaning it, which risks odd URLs. Photos deleted from a gallery stay in object storage forever (orphaned files)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Footer.jsx line 35 + Contacto.jsx line 44", "issue": "The tel: href is hardcoded as 'tel:+593999060566'. After the admin changes the phone, the visible text updates but tap-to-call still dials the OLD number. Verified with phone=+593 98 111 2222: the tel links were still tel:+593999060566.", "selector": "a[href^='tel:']", "priority": "HIGH"},
+      {"component": "Hospedaje.jsx line 55 priceNote", "issue": "The note 'Adultos $50 · Niños (3-11 años) $35' is hardcoded in 5 languages. If the admin changes the familiar price, the note under it shows the stale prices.", "selector": "Hospedaje plan card", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Public SF pages", "issues": ["SFContentProvider renders DEFAULT_CONTENT first and then remounts all children with the saved content. Visitors may see the default hero briefly and the image downloads twice; there is also a full re-render/remount on every page load."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_sanfrancisco_content.py", "/app/test_reports/pytest/pytest_sf_content.xml"],
+  "action_items": [
+    "Build the tel: href from t.contact.phone (strip non-digits except +) in Footer.jsx and Contacto.jsx",
+    "Make the Hospedaje familiar priceNote use the edited price, or let the client edit it",
+    "Optional: add a permission check (e.g. prices/gallery/contact_info) and basic validation to PUT /api/site-admin/content",
+    "Optional: clean uploaded filenames (slugify)"
+  ],
+  "critical_code_review_comments": [
+    "Footer/Contacto tel: links hardcoded - contact edits are only partly applied",
+    "applyContact changes the shared translations object at runtime. It works because of the remount key trick, but it is fragile.",
+    "Home page photos are not editable from the dashboard (only the 6 inner-page heroes). The client may expect to change the Home hero too.",
+    "The public gallery route is /site/sanfrancisco/gallery, not /galeria (/galeria shows no gallery). The nav correctly links to /gallery."
+  ],
+  "updated_files": ["/app/backend/tests/test_sanfrancisco_content.py"],
+  "success_rate": {"backend": "100% (20/20)", "frontend": "~92% (all requested flows pass; tel: link bug)"},
+  "test_credentials": "admin@sanfrancisco-haciendaturistica.com / sanfrancisco123 (from /app/memory/test_credentials.md) - works",
+  "seed_data_creation": "Uploaded 3 small TEST jpgs to object storage (sanfrancisco/gallery/*_sf_test_green.webp, *_sf_test_blue.webp, *_TEST_sf.webp). They are not referenced anymore. Content was reset to {} so the original state is restored.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "The SF editor stores content in site_configs.content (site_sanfrancisco). Reset with PUT /api/site-admin/content {} while logged in. Login form testids: site-admin-email/password/login-btn. Wait about 1.5s after the login page loads before filling, or the fill gets lost. Public routes: /site/sanfrancisco/{caballos,hospedaje,animales,actividades,restaurante,about,gallery,contacto}. In Playwright, page.wait_until='networkidle' times out on public pages; use domcontentloaded."
+}

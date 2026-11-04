@@ -41,7 +41,7 @@ const Contacto = () => {
             <h3 className="text-cream font-bold text-xl mb-2" style={{color:'#F5E6CA'}}>WhatsApp</h3>
             <p className="text-gold text-lg">{t.contact.whatsapp}</p>
           </a>
-          <a href={`tel:+593999060566`} className="hover-lift bg-gradient-to-br from-gray-900 to-black p-8 rounded-lg border border-gold/30 hover:border-gold text-center transition-all">
+          <a href={`tel:${translations.contact.phone.replace(/[^\d+]/g, "")}`} className="hover-lift bg-gradient-to-br from-gray-900 to-black p-8 rounded-lg border border-gold/30 hover:border-gold text-center transition-all">
             <Phone size={48} className="text-gold mx-auto mb-4" />
             <h3 className="text-cream font-bold text-xl mb-2" style={{color:'#F5E6CA'}}>{ {es:'Teléfono',en:'Phone',fr:'Téléphone',it:'Telefono',de:'Telefon'}[language] }</h3>
             <p className="text-gold text-lg">{t.contact.phone}</p>
