@@ -59,6 +59,12 @@ const SITE_TITLES = {
   '/site/chocoroute': 'ChocoRoute — Export Consultant Ecuador · Europe'
 };
 
+// Domeinen waar het klant-dashboard direct op het eigen domein draait (/admin en /mi-sitio)
+const DIRECT_ADMIN = {
+  'sanfrancisco-haciendaturistica.com': { title: 'Club San Francisco — Administración', icon: '/images/sanfrancisco/logo/sanfrancisco-logo.png' },
+  'www.sanfrancisco-haciendaturistica.com': { title: 'Club San Francisco — Administración', icon: '/images/sanfrancisco/logo/sanfrancisco-logo.png' }
+};
+
 const SITE_DESCRIPTIONS = {
   '/site/albertopantoja': 'José Alberto Pantoja Guzmán. Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Trayectoria, gestión y actualidad.'
 };
@@ -205,7 +211,7 @@ export default {
             'Origin': request.headers.get('Origin') || '',
             'Cookie': request.headers.get('Cookie') || ''
           },
-          body: request.method !== 'GET' && request.method !== 'HEAD' ? await request.text() : undefined
+          body: request.method !== 'GET' && request.method !== 'HEAD' ? await request.arrayBuffer() : undefined
         });
         const responseHeaders = new Headers(response.headers);
         responseHeaders.set('Access-Control-Allow-Origin', request.headers.get('Origin') || '*');
@@ -219,6 +225,22 @@ export default {
     // IMAGES: Proxy /images/ to /api/images/ (with Range support for video scrubbing)
     if (pathname.startsWith('/images/')) {
       return serveImage(request, ctx, pathname);
+    }
+
+    // KLANT-DASHBOARD op eigen domein: app direct serveren (geen redirect, geen fworks-branding)
+    const directAdmin = DIRECT_ADMIN[hostname];
+    if (directAdmin && pathname.startsWith('/static/')) {
+      const response = await fetch(PREVIEW_URL + pathname + url.search);
+      return new Response(response.body, { status: response.status, headers: response.headers });
+    }
+    if (directAdmin && ['/admin', '/admin/', '/mi-sitio', '/mi-sitio/'].includes(pathname)) {
+      const response = await fetch(PREVIEW_URL + '/', { headers: { 'Accept': 'text/html' } });
+      const page = new Response(response.body, { status: 200, headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-cache, no-store, must-revalidate', 'X-Robots-Tag': 'noindex, nofollow' } });
+      return new HTMLRewriter()
+        .on('title', { element(el) { el.setInnerContent(directAdmin.title); } })
+        .on('link[rel="icon"], link[rel="apple-touch-icon"], link[rel="shortcut icon"]', { element(el) { el.setAttribute('href', directAdmin.icon); } })
+        .on('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], meta[name="author"], link[rel="canonical"]', { element(el) { el.remove(); } })
+        .transform(page);
     }
 
     // SEO FILES

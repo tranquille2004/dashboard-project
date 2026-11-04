@@ -8,8 +8,9 @@ import {
   LogOut, Image as ImageIcon, FileText, Bell, Calendar,
   Upload, Trash2, Save, AlertTriangle, CheckCircle2, X, Plus
 } from 'lucide-react';
+import { API_BASE } from '@/utils/apiBase';
 
-const API = process.env.REACT_APP_BACKEND_URL + '/api';
+const API = API_BASE;
 
 const SanFranciscoAdminDashboard = () => {
   const { admin, logout } = useSiteAdmin();

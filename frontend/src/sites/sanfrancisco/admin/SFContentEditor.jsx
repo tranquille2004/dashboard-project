@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Trash2, Upload, Save, ImagePlus, Loader2 } from 'lucide-react';
 import { DEFAULT_CONTENT, mergeContent } from '../contexts/SFContentContext';
+import { API_BASE } from '@/utils/apiBase';
 
-const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
+const API = API_BASE;
 
 const toImgSrc = (u) => {
   if (!u) return u;
