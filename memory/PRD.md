@@ -70,3 +70,5 @@ See `/app/memory/test_credentials.md`
 - SF Restaurante: "Nuestros Platos" gallery (restaurante-1..5-sm.jpg, 900px vertical, 5 cols) between cards and WhatsApp button; title in 5 langs.
 - SF Restaurante gallery now 7 photos (+restaurante-6/7: strawberry drinks, steak), flex-wrap centered 4 per row on desktop.
 - 2026-10-30: SF approved -> IN_CONSTRUCTION emptied in worker; user must paste worker. Pending: Animales hero = llama photo (not done yet).
+- Backend startup warms all SF webp images into memory (warm_image_cache in server.py, 120 imgs ~13MB) -> first visitor no storage roundtrip.
+- SF Animales hero = animales-portada-sm.jpg (two llamas).

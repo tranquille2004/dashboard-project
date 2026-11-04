@@ -636,6 +636,26 @@ async def daily_backfill_geo():
 
 
 # Lifespan context manager for startup/shutdown
+async def warm_image_cache(prefix: str):
+    """Preload optimized WebP images into memory so first visitors get them instantly."""
+    global _image_cache_bytes
+    paths = [p for p in sorted(WEBP_VARIANTS) if p.startswith(prefix)]
+    sem = asyncio.Semaphore(8)
+
+    async def load(path):
+        global _image_cache_bytes
+        async with sem:
+            try:
+                data = (await asyncio.to_thread(get_object, f"{APP_NAME}/webp/{path}.webp"))[0]
+                _image_cache[f"webp:{path}"] = (data, "image/webp")
+                _image_cache_bytes += len(data)
+            except Exception as e:
+                logging.warning(f"Warm cache failed for {path}: {e}")
+
+    await asyncio.gather(*(load(p) for p in paths))
+    logging.info(f"Image cache warmed: {len(paths)} images for '{prefix}' ({_image_cache_bytes // 1024} KB)")
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     logging.info("Starting background monitoring scheduler...")
@@ -661,6 +681,7 @@ async def lifespan(app: FastAPI):
     
     # Seed sites in background - don't block server startup
     asyncio.create_task(seed_sites_on_startup())
+    asyncio.create_task(warm_image_cache("sanfrancisco/"))
     
     yield
     
