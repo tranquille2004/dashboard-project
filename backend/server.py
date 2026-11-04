@@ -1525,6 +1525,14 @@ async def site_admin_logout(request: Request, response: Response):
     return {"message": "Logged out"}
 
 # Site admin data access (respects permissions)
+@site_admin_router.get("/submissions")
+async def get_own_submissions(admin: dict = Depends(get_current_site_admin)):
+    """Contact form and appointment requests received through the site"""
+    slug = admin["site_id"].replace("site_", "")
+    docs = await db.contact_submissions.find({"site": slug}, {"_id": 0}).sort("submitted_at", -1).to_list(500)
+    return docs
+
+
 @site_admin_router.put("/content")
 async def update_own_site_content(request: Request, admin: dict = Depends(get_current_site_admin)):
     """Save editable site content (photos, contact, prices) shown on the public site"""
@@ -4450,6 +4458,16 @@ async def seed_sites_on_startup():
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
+        },
+        {
+            "site_id": "site_chocoroute",
+            "name": "ChocoRoute",
+            "slug": "chocoroute",
+            "domains": ["chocoroute.fworksbuilders.com"],
+            "site_type": "consulting",
+            "is_active": True,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
         }
     ]
     
@@ -4541,6 +4559,17 @@ async def seed_sites_on_startup():
             {"site_id": "site_sanfrancisco"},
             {"$set": {"email": "admin@sanfrancisco-haciendaturistica.com", "password_hash": sf_password_hash}}
         )
+
+    cr_hash = __import__('hashlib').sha256("chocoroute123".encode()).hexdigest()
+    if not await db.site_admins.find_one({"site_id": "site_chocoroute"}):
+        await db.site_admins.insert_one({
+            "admin_id": f"admin_{uuid.uuid4().hex[:12]}", "site_id": "site_chocoroute",
+            "email": "admin@chocoroute.com", "name": "ChocoRoute Admin", "password_hash": cr_hash, "is_active": True,
+            "permissions": {"gallery": True, "prices": True, "contact_info": True},
+            "created_at": datetime.now(timezone.utc).isoformat(), "updated_at": datetime.now(timezone.utc).isoformat()
+        })
+    else:
+        await db.site_admins.update_one({"site_id": "site_chocoroute"}, {"$set": {"email": "admin@chocoroute.com", "password_hash": cr_hash}})
 
     # Auto-seed Il Siciliano admin - always ensure correct credentials
     sic_admin = await db.site_admins.find_one({"site_id": "site_ilsiciliano"})

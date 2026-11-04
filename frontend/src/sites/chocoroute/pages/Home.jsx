@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Plane, ShieldCheck, Handshake, Luggage, ArrowRight } from 'lucide-react';
 import { useCR } from '../ChocoRouteApp';
+import Trips from '../components/Trips';
 
 const USP_ICONS = [Plane, ShieldCheck, Handshake];
 
@@ -57,6 +58,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Trips />
 
       <section className="cr-section">
         <div className="cr-wrap">

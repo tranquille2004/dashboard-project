@@ -1,0 +1,81 @@
+// Extra page texts (About, Trips, FAQ) merged into the main translations
+export const EXTRA = {
+  es: {
+    nav: { about: 'Sobre mí', faq: 'Preguntas' },
+    about: { eyebrow: 'Sobre mí', title: 'Su contacto de confianza entre Ecuador y Europa', p1: 'Vivo en Ecuador y conozco de cerca el trabajo de los pequeños productores de chocolate: la pasión, la calidad y también las dificultades para llegar a nuevos mercados.', p2: 'Al mismo tiempo conozco Europa: sus normas, sus compradores y lo que esperan de un producto. Viajo allí cada 4 meses y llevo personalmente sus muestras.', p3: 'Mi objetivo es simple: que su chocolate llegue a las tiendas europeas de forma segura, legal y rentable, con alguien a su lado que le acompaña a largo plazo.', facts: ['Vive en Ecuador', 'En Europa cada 4 meses', 'Lleva sus muestras en persona'] },
+    trips: { eyebrow: 'Próximos viajes a Europa', title: '¿Cuándo viajan sus muestras?', next: 'Próximo viaje', days: 'días', deadline: 'Entregue sus muestras a más tardar 2 semanas antes del viaje.', cta: 'Reservar un lugar' },
+    faq: { eyebrow: 'Preguntas frecuentes', title: 'Respuestas claras antes de empezar', items: [
+      { q: '¿Necesito ya un registro sanitario para Europa?', a: 'No necesariamente para empezar. En la primera llamada revisamos su situación y le digo exactamente qué documentos necesita y en qué orden.' },
+      { q: '¿Cuántas muestras debo preparar?', a: 'Normalmente entre 10 y 30 barras por lote, según el número de compradores que visitamos. Le indico la cantidad exacta antes de cada viaje.' },
+      { q: '¿Cómo transporta las muestras?', a: 'Personalmente en mi equipaje, en un embalaje aislado y acondicionado. Así evitamos daños, calor y pérdidas en correos.' },
+      { q: '¿Cuándo pago la comisión?', a: 'Solo cuando entra un pedido a través de mi red europea. Sin pedidos, no hay comisión.' },
+      { q: '¿Cuánto tiempo toma estar "EU-proof"?', a: 'El dossier y el etiquetado suelen estar listos en 2 a 6 semanas. Las certificaciones como IFS o BRCGS toman más tiempo, y le acompaño en todo el proceso.' },
+      { q: '¿Trabaja con empresas muy pequeñas?', a: 'Sí. Mi modelo está pensado justamente para microempresas: costos de inicio bajos y una comisión que baja con el tiempo.' },
+    ] },
+  },
+  en: {
+    nav: { about: 'About me', faq: 'FAQ' },
+    about: { eyebrow: 'About me', title: 'Your trusted contact between Ecuador and Europe', p1: 'I live in Ecuador and know the work of small chocolate makers up close: the passion, the quality and also the difficulty of reaching new markets.', p2: 'At the same time I know Europe: its rules, its buyers and what they expect from a product. I travel there every 4 months and carry your samples personally.', p3: 'My goal is simple: getting your chocolate onto European shelves safely, legally and profitably, with someone at your side for the long term.', facts: ['Lives in Ecuador', 'In Europe every 4 months', 'Carries your samples in person'] },
+    trips: { eyebrow: 'Upcoming trips to Europe', title: 'When do your samples travel?', next: 'Next trip', days: 'days', deadline: 'Deliver your samples at least 2 weeks before the trip.', cta: 'Reserve a spot' },
+    faq: { eyebrow: 'FAQ', title: 'Clear answers before you start', items: [
+      { q: 'Do I already need a health registration for Europe?', a: 'Not necessarily to get started. In the first call we review your situation and I tell you exactly which documents you need and in what order.' },
+      { q: 'How many samples should I prepare?', a: 'Usually 10 to 30 bars per batch, depending on the number of buyers we visit. I give you the exact amount before each trip.' },
+      { q: 'How do you transport the samples?', a: 'Personally in my luggage, in insulated and conditioned packaging. This avoids damage, heat and postal losses.' },
+      { q: 'When do I pay the commission?', a: 'Only when an order comes in through my European network. No orders, no commission.' },
+      { q: 'How long does it take to become "EU-proof"?', a: 'The dossier and labelling are usually ready in 2 to 6 weeks. Certifications such as IFS or BRCGS take longer, and I guide you through the whole process.' },
+      { q: 'Do you work with very small companies?', a: 'Yes. My model is designed exactly for micro-businesses: low start-up costs and a commission that decreases over time.' },
+    ] },
+  },
+  fr: {
+    nav: { about: 'À propos', faq: 'FAQ' },
+    about: { eyebrow: 'À propos', title: "Votre contact de confiance entre l'Équateur et l'Europe", p1: "Je vis en Équateur et je connais de près le travail des petits chocolatiers : la passion, la qualité et aussi la difficulté d'atteindre de nouveaux marchés.", p2: "Je connais aussi l'Europe : ses règles, ses acheteurs et leurs attentes. J'y voyage tous les 4 mois et j'emporte personnellement vos échantillons.", p3: 'Mon objectif est simple : mettre votre chocolat dans les rayons européens de façon sûre, légale et rentable, avec quelqu’un à vos côtés sur le long terme.', facts: ['Vit en Équateur', 'En Europe tous les 4 mois', 'Emporte vos échantillons en personne'] },
+    trips: { eyebrow: "Prochains voyages en Europe", title: 'Quand voyagent vos échantillons ?', next: 'Prochain voyage', days: 'jours', deadline: 'Remettez vos échantillons au plus tard 2 semaines avant le voyage.', cta: 'Réserver une place' },
+    faq: { eyebrow: 'FAQ', title: 'Des réponses claires avant de commencer', items: [
+      { q: "Ai-je déjà besoin d'un enregistrement sanitaire pour l'Europe ?", a: 'Pas forcément pour commencer. Lors du premier appel, nous analysons votre situation et je vous dis exactement quels documents il faut et dans quel ordre.' },
+      { q: "Combien d'échantillons dois-je préparer ?", a: "En général 10 à 30 tablettes par lot, selon le nombre d'acheteurs visités. Je vous indique la quantité exacte avant chaque voyage." },
+      { q: 'Comment transportez-vous les échantillons ?', a: 'Personnellement dans mes bagages, dans un emballage isolé et conditionné. On évite ainsi les dommages, la chaleur et les pertes postales.' },
+      { q: 'Quand dois-je payer la commission ?', a: 'Seulement quand une commande arrive via mon réseau européen. Pas de commande, pas de commission.' },
+      { q: 'Combien de temps pour être « EU-proof » ?', a: "Le dossier et l'étiquetage sont généralement prêts en 2 à 6 semaines. Les certifications comme IFS ou BRCGS prennent plus de temps, et je vous accompagne tout au long." },
+      { q: 'Travaillez-vous avec de très petites entreprises ?', a: 'Oui. Mon modèle est conçu pour les micro-entreprises : faibles coûts de départ et une commission qui diminue avec le temps.' },
+    ] },
+  },
+  nl: {
+    nav: { about: 'Over mij', faq: 'FAQ' },
+    about: { eyebrow: 'Over mij', title: 'Uw vertrouwde contactpersoon tussen Ecuador en Europa', p1: 'Ik woon in Ecuador en ken het werk van kleine chocolademakers van dichtbij: de passie, de kwaliteit en ook de moeite om nieuwe markten te bereiken.', p2: 'Tegelijk ken ik Europa: de regels, de inkopers en wat zij van een product verwachten. Ik reis er elke 4 maanden naartoe en neem uw monsters persoonlijk mee.', p3: 'Mijn doel is eenvoudig: uw chocolade veilig, legaal en rendabel in de Europese winkels krijgen, met iemand die langdurig naast u staat.', facts: ['Woont in Ecuador', 'Elke 4 maanden in Europa', 'Neemt uw monsters persoonlijk mee'] },
+    trips: { eyebrow: 'Volgende reizen naar Europa', title: 'Wanneer reizen uw monsters mee?', next: 'Volgende reis', days: 'dagen', deadline: 'Lever uw monsters uiterlijk 2 weken voor de reis aan.', cta: 'Reserveer een plaats' },
+    faq: { eyebrow: 'FAQ', title: 'Duidelijke antwoorden voor u begint', items: [
+      { q: 'Heb ik al een gezondheidsregistratie voor Europa nodig?', a: 'Niet per se om te beginnen. In het eerste gesprek bekijken we uw situatie en vertel ik precies welke documenten u nodig heeft en in welke volgorde.' },
+      { q: 'Hoeveel monsters moet ik voorbereiden?', a: 'Meestal 10 tot 30 repen per batch, afhankelijk van het aantal inkopers dat we bezoeken. Voor elke reis geef ik u het exacte aantal.' },
+      { q: 'Hoe vervoert u de monsters?', a: 'Persoonlijk in mijn bagage, in een geïsoleerde en geconditioneerde verpakking. Zo vermijden we schade, hitte en verlies via de post.' },
+      { q: 'Wanneer betaal ik commissie?', a: 'Alleen wanneer er een order binnenkomt via mijn Europese netwerk. Geen orders, geen commissie.' },
+      { q: 'Hoe lang duurt het om "EU-proof" te worden?', a: 'Het dossier en de etikettering zijn meestal klaar in 2 tot 6 weken. Certificaten zoals IFS of BRCGS duren langer, en ik begeleid u het hele traject.' },
+      { q: 'Werkt u met heel kleine bedrijfjes?', a: 'Ja. Mijn model is juist bedoeld voor micro-ondernemingen: lage opstartkosten en een commissie die daalt in de tijd.' },
+    ] },
+  },
+  de: {
+    nav: { about: 'Über mich', faq: 'FAQ' },
+    about: { eyebrow: 'Über mich', title: 'Ihr vertrauter Ansprechpartner zwischen Ecuador und Europa', p1: 'Ich lebe in Ecuador und kenne die Arbeit kleiner Schokoladenhersteller aus nächster Nähe: die Leidenschaft, die Qualität und die Schwierigkeit, neue Märkte zu erreichen.', p2: 'Gleichzeitig kenne ich Europa: die Vorschriften, die Einkäufer und ihre Erwartungen. Ich reise alle 4 Monate dorthin und nehme Ihre Muster persönlich mit.', p3: 'Mein Ziel ist einfach: Ihre Schokolade sicher, legal und rentabel in europäische Regale zu bringen – mit jemandem an Ihrer Seite, langfristig.', facts: ['Lebt in Ecuador', 'Alle 4 Monate in Europa', 'Nimmt Ihre Muster persönlich mit'] },
+    trips: { eyebrow: 'Nächste Reisen nach Europa', title: 'Wann reisen Ihre Muster mit?', next: 'Nächste Reise', days: 'Tage', deadline: 'Liefern Sie Ihre Muster spätestens 2 Wochen vor der Reise.', cta: 'Platz reservieren' },
+    faq: { eyebrow: 'FAQ', title: 'Klare Antworten, bevor Sie starten', items: [
+      { q: 'Brauche ich schon eine Gesundheitsregistrierung für Europa?', a: 'Für den Start nicht unbedingt. Im ersten Gespräch prüfen wir Ihre Situation und ich sage Ihnen genau, welche Dokumente Sie in welcher Reihenfolge brauchen.' },
+      { q: 'Wie viele Muster soll ich vorbereiten?', a: 'Meist 10 bis 30 Tafeln pro Charge, je nach Anzahl der besuchten Einkäufer. Die genaue Menge nenne ich Ihnen vor jeder Reise.' },
+      { q: 'Wie transportieren Sie die Muster?', a: 'Persönlich im Gepäck, in isolierter und klimagerechter Verpackung. So vermeiden wir Schäden, Hitze und Postverluste.' },
+      { q: 'Wann zahle ich Provision?', a: 'Nur wenn ein Auftrag über mein europäisches Netzwerk eingeht. Keine Aufträge, keine Provision.' },
+      { q: 'Wie lange dauert es, „EU-proof“ zu werden?', a: 'Dossier und Etikettierung sind meist in 2 bis 6 Wochen fertig. Zertifizierungen wie IFS oder BRCGS dauern länger, und ich begleite Sie dabei.' },
+      { q: 'Arbeiten Sie mit sehr kleinen Unternehmen?', a: 'Ja. Mein Modell ist genau für Kleinstunternehmen gedacht: niedrige Startkosten und eine Provision, die mit der Zeit sinkt.' },
+    ] },
+  },
+  it: {
+    nav: { about: 'Chi sono', faq: 'FAQ' },
+    about: { eyebrow: 'Chi sono', title: "Il vostro contatto di fiducia tra l'Ecuador e l'Europa", p1: "Vivo in Ecuador e conosco da vicino il lavoro dei piccoli produttori di cioccolato: la passione, la qualità e anche la difficoltà di raggiungere nuovi mercati.", p2: "Allo stesso tempo conosco l'Europa: le sue norme, i suoi acquirenti e cosa si aspettano da un prodotto. Ci vado ogni 4 mesi e porto personalmente i vostri campioni.", p3: 'Il mio obiettivo è semplice: portare il vostro cioccolato sugli scaffali europei in modo sicuro, legale e redditizio, con qualcuno al vostro fianco nel lungo periodo.', facts: ['Vive in Ecuador', 'In Europa ogni 4 mesi', 'Porta i vostri campioni di persona'] },
+    trips: { eyebrow: 'Prossimi viaggi in Europa', title: 'Quando viaggiano i vostri campioni?', next: 'Prossimo viaggio', days: 'giorni', deadline: 'Consegnate i campioni almeno 2 settimane prima del viaggio.', cta: 'Prenota un posto' },
+    faq: { eyebrow: 'FAQ', title: 'Risposte chiare prima di iniziare', items: [
+      { q: 'Mi serve già una registrazione sanitaria per l’Europa?', a: 'Non necessariamente per iniziare. Nella prima chiamata analizziamo la vostra situazione e vi dico esattamente quali documenti servono e in quale ordine.' },
+      { q: 'Quanti campioni devo preparare?', a: 'Di solito da 10 a 30 tavolette per lotto, in base al numero di acquirenti visitati. Vi indico la quantità esatta prima di ogni viaggio.' },
+      { q: 'Come trasportate i campioni?', a: 'Personalmente nel mio bagaglio, in un imballaggio isolato e condizionato. Così evitiamo danni, calore e perdite postali.' },
+      { q: 'Quando pago la commissione?', a: 'Solo quando arriva un ordine tramite la mia rete europea. Nessun ordine, nessuna commissione.' },
+      { q: 'Quanto tempo serve per essere "EU-proof"?', a: "Dossier ed etichettatura sono di solito pronti in 2-6 settimane. Certificazioni come IFS o BRCGS richiedono più tempo, e vi accompagno in tutto il percorso." },
+      { q: 'Lavorate con aziende molto piccole?', a: 'Sì. Il mio modello è pensato proprio per le micro-imprese: bassi costi iniziali e una commissione che diminuisce nel tempo.' },
+    ] },
+  },
+};

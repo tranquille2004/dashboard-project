@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import SanFranciscoAdminDashboard from '@/sites/sanfrancisco/admin/SanFranciscoAdminDashboard';
+import ChocoRouteAdmin from '@/sites/chocoroute/admin/ChocoRouteAdmin';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useSiteAdmin } from '@/contexts/SiteAdminContext';
@@ -139,6 +140,7 @@ const SiteAdminDashboard = () => {
   if (!admin) return null;
 
   if (admin.site_id === 'site_sanfrancisco') return <SanFranciscoAdminDashboard />;
+  if (admin.site_id === 'site_chocoroute') return <ChocoRouteAdmin />;
 
   const permissions = admin.permissions || {};
 

@@ -27,3 +27,6 @@
 
 All admins seeded with full permissions (menu, gallery, opening_hours, prices, contact_info, events, announcements, config).
 Auto-seeded idempotently in `seed_sites_on_startup()` — password reset on every backend restart.
+
+## ChocoRoute
+- admin@chocoroute.com / chocoroute123 (login: /restaurant-login?site=chocoroute)

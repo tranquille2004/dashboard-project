@@ -3,7 +3,10 @@ import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import URLSync from '@/components/URLSync';
 import { trackVisit } from '@/utils/trackVisit';
-import { T, LANGS, CONTACT } from './i18n';
+import { T as BASE_T, LANGS, CONTACT } from './i18n';
+import { EXTRA } from './i18n-extra';
+import About from './pages/About';
+import Faq from './pages/Faq';
 import './chocoroute.css';
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -11,6 +14,14 @@ import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 
 const BASE = '/site/chocoroute';
+const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
+
+export const DEFAULT_CR = {
+  trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }],
+  about: { photo: '', name: '' },
+  prices: { setup: '', samples: '' },
+};
+const mergeCR = (s = {}) => ({ trips: s.trips?.length ? s.trips : DEFAULT_CR.trips, about: { ...DEFAULT_CR.about, ...(s.about || {}) }, prices: { ...DEFAULT_CR.prices, ...(s.prices || {}) } });
 const Ctx = createContext(null);
 export const useCR = () => useContext(Ctx);
 
@@ -26,7 +37,7 @@ export const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURICompo
 const Header = () => {
   const { t, lang, setLang } = useCR();
   const [open, setOpen] = useState(false);
-  const links = [['', t.nav.home], ['/servicios', t.nav.services], ['/tarifas', t.nav.pricing], ['/contacto', t.nav.contact]];
+  const links = [['', t.nav.home], ['/servicios', t.nav.services], ['/tarifas', t.nav.pricing], ['/sobre-mi', t.nav.about], ['/preguntas', t.nav.faq], ['/contacto', t.nav.contact]];
   return (
     <header className="cr-header" data-testid="cr-header">
       <div className="cr-wrap cr-header-inner">
@@ -73,6 +84,10 @@ export default function ChocoRouteApp() {
   const [lang, setLangState] = useState(detectLang);
   const location = useLocation();
   const setLang = (l) => { setLangState(l); localStorage.setItem('cr_lang', l); };
+  const [content, setContent] = useState(DEFAULT_CR);
+  useEffect(() => {
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/content/chocoroute`).then((r) => r.json()).then((d) => setContent(mergeCR(d))).catch(() => {});
+  }, []);
 
   useEffect(() => { trackVisit('chocoroute', location.pathname); window.scrollTo(0, 0); }, [location.pathname]);
   useEffect(() => {
@@ -83,7 +98,7 @@ export default function ChocoRouteApp() {
   }, [lang]);
 
   return (
-    <Ctx.Provider value={{ t: T[lang], lang, setLang, base: BASE }}>
+    <Ctx.Provider value={{ t: T[lang], lang, setLang, base: BASE, content }}>
       <div className="cr-root" data-testid="chocoroute-site">
         <URLSync />
         <Header />
@@ -93,6 +108,8 @@ export default function ChocoRouteApp() {
             <Route path="servicios" element={<Services />} />
             <Route path="tarifas" element={<Pricing />} />
             <Route path="contacto" element={<Contact />} />
+            <Route path="sobre-mi" element={<About />} />
+            <Route path="preguntas" element={<Faq />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>

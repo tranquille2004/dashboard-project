@@ -13,8 +13,9 @@ const PriceCard = ({ data, testId }) => (
 );
 
 export default function Pricing() {
-  const { t, base } = useCR();
+  const { t, base, content } = useCR();
   const p = t.pricing;
+  const pr = content.prices;
   return (
     <>
       <section className="cr-page-head">
@@ -27,8 +28,8 @@ export default function Pricing() {
       <section className="cr-section">
         <div className="cr-wrap">
           <div className="cr-prices">
-            <PriceCard data={p.setup} testId="cr-price-setup" />
-            <PriceCard data={p.samples} testId="cr-price-samples" />
+            <PriceCard data={{ ...p.setup, price: pr.setup || p.setup.price }} testId="cr-price-setup" />
+            <PriceCard data={{ ...p.samples, price: pr.samples || p.samples.price }} testId="cr-price-samples" />
           </div>
           <div className="cr-commission" data-testid="cr-price-commission">
             <span className="cr-price-tag" style={{ color: 'var(--gold-2)' }}>{p.commission.tag}</span>
