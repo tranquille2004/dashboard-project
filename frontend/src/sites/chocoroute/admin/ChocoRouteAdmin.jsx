@@ -33,9 +33,10 @@ export default function ChocoRouteAdmin() {
   const [c, setC] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/public/content/chocoroute`).then((r) => r.json()).then((d) => setC({ ...EMPTY, ...d, about: { ...EMPTY.about, ...(d.about || {}) }, prices: { ...EMPTY.prices, ...(d.prices || {}) }, trips: d.trips?.length ? d.trips : EMPTY.trips })).catch(() => {});
+    fetch(`${API_BASE}/public/content/chocoroute`).then((r) => r.json()).then((d) => setC({ ...EMPTY, ...d, about: { ...EMPTY.about, ...(d.about || {}) }, prices: { ...EMPTY.prices, ...(d.prices || {}) }, trips: d.trips?.length ? d.trips : EMPTY.trips })).catch(() => {}).finally(() => setLoaded(true));
   }, []);
 
   const save = async (next = c) => {
@@ -117,7 +118,7 @@ export default function ChocoRouteAdmin() {
         {tab === 'inbox' && <Inbox_ />}
 
         {tab !== 'inbox' && (
-          <button onClick={() => save({ ...c, trips: c.trips.filter((x) => x.date) })} disabled={busy} className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 disabled:opacity-60" data-testid="cr-admin-save">
+          <button onClick={() => save({ ...c, trips: c.trips.filter((x) => x.date) })} disabled={busy || !loaded} className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 disabled:opacity-60" data-testid="cr-admin-save">
             {busy ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />} Opslaan
           </button>
         )}

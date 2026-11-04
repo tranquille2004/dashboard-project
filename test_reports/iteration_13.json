@@ -1,0 +1,38 @@
+{
+  "summary": "ChocoRoute v2 tested end-to-end (backend + frontend). New pages Sobre mi / Preguntas, Trips calendar with countdown, 6-language texts, and the Dutch owner dashboard (trips/about/prices/inbox) all work and show up on the public site. SF dashboard regression OK. Content was reset to {} at the end, so the defaults are back.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/site-admin/content", "issue": "Accepts any dict with no schema check (no Pydantic model for trips/about/prices). Each save replaces the whole content, so a partial body wipes the other sections. This works for the current UI, which always sends the full object, but it is fragile."},
+      {"endpoint": "seed_sites_on_startup (chocoroute admin)", "issue": "The else-branch updates only email/password, not permissions. A pre-existing chocoroute admin without gallery permission would get 403 on photo upload. Today's DB works fine."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Trips.jsx month label (es)", "issue": "CSS text-transform: capitalize gives 'Enero De 2027' / 'Julio De 2027' with a capital 'De'. Fix: capitalize only the first letter in JS (s[0].toUpperCase()+s.slice(1)) and drop the CSS capitalize.", "selector": "[data-testid='cr-trip-1'] strong", "priority": "LOW"},
+      {"component": "ChocoRouteAdmin initial load race", "issue": "If the owner edits a field before the initial GET /api/public/content/chocoroute resolves, the fetch's setC overwrites the edit. In the test, the change to trip-0 made right after the dashboard rendered was silently lost. The same edit worked after a 2s wait. Fix: show a loader until content loads, or merge with functional setState.", "selector": "[data-testid='cr-admin-trip-0']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Dashboard Trips tab", "issues": ["Native <input type=date> shows the browser-locale format (mm/dd/yyyy) instead of a Dutch-friendly picker. This is acceptable but not consistent with the Dutch UI."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_chocoroute_admin.py", "/app/test_reports/pytest/pytest_chocoroute_v2.xml"],
+  "action_items": [
+    "Optional: fix the Spanish month capitalization ('Enero de 2027')",
+    "Optional: block editing in ChocoRouteAdmin until the initial content fetch finishes (race condition)",
+    "Optional: trips use new Date('YYYY-MM-DD'), which is parsed as UTC, while 'today' is local midnight. In UTC-5 (Ecuador) a trip drops off the list one day early (on the trip date itself). Compare date strings instead (x.date >= todayISO)."
+  ],
+  "critical_code_review_comments": [
+    "Trips.jsx: UTC vs local date mismatch in the filter (see action items)",
+    "ChocoRouteAdmin save(): no try/catch. A network error leaves busy=true forever. uploadPhoto shows no error message on failure (e.g. 403/400).",
+    "Backend PUT /content: no validation or size limits on the body"
+  ],
+  "updated_files": ["/app/backend/tests/test_chocoroute_admin.py"],
+  "success_rate": {"backend": "100% (13/13)", "frontend": "100% of requested flows (2 low-priority cosmetic/race issues)"},
+  "test_credentials": "admin@chocoroute.com / chocoroute123 ; admin@sanfrancisco-haciendaturistica.com / sanfrancisco123 (both work)",
+  "seed_data_creation": "1 contact booking submission created via UI (TEST_Booking Agent, appointment 2026-12-10 10:30). Uploaded test images were deleted. ChocoRoute content was reset with PUT {}, so the public content is {} again.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Header at 1920 and 1280 has no overlap, and the mobile burger opens and closes. Countdown was 72 days on browser date 2026-11-04. Inbox currently has 2 chocoroute submissions (E1 test plus TEST_Booking Agent with the appointment badge 'Kennismakingsgesprek'). Run the pytest file with -p no:xdist. It resets the content in teardown."
+}
