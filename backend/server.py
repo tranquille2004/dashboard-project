@@ -833,6 +833,7 @@ class ContactFormRequest(BaseModel):
     # Optional fields for B2B contact forms (RCCB)
     company: Optional[str] = None
     service: Optional[str] = None
+    appointment: Optional[str] = None
 
 class SiteAdmin(BaseModel):
     """Site-level admin (restaurant owner)"""
@@ -936,6 +937,11 @@ SITE_EMAIL_CONFIG = {
         'subject_prefix': 'San Francisco Hacienda — Nueva consulta',
         'from_name': 'Hacienda San Francisco Website'
     },
+    'chocoroute': {
+        'to': 'fworks@mail.be',
+        'subject_prefix': 'ChocoRoute — Nueva solicitud',
+        'from_name': 'ChocoRoute Website'
+    },
     'theobeans': {
         'to': 'theobeanscacao@gmail.com',
         'subject_prefix': 'Theo Beans Export — Nouveau message',
@@ -990,6 +996,14 @@ async def send_contact_form(form: ContactFormRequest):
             </tr>
         """
     
+    if form.appointment:
+        html_content += f"""
+            <tr>
+                <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">Free intro call:</td>
+                <td style="padding: 10px; border-bottom: 1px solid #eee;">{form.appointment}</td>
+            </tr>
+        """
+
     # Add reservation fields if present
     if form.arrival:
         html_content += f"""

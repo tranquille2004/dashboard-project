@@ -1,0 +1,104 @@
+import React, { createContext, useContext, useEffect, useState } from 'react';
+import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, MessageCircle } from 'lucide-react';
+import URLSync from '@/components/URLSync';
+import { trackVisit } from '@/utils/trackVisit';
+import { T, LANGS, CONTACT } from './i18n';
+import './chocoroute.css';
+import Home from './pages/Home';
+import Services from './pages/Services';
+import Pricing from './pages/Pricing';
+import Contact from './pages/Contact';
+
+const BASE = '/site/chocoroute';
+const Ctx = createContext(null);
+export const useCR = () => useContext(Ctx);
+
+const detectLang = () => {
+  const saved = localStorage.getItem('cr_lang');
+  if (saved && T[saved]) return saved;
+  const b = (navigator.language || 'es').slice(0, 2);
+  return T[b] ? b : 'es';
+};
+
+export const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+
+const Header = () => {
+  const { t, lang, setLang } = useCR();
+  const [open, setOpen] = useState(false);
+  const links = [['', t.nav.home], ['/servicios', t.nav.services], ['/tarifas', t.nav.pricing], ['/contacto', t.nav.contact]];
+  return (
+    <header className="cr-header" data-testid="cr-header">
+      <div className="cr-wrap cr-header-inner">
+        <Link to={BASE} className="cr-brand" data-testid="cr-logo-link">
+          <img src="/api/img/chocoroute/emblem.png" alt="" className="cr-emblem" />
+          <span><b>Choco</b><i>Route</i></span>
+        </Link>
+        <nav className={`cr-nav ${open ? 'is-open' : ''}`}>
+          {links.map(([p, label]) => (
+            <NavLink key={p} end to={BASE + p} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
+          ))}
+          <select value={lang} onChange={(e) => setLang(e.target.value)} className="cr-lang" data-testid="cr-lang-select" aria-label="Language">
+            {LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
+          </select>
+          <Link to={`${BASE}/contacto#cita`} onClick={() => setOpen(false)} className="cr-btn cr-btn-gold cr-btn-sm" data-testid="cr-nav-cta">{t.nav.cta}</Link>
+        </nav>
+        <button className="cr-burger" onClick={() => setOpen(!open)} aria-label="Menu" data-testid="cr-menu-toggle">{open ? <X /> : <Menu />}</button>
+      </div>
+    </header>
+  );
+};
+
+const Footer = () => {
+  const { t } = useCR();
+  return (
+    <footer className="cr-footer" data-testid="cr-footer">
+      <div className="cr-wrap cr-footer-inner">
+        <div>
+          <div className="cr-brand cr-brand-light"><img src="/api/img/chocoroute/emblem.png" alt="" className="cr-emblem" /><span><b>Choco</b><i>Route</i></span></div>
+          <p className="cr-muted">{t.footer.tagline}</p>
+        </div>
+        <div className="cr-footer-contact">
+          <a href={waLink(CONTACT.whatsappEc, t.contact.waText)} target="_blank" rel="noopener noreferrer">{t.contact.ecuador}: {CONTACT.whatsappEcLabel}</a>
+          <a href={waLink(CONTACT.whatsappEu, t.contact.waText)} target="_blank" rel="noopener noreferrer">{t.contact.europe}: {CONTACT.whatsappEuLabel}</a>
+          <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        </div>
+      </div>
+      <div className="cr-wrap cr-copy">© {new Date().getFullYear()} ChocoRoute · {t.footer.rights} · <a href="https://fworksbuilders.com" target="_blank" rel="noopener noreferrer">fworksbuilders</a></div>
+    </footer>
+  );
+};
+
+export default function ChocoRouteApp() {
+  const [lang, setLangState] = useState(detectLang);
+  const location = useLocation();
+  const setLang = (l) => { setLangState(l); localStorage.setItem('cr_lang', l); };
+
+  useEffect(() => { trackVisit('chocoroute', location.pathname); window.scrollTo(0, 0); }, [location.pathname]);
+  useEffect(() => {
+    document.title = 'ChocoRoute — Export Consultant Ecuador · Europe';
+    document.documentElement.lang = lang;
+    const icon = document.querySelector("link[rel='icon']");
+    if (icon) icon.href = '/api/img/chocoroute/favicon.png';
+  }, [lang]);
+
+  return (
+    <Ctx.Provider value={{ t: T[lang], lang, setLang, base: BASE }}>
+      <div className="cr-root" data-testid="chocoroute-site">
+        <URLSync />
+        <Header />
+        <main>
+          <Routes>
+            <Route index element={<Home />} />
+            <Route path="servicios" element={<Services />} />
+            <Route path="tarifas" element={<Pricing />} />
+            <Route path="contacto" element={<Contact />} />
+            <Route path="*" element={<Home />} />
+          </Routes>
+        </main>
+        <Footer />
+        <a href={waLink(CONTACT.whatsappEc, T[lang].contact.waText)} target="_blank" rel="noopener noreferrer" className="cr-wa-float" aria-label="WhatsApp" data-testid="cr-whatsapp-float"><MessageCircle size={28} /></a>
+      </div>
+    </Ctx.Provider>
+  );
+}

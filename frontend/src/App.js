@@ -22,6 +22,7 @@ import RccbApp from '@/sites/rccb/RccbApp';
 import IlSicilianoApp from '@/sites/ilsiciliano/IlSicilianoApp';
 import IlSicilianoAdminDashboard from '@/sites/ilsiciliano/admin/IlSicilianoAdminDashboard';
 import SanFranciscoApp from '@/sites/sanfrancisco/SanFranciscoApp';
+import ChocoRouteApp from '@/sites/chocoroute/ChocoRouteApp';
 import SanFranciscoAdminDashboard from '@/sites/sanfrancisco/admin/SanFranciscoAdminDashboard';
 import SanFranciscoInConstruction from '@/sites/sanfrancisco/InConstruction';
 import './App.css';
@@ -59,8 +60,8 @@ const DOMAIN_MAPPING = {
   'ilsiciliano.ec': 'ilsiciliano',
   'www.ilsiciliano.ec': 'ilsiciliano',
   'sanfrancisco.fworksbuilders.com': 'sanfrancisco',
-  'sanfrancisco-haciendaturistica.com': 'sanfrancisco-construction',
-  'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco-construction'
+  'sanfrancisco-haciendaturistica.com': 'sanfrancisco',
+  'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco'
 };
 
 // Detecteer custom domain DIRECT bij laden
@@ -117,6 +118,13 @@ function AdminRouter() {
       return (
         <Routes>
           <Route path="/site/ilsiciliano/*" element={<IlSicilianoApp />} />
+        </Routes>
+      );
+    }
+    if (location.pathname.startsWith('/site/chocoroute')) {
+      return (
+        <Routes>
+          <Route path="/site/chocoroute/*" element={<ChocoRouteApp />} />
         </Routes>
       );
     }

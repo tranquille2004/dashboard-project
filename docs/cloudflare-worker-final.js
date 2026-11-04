@@ -38,7 +38,8 @@ const SITE_MAPPING = {
   'www.ilsiciliano-santodomingo.com': '/site/ilsiciliano',
   'sanfrancisco.fworksbuilders.com': '/site/sanfrancisco',
   'sanfrancisco-haciendaturistica.com': '/site/sanfrancisco',
-  'www.sanfrancisco-haciendaturistica.com': '/site/sanfrancisco'
+  'www.sanfrancisco-haciendaturistica.com': '/site/sanfrancisco',
+  'chocoroute.fworksbuilders.com': '/site/chocoroute'
 };
 
 const SITE_TITLES = {
@@ -54,7 +55,8 @@ const SITE_TITLES = {
   '/site/hoteldelpacifico': 'Hotel del Pacífico - Santo Domingo, Ecuador',
   '/site/rccb': 'RCCB - Retail Cleaning Care Belgium',
   '/site/ilsiciliano': 'Il Siciliano — Trattoria Pizzería — Santo Domingo, Ecuador',
-  '/site/sanfrancisco': 'Club San Francisco — Hacienda Turística'
+  '/site/sanfrancisco': 'Club San Francisco — Hacienda Turística',
+  '/site/chocoroute': 'ChocoRoute — Export Consultant Ecuador · Europe'
 };
 
 const SITE_DESCRIPTIONS = {
