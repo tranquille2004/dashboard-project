@@ -950,6 +950,12 @@ SITE_EMAIL_CONFIG = {
     }
 }
 
+@public_router.get("/content/{slug}")
+async def get_public_site_content(slug: str):
+    doc = await db.site_configs.find_one({"site_id": f"site_{slug}"}, {"_id": 0, "content": 1})
+    return (doc or {}).get("content") or {}
+
+
 @public_router.post("/contact")
 async def send_contact_form(form: ContactFormRequest):
     """Send contact form email via Resend"""
@@ -1059,7 +1065,8 @@ async def send_contact_form(form: ContactFormRequest):
         "departure": form.departure,
         "apartment": form.apartment,
         "persons": form.persons,
-        "submitted_at": datetime.now(timezone.utc).isoformat()
+        "submitted_at": datetime.now(timezone.utc).isoformat(),
+        "appointment": form.appointment,
     })
     
     # Send email via Resend
@@ -1518,6 +1525,16 @@ async def site_admin_logout(request: Request, response: Response):
     return {"message": "Logged out"}
 
 # Site admin data access (respects permissions)
+@site_admin_router.put("/content")
+async def update_own_site_content(request: Request, admin: dict = Depends(get_current_site_admin)):
+    """Save editable site content (photos, contact, prices) shown on the public site"""
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(status_code=400, detail="Invalid content")
+    await db.site_configs.update_one({"site_id": admin["site_id"]}, {"$set": {"content": body}}, upsert=True)
+    return {"success": True}
+
+
 @site_admin_router.get("/config")
 async def get_own_site_config(admin: dict = Depends(get_current_site_admin)):
     """Get own site configuration"""

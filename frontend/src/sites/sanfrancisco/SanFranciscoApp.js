@@ -4,6 +4,7 @@ import { Routes, Route, useLocation } from "react-router-dom";
 import axios from "axios";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { BasePathProvider } from "./contexts/BasePathContext";
+import { SFContentProvider } from "./contexts/SFContentContext";
 import Navigation from "./components/Navigation";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -113,7 +114,7 @@ function SanFranciscoApp() {
             url={SEO_CONFIG.baseUrl}
             siteName={SEO_CONFIG.siteName}
           />
-          <SanFranciscoAppInner siteConfig={siteConfig} />
+          <SFContentProvider><SanFranciscoAppInner siteConfig={siteConfig} /></SFContentProvider>
         </div>
       </BasePathProvider>
     </LanguageProvider>

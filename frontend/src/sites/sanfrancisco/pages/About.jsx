@@ -1,9 +1,11 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { Download, FileText } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const About = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -40,7 +42,7 @@ const About = () => {
 
         {/* Hero image + Story */}
         <div className="grid md:grid-cols-2 gap-12 mb-20 items-center">
-          <img src="/api/img/sanfrancisco/gallery/quienes-somos-sm.jpg" alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.quienes_somos} alt="Hacienda San Francisco" className="w-full h-96 object-cover rounded-lg shadow-2xl border border-gold/20" fetchpriority="high" decoding="async" />
           <div className="space-y-6 leading-relaxed text-cream/90 text-lg" style={{color:'#F5E6CA'}}>
             <p>{story[language]}</p>
           </div>

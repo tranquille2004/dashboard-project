@@ -1,9 +1,11 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { Check, Users, Bed, Bath } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const Hospedaje = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -66,7 +68,7 @@ const Hospedaje = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/hospedaje-portada-sm.jpg" alt="Hospedaje" className="w-full h-full object-cover" style={{objectPosition: "center 60%"}} fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.hero_hospedaje} alt="Hospedaje" className="w-full h-full object-cover" style={{objectPosition: "center 60%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -90,7 +92,7 @@ const Hospedaje = () => {
                   <span className="flex items-center gap-1"><Users size={16}/>{plan.capacity}</span>
                   <span className="flex items-center gap-1"><Bed size={16}/>{plan.room[language]}</span>
                 </div>
-                <p className="text-3xl font-bold text-gold mb-1">{plan.price}</p>
+                <p className="text-3xl font-bold text-gold mb-1">{sfContent.prices[plan.key] || plan.price}</p>
                 <p className="text-xs text-cream/60 mb-6" style={{color:'rgba(245,230,202,0.6)'}}>{plan.priceNote[language]}</p>
                 <h4 className="text-cream font-semibold mb-3" style={{color:'#F5E6CA'}}>{labels.includes[language]}:</h4>
                 <ul className="space-y-2 mb-6">

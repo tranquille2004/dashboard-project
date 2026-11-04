@@ -7,6 +7,8 @@
 .cr-root h1, .cr-root h2, .cr-root h3 { font-family: 'Fraunces', serif; letter-spacing: -0.02em; }
 .cr-root ::selection { background: var(--gold); color: var(--cacao); }
 .cr-root main { padding: 0 !important; margin: 0; }
+html:has(.cr-root), body:has(.cr-root) { overflow-x: clip !important; }
+#cita { scroll-margin-top: 100px; }
 .cr-wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .cr-muted { color: var(--muted); }
 .cr-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }

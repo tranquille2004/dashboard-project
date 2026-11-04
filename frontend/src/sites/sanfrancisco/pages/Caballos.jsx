@@ -1,8 +1,10 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const Caballos = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -62,7 +64,7 @@ const Caballos = () => {
       {/* Hero with background image */}
       <section className="relative h-[60vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/caballos-portada-sm.jpg" alt="Caballos" className="w-full h-full object-cover" style={{objectPosition: "center 45%"}} fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.hero_caballos} alt="Caballos" className="w-full h-full object-cover" style={{objectPosition: "center 45%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.35) 40%, rgba(0,0,0,0.85) 100%)'
           }} />

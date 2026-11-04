@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { MessageCircle, Mail, CalendarDays } from 'lucide-react';
 import { useCR, waLink } from '../ChocoRouteApp';
 import { CONTACT } from '../i18n';
@@ -60,9 +61,10 @@ const ContactForm = ({ booking }) => {
 export default function Contact() {
   const { t } = useCR();
   const c = t.contact;
+  const { hash, key } = useLocation();
   useEffect(() => {
-    if (window.location.hash === '#cita') setTimeout(() => document.getElementById('cita')?.scrollIntoView({ behavior: 'smooth' }), 150);
-  }, []);
+    if (hash === '#cita') setTimeout(() => document.getElementById('cita')?.scrollIntoView({ behavior: 'smooth' }), 150);
+  }, [hash, key]);
   return (
     <>
       <section className="cr-page-head">

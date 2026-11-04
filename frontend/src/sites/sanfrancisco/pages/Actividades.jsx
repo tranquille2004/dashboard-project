@@ -1,9 +1,11 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { Check } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const Actividades = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -49,7 +51,7 @@ const Actividades = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/actividades-portada-sm.jpg" alt="Actividades" className="w-full h-full object-cover" style={{objectPosition: "center 55%"}} fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.hero_actividades} alt="Actividades" className="w-full h-full object-cover" style={{objectPosition: "center 55%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />

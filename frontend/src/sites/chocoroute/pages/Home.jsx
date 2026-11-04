@@ -22,7 +22,7 @@ export default function Home() {
             </div>
           </div>
           <div className="cr-hero-img cr-reveal cr-d2">
-            <img src="/api/img/chocoroute/hero.jpg" alt="Chocolate ecuatoriano" fetchpriority="high" />
+            <img src="/api/img/chocoroute/hero.jpg" alt="Chocolate ecuatoriano" fetchPriority="high" />
             <div className="cr-hero-badge"><Luggage size={30} /> <span>{h.usp[0].t}</span></div>
           </div>
         </div>

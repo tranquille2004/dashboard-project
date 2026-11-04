@@ -1,8 +1,10 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const Animales = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -24,26 +26,14 @@ const Animales = () => {
     }
   };
 
-  const photos = [
-    { file: 'animales-8-sm.jpg', wide: true, pos: 'center 35%' },
-    { file: 'gallery-12.jpg' },
-    { file: 'animales-1-sm.jpg' },
-    { file: 'animales-4-sm.jpg', pos: 'center 20%' },
-    { file: 'gallery-19.jpg' },
-    { file: 'animales-2-sm.jpg' },
-    { file: 'animales-5-sm.jpg', pos: 'center 80%' },
-    { file: 'gallery-20.jpg' },
-    { file: 'animales-3-sm.jpg' },
-    { file: 'animales-6-sm.jpg' },
-    { file: 'animales-7-sm.jpg' },
-  ];
+  const photos = sfContent.galleries.animales;
 
   return (
     <div className="min-h-screen bg-black">
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/animales-portada-sm.jpg" alt="Animales" className="w-full h-full object-cover" style={{objectPosition: "center 40%"}} fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.hero_animales} alt="Animales" className="w-full h-full object-cover" style={{objectPosition: "center 40%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -62,7 +52,7 @@ const Animales = () => {
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
           {photos.map((p, i) => (
-            <img key={p.file} src={`/api/img/sanfrancisco/gallery/${p.file}`} alt={`Animal ${i + 1}`} style={{ objectPosition: p.pos || 'center' }} className={`${p.wide ? 'col-span-2' : ''} w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all`} loading="lazy" decoding="async" data-testid={`animal-photo-${i + 1}`} />
+            <img key={p.src + i} src={p.src} alt={`Animal ${i + 1}`} style={{ objectPosition: p.pos || 'center' }} className={`${p.wide ? 'col-span-2' : ''} w-full h-48 object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all`} loading="lazy" decoding="async" data-testid={`animal-photo-${i + 1}`} />
           ))}
         </div>
       </div>

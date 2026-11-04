@@ -1,8 +1,10 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React, { useState } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const Gallery = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const [selected, setSelected] = useState(null);
 
@@ -18,10 +20,7 @@ const Gallery = () => {
   };
 
   // 94 photos
-  const images = Array.from({ length: 94 }, (_, i) => {
-    const num = (i + 1).toString().padStart(2, '0');
-    return `/api/img/sanfrancisco/gallery/gallery-${num}.jpg`;
-  });
+  const images = sfContent.galleries.galeria.map((g) => g.src);
 
   return (
     <div className="min-h-screen bg-black pt-24 pb-16" data-no-lightbox>

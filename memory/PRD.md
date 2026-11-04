@@ -72,3 +72,5 @@ See `/app/memory/test_credentials.md`
 - 2026-10-30: SF approved -> IN_CONSTRUCTION emptied in worker; user must paste worker. Pending: Animales hero = llama photo (not done yet).
 - Backend startup warms all SF webp images into memory (warm_image_cache in server.py, 120 imgs ~13MB) -> first visitor no storage roundtrip.
 - SF Animales hero = animales-portada-sm.jpg (two llamas).
+- SF client dashboard: login /restaurant-login?site=sanfrancisco (or domain/admin) admin@sanfrancisco-haciendaturistica.com / sanfrancisco123 -> generic SiteAdminDashboard delegates to SanFranciscoAdminDashboard. Tabs "Fotos de la web" & "Contacto y precios" (admin/SFContentEditor.jsx) save site_configs.content via PUT /api/site-admin/content; public GET /api/public/content/{slug}; SF pages read via contexts/SFContentContext.jsx (defaults = current photos). Activity/room card photos not yet editable.
+- ChocoRoute: /site/chocoroute (6 langs), forms -> /api/public/contact site=chocoroute (fworks@mail.be; Resend test mode so only stored in contact_submissions). Worker mapping chocoroute.fworksbuilders.com added in docs/cloudflare-worker-final.js.

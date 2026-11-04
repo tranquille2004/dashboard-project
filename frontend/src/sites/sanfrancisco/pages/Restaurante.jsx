@@ -1,9 +1,11 @@
+import { useSFContent } from '../contexts/SFContentContext';
 import React from 'react';
 import { Utensils, Coffee } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { translations } from '../data/translations';
 
 const Restaurante = () => {
+  const sfContent = useSFContent();
   const { language } = useLanguage();
   const t = translations;
 
@@ -42,7 +44,7 @@ const Restaurante = () => {
       {/* Hero with background image */}
       <section className="relative h-[55vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img src="/api/img/sanfrancisco/gallery/restaurante-portada-sm.jpg" alt="Restaurante" className="w-full h-full object-cover" style={{objectPosition: "center 47%"}} fetchpriority="high" decoding="async" />
+          <img src={sfContent.photos.hero_restaurante} alt="Restaurante" className="w-full h-full object-cover" style={{objectPosition: "center 47%"}} fetchpriority="high" decoding="async" />
           <div className="absolute inset-0" style={{
             background:'linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.30) 40%, rgba(0,0,0,0.85) 100%)'
           }} />
@@ -72,8 +74,8 @@ const Restaurante = () => {
         <div className="mb-14" data-testid="restaurant-gallery">
           <h2 className="text-3xl font-bold text-gold text-center mb-8">{labels.galleryTitle[language]}</h2>
           <div className="flex flex-wrap justify-center gap-4">
-            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-              <img key={n} src={`/api/img/sanfrancisco/gallery/restaurante-${n}-sm.jpg`} alt={`${labels.galleryTitle[language]} ${n}`} className="w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] aspect-[3/4] object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`restaurant-photo-${n}`} />
+            {sfContent.galleries.restaurante.map((ph, idx) => (
+              <img key={ph.src + idx} src={ph.src} alt={`${labels.galleryTitle[language]} ${idx + 1}`} className="w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.7rem)] lg:w-[calc(25%-0.75rem)] aspect-[3/4] object-cover rounded-lg shadow-lg border border-gold/10 hover:border-gold/40 hover:scale-105 transition-all" loading="lazy" decoding="async" data-testid={`restaurant-photo-${idx + 1}`} />
             ))}
           </div>
         </div>

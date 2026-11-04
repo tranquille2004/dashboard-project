@@ -2,6 +2,7 @@
 // Allows the owner to manage: gallery photos, opening hours, special announcements
 
 import React, { useState, useEffect } from 'react';
+import { SFContentEditor } from './SFContentEditor';
 import { useSiteAdmin } from '@/contexts/SiteAdminContext';
 import {
   LogOut, Image as ImageIcon, FileText, Bell, Calendar,
@@ -12,7 +13,7 @@ const API = process.env.REACT_APP_BACKEND_URL + '/api';
 
 const SanFranciscoAdminDashboard = () => {
   const { admin, logout } = useSiteAdmin();
-  const [activeTab, setActiveTab] = useState('config');
+  const [activeTab, setActiveTab] = useState('photos');
   const [config, setConfig] = useState(null);
   const [gallery, setGallery] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -159,9 +160,10 @@ const SanFranciscoAdminDashboard = () => {
   }
 
   const tabs = [
+    { id: 'photos', label: 'Fotos de la web', icon: ImageIcon },
+    { id: 'info', label: 'Contacto y precios', icon: FileText },
     { id: 'config', label: 'Anuncio especial', icon: Bell },
     { id: 'menu', label: 'Carta (PDF)', icon: FileText },
-    { id: 'gallery', label: 'Galería', icon: ImageIcon },
     { id: 'events', label: 'Eventos', icon: Calendar }
   ];
 
@@ -171,9 +173,7 @@ const SanFranciscoAdminDashboard = () => {
       <header className="bg-black border-b-4 border-red-600 shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between flex-wrap gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full border-2 border-red-600 flex items-center justify-center bg-black">
-              <span className="text-red-600 font-bold text-lg">IS</span>
-            </div>
+            <img src="/api/img/sanfrancisco/logo/sanfrancisco-logo.png" alt="San Francisco" className="h-12 w-auto" />
             <div>
               <h1 className="text-white font-bold text-lg">Hacienda Turística San Francisco</h1>
               <p className="text-gray-400 text-xs">Panel de Administración</p>
@@ -225,6 +225,10 @@ const SanFranciscoAdminDashboard = () => {
             );
           })}
         </div>
+
+        {(activeTab === 'photos' || activeTab === 'info') && (
+          <SFContentEditor key={activeTab} section={activeTab} uploadImage={uploadImage} showToast={showToast} />
+        )}
 
         {/* SPECIAL ANNOUNCEMENT */}
         {activeTab === 'config' && (

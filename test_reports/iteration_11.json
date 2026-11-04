@@ -1,0 +1,42 @@
+{
+  "summary": "Frontend E2E test of ChocoRoute tenant site (/site/chocoroute) on desktop (1920) and mobile (390). All 7 requested features work: header/nav/logo/CTA, no gap between header and hero (gap=0px), 3 pillars with EU 1169/2011, FSSC 22000/IFS/BRCGS, 95% organic, Fairtrade, Rainforest Alliance; pricing $250-$500, $50-$100, years 10%/7%/5%; language select changes home/services/pricing/contact titles + nav + buttons + WhatsApp prefill text in all 6 languages (all distinct), and the choice persists after reload (localStorage cr_lang=de, html lang=de); WA links wa.me/593989013622 and wa.me/32494516064, mailto:fworks@mail.be, floating WA button; contact form -> 200 + cr-msg-success, form cleared; booking form blocks submit without date or without time (native required), sends appointment '2026-12-15 10:30 (Ecuador)' -> 200 + cr-book-success; hero button and nav CTA go to /contacto#cita and scroll to the booking card; mobile burger opens all links + lang + CTA, closes on navigation, no horizontal overflow. Found 1 backend data-loss bug and 3 minor UX issues.",
+  "backend_issues": {
+    "critical": [
+      {"endpoint": "POST /api/public/contact", "issue": "The new 'appointment' field is accepted and added to the email HTML, but it is NOT saved in db.contact_submissions (the insert_one dict in server.py ~line 1050 leaves it out). Resend is in test mode and the email to fworks@mail.be fails, so the requested call date/time is lost for good. The DB record only shows message='Free introductory call'. Verified in Mongo for the TEST_ submission.", "priority": "HIGH"}
+    ],
+    "minor": [
+      {"endpoint": "GET /api/public/site/chocoroute", "issue": "Returns 404 on every page load, so the global SiteProvider logs 'Error loading site: AxiosError' in the console. It's harmless but noisy. Either register the site or skip that fetch for standalone tenant apps."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Header (sticky)", "issue": ".cr-header has position: sticky, but html/body have overflow-x: hidden from global CSS. The header scrolls away (header y=-945 at scrollY=945), so nav and the 'Free call' CTA disappear on scroll on desktop and mobile. Fix: use overflow-x: clip on html/body, or make the header position: fixed with a matching padding-top on main.", "selector": "[data-testid='cr-header']", "priority": "MEDIUM"},
+      {"component": "Nav CTA on contact page", "issue": "Clicking cr-nav-cta while already on /contacto does not scroll to #cita (scrollY stayed 0). Contact.jsx runs the hash scroll only in a mount-only useEffect([]), and ChocoRouteApp scrollTo(0,0) depends only on pathname. Fix: depend on location.hash (useLocation) in Contact.", "selector": "[data-testid='cr-nav-cta']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Contact #cita", "issues": ["After the scroll, the top of the booking card lands at y=49 on desktop, under the 77px header if the header is fixed. Add scroll-margin-top: ~90px to #cita.", "Console warning: 'fetchpriority' should be 'fetchPriority' on the hero img (Home.jsx line 25)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "server.py send_contact_form: add \"appointment\": form.appointment (and optionally \"site_id\") to the contact_submissions insert_one dict",
+    "Fix sticky header: html/body overflow-x hidden breaks position: sticky. Use overflow-x: clip or a fixed header",
+    "Contact.jsx: scroll to #cita when location.hash changes (nav CTA clicked while on /contacto); add scroll-margin-top to #cita",
+    "Home.jsx: rename fetchpriority -> fetchPriority",
+    "Optional: stop the 404 GET /api/public/site/chocoroute call for this standalone site"
+  ],
+  "critical_code_review_comments": [
+    "Email HTML in /api/public/contact puts raw user input (name, message, appointment, company) into HTML without escaping. That's an HTML injection risk in the owner's inbox. Use html.escape().",
+    "The endpoint returns success even when the email fails. That's acceptable only if every field is saved to the DB, which isn't true for appointment yet.",
+    "The booking time input has min=08:00 max=19:00, but the user never sees that range until the browser shows a validation error. Consider showing the hours in the label.",
+    "No rate limiting or honeypot on the public contact endpoint (spam risk)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (frontend only; contact POST returns 200, but appointment is not saved)", "frontend": "95%"},
+  "seed_data_creation": "Sent 2 TEST_ submissions (1 message, 1 booking) and deleted both afterwards by exact email and submitted_at",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "ChocoRoute is a standalone tenant app at frontend/src/sites/chocoroute. Language is in localStorage cr_lang. Contact forms POST /api/public/contact with site=chocoroute. Resend test mode makes the email fail (expected), and the data is saved in db.contact_submissions. Retest: the appointment field is saved in the DB, the header stays visible on scroll, and the nav CTA on /contacto scrolls to #cita.",
+  "rca of the issue": "Appointment loss: the ContactFormRequest model has appointment and the email template uses it, but the db.contact_submissions.insert_one dict (server.py ~1050-1063) only has the older fields. Sticky header: position: sticky fails when an ancestor (html/body) has overflow other than visible/clip. Here it's overflow-x: hidden, so the scroll container becomes body/html in a way that disables sticking."
+}
