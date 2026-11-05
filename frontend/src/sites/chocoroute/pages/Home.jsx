@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Plane, ShieldCheck, Handshake, Luggage, ArrowRight } from 'lucide-react';
 import { useCR } from '../ChocoRouteApp';
 import Trips from '../components/Trips';
+import ArticleCards from '../components/ArticleCards';
 
 const USP_ICONS = [Plane, ShieldCheck, Handshake];
 
@@ -56,10 +57,21 @@ export default function Home() {
           <div className="cr-steps">
             {h.steps.map((s) => <div key={s.t} className="cr-step"><h3>{s.t}</h3><p>{s.d}</p></div>)}
           </div>
+          <Link to={`${base}/conocimiento#ruta`} className="cr-btn cr-btn-ghost" style={{ marginTop: 40 }} data-testid="cr-home-roadmap-btn">{t.k.homeTeaser.fullRoadmap} <ArrowRight size={18} /></Link>
         </div>
       </section>
 
       <Trips />
+
+      <section className="cr-section" data-testid="cr-home-knowledge">
+        <div className="cr-wrap">
+          <span className="cr-eyebrow">{t.k.homeTeaser.eyebrow}</span>
+          <h2 className="cr-h2">{t.k.homeTeaser.title}</h2>
+          <p className="cr-lead cr-muted">{t.k.homeTeaser.text}</p>
+          <ArticleCards />
+          <Link to={`${base}/conocimiento`} className="cr-btn cr-btn-dark" style={{ marginTop: 36 }} data-testid="cr-home-knowledge-btn">{t.k.homeTeaser.cta} <ArrowRight size={18} /></Link>
+        </div>
+      </section>
 
       <section className="cr-section">
         <div className="cr-wrap">

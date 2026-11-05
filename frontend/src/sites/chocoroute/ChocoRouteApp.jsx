@@ -7,6 +7,9 @@ import { T as BASE_T, LANGS, CONTACT } from './i18n';
 import { EXTRA } from './i18n-extra';
 import About from './pages/About';
 import Faq from './pages/Faq';
+import Knowledge from './pages/Knowledge';
+import Article from './pages/Article';
+import { KNOWLEDGE } from './knowledge';
 import './chocoroute.css';
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -14,7 +17,7 @@ import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 
 const BASE = '/site/chocoroute';
-const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
+const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], k: KNOWLEDGE[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
 
 export const DEFAULT_CR = {
   trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }],
@@ -37,7 +40,7 @@ export const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURICompo
 const Header = () => {
   const { t, lang, setLang } = useCR();
   const [open, setOpen] = useState(false);
-  const links = [['', t.nav.home], ['/servicios', t.nav.services], ['/tarifas', t.nav.pricing], ['/sobre-mi', t.nav.about], ['/preguntas', t.nav.faq], ['/contacto', t.nav.contact]];
+  const links = [['', t.nav.home], ['/servicios', t.nav.services], ['/tarifas', t.nav.pricing], ['/conocimiento', t.nav.knowledge], ['/sobre-nosotros', t.nav.about], ['/preguntas', t.nav.faq], ['/contacto', t.nav.contact]];
   return (
     <header className="cr-header" data-testid="cr-header">
       <div className="cr-wrap cr-header-inner">
@@ -47,7 +50,7 @@ const Header = () => {
         </Link>
         <nav className={`cr-nav ${open ? 'is-open' : ''}`}>
           {links.map(([p, label]) => (
-            <NavLink key={p} end to={BASE + p} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
+            <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
           ))}
           <select value={lang} onChange={(e) => setLang(e.target.value)} className="cr-lang" data-testid="cr-lang-select" aria-label="Language">
             {LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
@@ -75,7 +78,12 @@ const Footer = () => {
           <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
         </div>
       </div>
-      <div className="cr-wrap cr-copy">© {new Date().getFullYear()} ChocoRoute · {t.footer.rights} · <a href="https://fworksbuilders.com" target="_blank" rel="noopener noreferrer">fworksbuilders</a></div>
+      <div className="cr-wrap cr-copy">
+        <span data-testid="cr-footer-ruc">© {new Date().getFullYear()} ChocoRoute · RUC: {CONTACT.ruc} · Santo Domingo, Ecuador · {t.footer.rights}</span>
+        <a href="https://fworksbuilders.com" target="_blank" rel="noopener noreferrer" className="cr-by" data-testid="cr-footer-fworks">
+          <span>{t.footer.by}</span><img src="/api/img/fworks-logo.png" alt="fworksbuilders" />
+        </a>
+      </div>
     </footer>
   );
 };
@@ -89,7 +97,12 @@ export default function ChocoRouteApp() {
     fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/content/chocoroute`).then((r) => r.json()).then((d) => setContent(mergeCR(d))).catch(() => {});
   }, []);
 
-  useEffect(() => { trackVisit('chocoroute', location.pathname); window.scrollTo(0, 0); }, [location.pathname]);
+  useEffect(() => { trackVisit('chocoroute', location.pathname); }, [location.pathname]);
+  useEffect(() => {
+    const el = location.hash && location.hash !== '#cita' && document.getElementById(location.hash.slice(1));
+    if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 150);
+    else if (location.hash !== '#cita') window.scrollTo(0, 0);
+  }, [location.pathname, location.hash, location.key]);
   useEffect(() => {
     document.title = 'ChocoRoute — Export Consultant Ecuador · Europe';
     document.documentElement.lang = lang;
@@ -108,7 +121,10 @@ export default function ChocoRouteApp() {
             <Route path="servicios" element={<Services />} />
             <Route path="tarifas" element={<Pricing />} />
             <Route path="contacto" element={<Contact />} />
+            <Route path="sobre-nosotros" element={<About />} />
             <Route path="sobre-mi" element={<About />} />
+            <Route path="conocimiento" element={<Knowledge />} />
+            <Route path="conocimiento/:slug" element={<Article />} />
             <Route path="preguntas" element={<Faq />} />
             <Route path="*" element={<Home />} />
           </Routes>

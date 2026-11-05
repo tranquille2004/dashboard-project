@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { LogOut, Plane, User, Tag, Inbox, Plus, Trash2, Save, Upload, Loader2 } from 'lucide-react';
+import { LogOut, User, Tag, Inbox, Save, Upload, Loader2 } from 'lucide-react';
 import { useSiteAdmin } from '@/contexts/SiteAdminContext';
 import { API_BASE } from '@/utils/apiBase';
 
 const EMPTY = { trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }], about: { photo: '', name: '' }, prices: { setup: '', samples: '' } };
-const TABS = [['trips', 'Reizen', Plane], ['about', 'Over mij', User], ['prices', 'Prijzen', Tag], ['inbox', 'Aanvragen', Inbox]];
+const TABS = [['about', 'Over ons', User], ['prices', 'Prijzen', Tag], ['inbox', 'Aanvragen', Inbox]];
 const toImg = (u) => (u?.startsWith('/images/') ? '/api/img/' + u.slice(8) : u?.startsWith('/api/images/') ? '/api/img/' + u.slice(12) : u);
 const input = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none';
 
@@ -29,7 +29,7 @@ const Inbox_ = () => {
 
 export default function ChocoRouteAdmin() {
   const { admin, logout } = useSiteAdmin();
-  const [tab, setTab] = useState('trips');
+  const [tab, setTab] = useState('about');
   const [c, setC] = useState(EMPTY);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
@@ -56,8 +56,6 @@ export default function ChocoRouteAdmin() {
     if (data) save({ ...c, about: { ...c.about, photo: toImg(data.path || data.url) } });
   };
 
-  const setTrip = (i, date) => setC({ ...c, trips: c.trips.map((x, j) => (j === i ? { date } : x)) });
-
   return (
     <div className="min-h-screen bg-stone-50" data-testid="cr-admin">
       <header className="bg-[#2b1a10] text-white">
@@ -75,23 +73,9 @@ export default function ChocoRouteAdmin() {
         </div>
         {msg && <div className="mb-6 p-3 rounded-lg bg-green-50 text-green-800 font-semibold" data-testid="cr-admin-msg">{msg}</div>}
 
-        {tab === 'trips' && (
-          <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
-            <h2 className="text-xl font-bold">Reizen naar Europa</h2>
-            <p className="text-sm text-gray-500">Kies de vertrekdatum. Op de website staat de maand en een aftelklok tot de volgende reis. Voorbije reizen verdwijnen vanzelf.</p>
-            {c.trips.map((x, i) => (
-              <div key={i} className="flex gap-3 items-center">
-                <input type="date" value={x.date} onChange={(e) => setTrip(i, e.target.value)} className={input} data-testid={`cr-admin-trip-${i}`} />
-                <button onClick={() => setC({ ...c, trips: c.trips.filter((_, j) => j !== i) })} className="p-3 text-red-600 hover:bg-red-50 rounded-lg" data-testid={`cr-admin-trip-delete-${i}`}><Trash2 size={18} /></button>
-              </div>
-            ))}
-            <button onClick={() => setC({ ...c, trips: [...c.trips, { date: '' }] })} className="flex items-center gap-2 text-amber-700 font-semibold" data-testid="cr-admin-trip-add"><Plus size={16} /> Reis toevoegen</button>
-          </div>
-        )}
-
         {tab === 'about' && (
           <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-5">
-            <h2 className="text-xl font-bold">Over mij</h2>
+            <h2 className="text-xl font-bold">Over ons</h2>
             <div className="flex flex-wrap gap-6 items-center">
               {c.about.photo ? <img src={c.about.photo} alt="" className="w-40 h-48 object-cover rounded-xl" data-testid="cr-admin-about-photo" /> : <div className="w-40 h-48 rounded-xl bg-stone-200 grid place-items-center text-gray-500 text-sm">Nog geen foto</div>}
               <label className="inline-flex items-center gap-2 px-4 py-2 bg-[#2b1a10] text-white rounded-lg cursor-pointer">
@@ -118,7 +102,7 @@ export default function ChocoRouteAdmin() {
         {tab === 'inbox' && <Inbox_ />}
 
         {tab !== 'inbox' && (
-          <button onClick={() => save({ ...c, trips: c.trips.filter((x) => x.date) })} disabled={busy || !loaded} className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 disabled:opacity-60" data-testid="cr-admin-save">
+          <button onClick={() => save()} disabled={busy || !loaded} className="mt-6 inline-flex items-center gap-2 px-6 py-3 bg-amber-600 text-white font-bold rounded-lg hover:bg-amber-700 disabled:opacity-60" data-testid="cr-admin-save">
             {busy ? <Loader2 className="animate-spin" size={18} /> : <Save size={18} />} Opslaan
           </button>
         )}
