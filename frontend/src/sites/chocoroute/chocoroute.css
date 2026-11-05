@@ -204,5 +204,5 @@ html:has(.cr-root), body:has(.cr-root) { overflow-x: clip !important; }
   .cr-nav { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 18px; padding: 24px; background: var(--cacao); }
   .cr-nav.is-open { display: flex; }
 }
-@media (max-width: 960px) { .cr-rules, .cr-stats, .cr-countries, .cr-trends { grid-template-columns: 1fr; } .cr-trip-ring { width: 260px; height: 260px; } .cr-root .cr-trip-ring .cr-ring-num { display: block; font-size: 90px; } }
+@media (max-width: 960px) { .cr-footer { padding-bottom: 96px; } .cr-rules, .cr-stats, .cr-countries, .cr-trends { grid-template-columns: 1fr; } .cr-trip-ring { width: 260px; height: 260px; } .cr-root .cr-trip-ring .cr-ring-num { display: block; font-size: 90px; } }
 @media (max-width: 960px) { .cr-trips { grid-template-columns: 1fr; gap: 32px; } .cr-about-photo img, .cr-about-placeholder { height: 380px; } }
