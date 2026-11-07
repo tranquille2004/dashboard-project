@@ -1,7 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Scale, Map, Globe2, BookOpen, ArrowRight, Check } from 'lucide-react';
-import { useCR } from '../ChocoRouteApp';
+import { useCR, CallLink } from '../ChocoRouteApp';
 import ArticleCards from '../components/ArticleCards';
 
 const TABS = [['reglas', 'rules', Scale], ['ruta', 'roadmap', Map], ['mercado', 'market', Globe2], ['articulos', 'articles', BookOpen]];
@@ -84,7 +83,7 @@ export default function Knowledge() {
           <ArticleCards />
           <div className="cr-closing" style={{ marginTop: 80 }}>
             <div><h2>{t.home.closingTitle}</h2><p>{t.home.closingText}</p></div>
-            <Link to={`${base}/contacto#cita`} className="cr-btn cr-btn-dark" data-testid="cr-knowledge-cta">{t.home.cta1} <ArrowRight size={18} /></Link>
+            <CallLink className="cr-btn cr-btn-dark" data-testid="cr-knowledge-cta">{t.home.cta1} <ArrowRight size={18} /></CallLink>
           </div>
         </div>
       </section>

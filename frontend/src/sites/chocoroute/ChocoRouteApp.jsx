@@ -37,6 +37,10 @@ const detectLang = () => {
 };
 
 export const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+export const CallLink = ({ children, ...props }) => {
+  const { t } = useCR();
+  return <a href={waLink(CONTACT.whatsappEc, t.contact.waCall)} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+};
 
 const Header = () => {
   const { t, lang, setLang } = useCR();
@@ -56,7 +60,7 @@ const Header = () => {
           <select value={lang} onChange={(e) => setLang(e.target.value)} className="cr-lang" data-testid="cr-lang-select" aria-label="Language">
             {LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
           </select>
-          <Link to={`${BASE}/contacto#cita`} onClick={() => setOpen(false)} className="cr-btn cr-btn-gold cr-btn-sm" data-testid="cr-nav-cta">{t.nav.cta}</Link>
+          <CallLink onClick={() => setOpen(false)} className="cr-btn cr-btn-gold cr-btn-sm" data-testid="cr-nav-cta">{t.nav.cta}</CallLink>
         </nav>
         <button className="cr-burger" onClick={() => setOpen(!open)} aria-label="Menu" data-testid="cr-menu-toggle">{open ? <X /> : <Menu />}</button>
       </div>
@@ -100,9 +104,9 @@ export default function ChocoRouteApp() {
 
   useEffect(() => { trackVisit('chocoroute', location.pathname); }, [location.pathname]);
   useEffect(() => {
-    const el = location.hash && location.hash !== '#cita' && document.getElementById(location.hash.slice(1));
+    const el = location.hash && document.getElementById(location.hash.slice(1));
     if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 150);
-    else if (location.hash !== '#cita') window.scrollTo(0, 0);
+    else window.scrollTo(0, 0);
   }, [location.pathname, location.hash, location.key]);
   useEffect(() => {
     document.title = 'ChocoRoute — Export Consultant Ecuador · Europe';

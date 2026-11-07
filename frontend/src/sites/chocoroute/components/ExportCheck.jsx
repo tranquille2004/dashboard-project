@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react';
-import { useCR } from '../ChocoRouteApp';
+import { useCR, CallLink } from '../ChocoRouteApp';
 
 const POINTS = [2, 1, 0];
 
@@ -20,7 +19,7 @@ const Result = ({ c, answers, onRestart, base }) => {
           <ul className="cr-check-tips">{tips.map((x) => <li key={x.q}><CheckCircle2 size={18} />{x.tip}</li>)}</ul>
         </>}
         <div className="cr-check-actions">
-          <Link to={`${base}/contacto#cita`} className="cr-btn cr-btn-gold" data-testid="cr-check-cta">{c.cta} <ArrowRight size={18} /></Link>
+          <CallLink className="cr-btn cr-btn-gold" data-testid="cr-check-cta">{c.cta} <ArrowRight size={18} /></CallLink>
           <button type="button" onClick={onRestart} className="cr-check-link" data-testid="cr-check-restart"><RotateCcw size={16} /> {c.restart}</button>
         </div>
       </div>

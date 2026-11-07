@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Plane, ShieldCheck, Handshake, Luggage, ArrowRight } from 'lucide-react';
-import { useCR } from '../ChocoRouteApp';
+import { useCR, CallLink } from '../ChocoRouteApp';
 import Trips from '../components/Trips';
 import ArticleCards from '../components/ArticleCards';
 import ExportCheck from '../components/ExportCheck';
@@ -22,7 +22,7 @@ export default function Home() {
             <h1 className="cr-reveal cr-d1" data-testid="cr-home-title">{h.title}</h1>
             <p className="cr-reveal cr-d2">{h.subtitle}</p>
             <div className="cr-hero-actions cr-reveal cr-d3">
-              <Link to={`${base}/contacto#cita`} className="cr-btn cr-btn-gold" data-testid="cr-hero-book-btn">{h.cta1} <ArrowRight size={18} /></Link>
+              <CallLink className="cr-btn cr-btn-gold" data-testid="cr-hero-book-btn">{h.cta1} <ArrowRight size={18} /></CallLink>
               <Link to={`${base}/servicios`} className="cr-btn cr-btn-ghost" data-testid="cr-hero-services-btn">{h.cta2}</Link>
             </div>
           </div>
@@ -87,7 +87,7 @@ export default function Home() {
         <div className="cr-wrap">
           <div className="cr-closing" data-testid="cr-closing">
             <div><h2>{h.closingTitle}</h2><p>{h.closingText}</p></div>
-            <Link to={`${base}/contacto#cita`} className="cr-btn cr-btn-dark" data-testid="cr-closing-book-btn">{h.cta1} <ArrowRight size={18} /></Link>
+            <CallLink className="cr-btn cr-btn-dark" data-testid="cr-closing-book-btn">{h.cta1} <ArrowRight size={18} /></CallLink>
           </div>
         </div>
       </section>

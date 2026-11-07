@@ -238,4 +238,5 @@ html:has(.cr-root), body:has(.cr-root) { overflow-x: clip !important; }
 .cr-products { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .cr-products li { padding: 14px 24px; border-radius: 999px; background: #fff; border: 1px solid rgba(201,162,74,.45); font-weight: 600; transition: background-color .2s, color .2s, transform .2s; }
 .cr-products li:hover { background: var(--cacao); color: var(--cream); transform: translateY(-2px); }
+.cr-contact-single { grid-template-columns: minmax(0, 760px); }
 @media (max-width: 960px) { .cr-trips { grid-template-columns: 1fr; gap: 32px; } .cr-about-photo img, .cr-about-placeholder { height: 380px; } }

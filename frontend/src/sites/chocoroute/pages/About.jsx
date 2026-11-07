@@ -1,7 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { Plane, MapPin, Luggage, ArrowRight } from 'lucide-react';
-import { useCR } from '../ChocoRouteApp';
+import { useCR, CallLink } from '../ChocoRouteApp';
 
 const ICONS = [MapPin, Plane, Luggage];
 
@@ -32,7 +31,7 @@ export default function About() {
                 return <div key={f} className="cr-usp-item" style={{ padding: 18, alignItems: 'center' }}><div className="cr-icon"><Icon size={20} /></div><h3 style={{ margin: 0 }}>{f}</h3></div>;
               })}
             </div>
-            <Link to={`${base}/contacto#cita`} className="cr-btn cr-btn-gold" style={{ marginTop: 32 }} data-testid="cr-about-cta">{t.home.cta1} <ArrowRight size={18} /></Link>
+            <CallLink className="cr-btn cr-btn-gold" style={{ marginTop: 32 }} data-testid="cr-about-cta">{t.home.cta1} <ArrowRight size={18} /></CallLink>
           </div>
         </div>
       </section>

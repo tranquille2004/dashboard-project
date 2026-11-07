@@ -1,6 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
-import { MessageCircle, Mail, CalendarDays } from 'lucide-react';
+import React, { useState } from 'react';
+import { MessageCircle, Mail } from 'lucide-react';
 import { useCR, waLink } from '../ChocoRouteApp';
 import { CONTACT } from '../i18n';
 
@@ -61,10 +60,6 @@ const ContactForm = ({ booking }) => {
 export default function Contact() {
   const { t } = useCR();
   const c = t.contact;
-  const { hash, key } = useLocation();
-  useEffect(() => {
-    if (hash === '#cita') setTimeout(() => document.getElementById('cita')?.scrollIntoView({ behavior: 'smooth' }), 150);
-  }, [hash, key]);
   return (
     <>
       <section className="cr-page-head">
@@ -81,13 +76,8 @@ export default function Contact() {
             <a className="cr-wa-card" href={waLink(CONTACT.whatsappEu, c.waText)} target="_blank" rel="noopener noreferrer" data-testid="cr-wa-europe"><MessageCircle /><span><small>{c.whatsapp} · {c.europe}</small>{CONTACT.whatsappEuLabel}</span></a>
             <a className="cr-wa-card" href={`mailto:${CONTACT.email}`} data-testid="cr-email-link"><Mail /><span><small>Email</small>{CONTACT.email}</span></a>
           </div>
-          <div className="cr-contact-grid">
+          <div className="cr-contact-grid cr-contact-single">
             <div className="cr-card"><h2>{c.formTitle}</h2><ContactForm booking={false} /></div>
-            <div className="cr-card" id="cita" style={{ borderColor: 'var(--gold)' }}>
-              <h2 style={{ display: 'flex', gap: 10, alignItems: 'center' }}><CalendarDays color="#c9a24a" />{c.bookTitle}</h2>
-              <p className="cr-muted" style={{ margin: 0, lineHeight: 1.6 }}>{c.bookIntro}</p>
-              <ContactForm booking />
-            </div>
           </div>
         </div>
       </section>
