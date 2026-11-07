@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
-import { Menu, X, MessageCircle } from 'lucide-react';
+import { Menu, X, MessageCircle, ClipboardCheck } from 'lucide-react';
 import URLSync from '@/components/URLSync';
 import { trackVisit } from '@/utils/trackVisit';
 import { T as BASE_T, LANGS, CONTACT } from './i18n';
@@ -58,6 +58,7 @@ const Header = () => {
           {links.map(([p, label]) => (
             <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
           ))}
+          <NavLink to={`${BASE}/exportcheck`} onClick={() => setOpen(false)} className="cr-nav-check" data-testid="cr-nav-exportcheck"><ClipboardCheck size={16} /> Exportcheck</NavLink>
           <select value={lang} onChange={(e) => setLang(e.target.value)} className="cr-lang" data-testid="cr-lang-select" aria-label="Language">
             {LANGS.map((l) => <option key={l.code} value={l.code}>{l.label}</option>)}
           </select>
