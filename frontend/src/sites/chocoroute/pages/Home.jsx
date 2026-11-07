@@ -4,6 +4,8 @@ import { Plane, ShieldCheck, Handshake, Luggage, ArrowRight } from 'lucide-react
 import { useCR } from '../ChocoRouteApp';
 import Trips from '../components/Trips';
 import ArticleCards from '../components/ArticleCards';
+import ExportCheck from '../components/ExportCheck';
+import Stories from '../components/Stories';
 
 const USP_ICONS = [Plane, ShieldCheck, Handshake];
 
@@ -62,6 +64,10 @@ export default function Home() {
       </section>
 
       <Trips />
+
+      <ExportCheck />
+
+      <Stories />
 
       <section className="cr-section" data-testid="cr-home-knowledge">
         <div className="cr-wrap">

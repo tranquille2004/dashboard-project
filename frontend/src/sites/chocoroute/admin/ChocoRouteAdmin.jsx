@@ -1,10 +1,32 @@
 import React, { useEffect, useState } from 'react';
-import { LogOut, User, Tag, Inbox, Save, Upload, Loader2 } from 'lucide-react';
+import { LogOut, User, Tag, Inbox, Save, Upload, Loader2, MessageSquareQuote, Plus, Trash2 } from 'lucide-react';
 import { useSiteAdmin } from '@/contexts/SiteAdminContext';
 import { API_BASE } from '@/utils/apiBase';
 
-const EMPTY = { trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }], about: { photo: '', name: '' }, prices: { setup: '', samples: '' } };
-const TABS = [['about', 'Over ons', User], ['prices', 'Prijzen', Tag], ['inbox', 'Aanvragen', Inbox]];
+const EMPTY = { trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }], about: { photo: '', name: '' }, prices: { setup: '', samples: '' }, stories: [] };
+const TABS = [['about', 'Over ons', User], ['prices', 'Prijzen', Tag], ['stories', 'Klantverhalen', MessageSquareQuote], ['inbox', 'Aanvragen', Inbox]];
+
+const StoriesEditor = ({ c, setC }) => {
+  const set = (i, k, v) => setC({ ...c, stories: c.stories.map((x, j) => (j === i ? { ...x, [k]: v } : x)) });
+  return (
+    <div className="bg-white rounded-xl border border-gray-200 p-6 space-y-4">
+      <h2 className="text-xl font-bold">Klantverhalen</h2>
+      <p className="text-sm text-gray-500">Zolang hier niets staat, toont de website 3 voorbeeldverhalen met het label "Voorbeeld". Zodra je een echt verhaal opslaat, verschijnen alleen jouw verhalen.</p>
+      {c.stories.map((x, i) => (
+        <div key={i} className="border border-gray-200 rounded-lg p-4 space-y-3" data-testid={`cr-admin-story-${i}`}>
+          <div className="grid sm:grid-cols-3 gap-3">
+            <input value={x.name} placeholder="Naam" onChange={(e) => set(i, 'name', e.target.value)} className={input} data-testid={`cr-admin-story-name-${i}`} />
+            <input value={x.company} placeholder="Bedrijf" onChange={(e) => set(i, 'company', e.target.value)} className={input} data-testid={`cr-admin-story-company-${i}`} />
+            <input value={x.city} placeholder="Stad" onChange={(e) => set(i, 'city', e.target.value)} className={input} data-testid={`cr-admin-story-city-${i}`} />
+          </div>
+          <textarea value={x.text} rows={3} placeholder="Verhaal" onChange={(e) => set(i, 'text', e.target.value)} className={input} data-testid={`cr-admin-story-text-${i}`} />
+          <button onClick={() => setC({ ...c, stories: c.stories.filter((_, j) => j !== i) })} className="flex items-center gap-2 text-red-600 text-sm font-semibold" data-testid={`cr-admin-story-delete-${i}`}><Trash2 size={16} /> Verwijderen</button>
+        </div>
+      ))}
+      <button onClick={() => setC({ ...c, stories: [...c.stories, { name: '', company: '', city: '', text: '' }] })} className="flex items-center gap-2 text-amber-700 font-semibold" data-testid="cr-admin-story-add"><Plus size={16} /> Verhaal toevoegen</button>
+    </div>
+  );
+};
 const toImg = (u) => (u?.startsWith('/images/') ? '/api/img/' + u.slice(8) : u?.startsWith('/api/images/') ? '/api/img/' + u.slice(12) : u);
 const input = 'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none';
 
@@ -36,7 +58,7 @@ export default function ChocoRouteAdmin() {
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
-    fetch(`${API_BASE}/public/content/chocoroute`).then((r) => r.json()).then((d) => setC({ ...EMPTY, ...d, about: { ...EMPTY.about, ...(d.about || {}) }, prices: { ...EMPTY.prices, ...(d.prices || {}) }, trips: d.trips?.length ? d.trips : EMPTY.trips })).catch(() => {}).finally(() => setLoaded(true));
+    fetch(`${API_BASE}/public/content/chocoroute`).then((r) => r.json()).then((d) => setC({ ...EMPTY, ...d, about: { ...EMPTY.about, ...(d.about || {}) }, prices: { ...EMPTY.prices, ...(d.prices || {}) }, stories: d.stories || [], trips: d.trips?.length ? d.trips : EMPTY.trips })).catch(() => {}).finally(() => setLoaded(true));
   }, []);
 
   const save = async (next = c) => {
@@ -98,6 +120,8 @@ export default function ChocoRouteAdmin() {
               <input value={c.prices.samples} placeholder="$50 – $100 USD" onChange={(e) => setC({ ...c, prices: { ...c.prices, samples: e.target.value } })} className={input} data-testid="cr-admin-price-samples" /></label>
           </div>
         )}
+
+        {tab === 'stories' && <StoriesEditor c={c} setC={setC} />}
 
         {tab === 'inbox' && <Inbox_ />}
 

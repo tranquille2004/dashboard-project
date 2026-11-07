@@ -10,6 +10,7 @@ import Faq from './pages/Faq';
 import Knowledge from './pages/Knowledge';
 import Article from './pages/Article';
 import { KNOWLEDGE } from './knowledge';
+import { HOME2 } from './i18n-home2';
 import './chocoroute.css';
 import Home from './pages/Home';
 import Services from './pages/Services';
@@ -17,14 +18,14 @@ import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 
 const BASE = '/site/chocoroute';
-const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], k: KNOWLEDGE[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
+const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], k: KNOWLEDGE[k], h2: HOME2[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
 
 export const DEFAULT_CR = {
   trips: [{ date: '2027-01-15' }, { date: '2027-07-15' }],
   about: { photo: '', name: '' },
   prices: { setup: '', samples: '' },
 };
-const mergeCR = (s = {}) => ({ trips: s.trips?.length ? s.trips : DEFAULT_CR.trips, about: { ...DEFAULT_CR.about, ...(s.about || {}) }, prices: { ...DEFAULT_CR.prices, ...(s.prices || {}) } });
+const mergeCR = (s = {}) => ({ trips: s.trips?.length ? s.trips : DEFAULT_CR.trips, about: { ...DEFAULT_CR.about, ...(s.about || {}) }, prices: { ...DEFAULT_CR.prices, ...(s.prices || {}) }, stories: s.stories || [] });
 const Ctx = createContext(null);
 export const useCR = () => useContext(Ctx);
 
