@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only test of ChocoRoute Exportcheck + Client stories (Home) and admin 'Klantverhalen' tab. All functional requirements pass. Found and fixed 1 CSS bug: score number rendered at 18px instead of 64px (and score label at 18px, overflowing the circle in IT/ES/FR) because `.cr-check-score span {font-size:18px}` also matched inner wrapper spans; changed to child combinators. Verified after fix (64px number, 12px label).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ExportCheck result score", "issue": "FIXED by testing agent: big score number displayed small (18px) because descendant selector `.cr-check-score span` matched the span wrapping the text node; label 'Il vostro punteggio' overflowed the 170px circle.", "selector": "[data-testid='cr-check-score'] .cr-score-num", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "None blocking. Optional: admin save() calls setC(next) and shows 'Opslaan mislukt.' on failure but doesn't handle network exceptions (fetch throw leaves busy=true)."
+  ],
+  "critical_code_review_comments": [
+    "ChocoRouteAdmin.save: no try/catch around fetch - a network error leaves the button disabled forever (busy stays true).",
+    "Stories filter requires name && text; a story with only text is silently hidden on public site without admin warning."
+  ],
+  "updated_files": ["/app/frontend/src/sites/chocoroute/chocoroute.css"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% (after CSS fix)"},
+  "verified": [
+    "NL step 'Vraag 1 van 5', question, 3 options Ja/Gedeeltelijk/Nee; back hidden on Q1, appears on Q2 and goes back; progress bar 0 -> 163px",
+    "Scores: all Yes=10 high no tips; all No=0 low 5 tips; Y,P,P,N,Y=6 mid 3 tips; 8=high; 4=mid; 3=low",
+    "Zero fetch/xhr requests during answering/finishing the check",
+    "CTA -> /site/chocoroute/contacto#cita; restart -> question 1",
+    "Stories: 3 examples with Voorbeeld badge + note when no stories saved",
+    "Admin: Klantverhalen tab, add TEST story + save -> public shows only that story without badge/note; delete + save -> back to 3 examples (API confirms stories: [])",
+    "All 6 languages (es,en,fr,nl,de,it) render both blocks, no undefined/missing keys, 5 tips each",
+    "Mobile 390px: 3 option buttons fit in one row, result stacks (score above level), stories one column, scrollWidth 390 (no overflow)"
+  ],
+  "seed_data_creation": "Created TEST_Ana story then deleted it; content stories now [] (only change: stories key now exists as empty array).",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Preview env wraps dynamic text in <span data-ve-dynamic style=display:contents>; avoid descendant `span` selectors in CSS. Admin login /restaurant-login?site=chocoroute admin@chocoroute.com/chocoroute123."
+}
