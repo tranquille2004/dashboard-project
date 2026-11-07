@@ -238,6 +238,11 @@ html:has(.cr-root), body:has(.cr-root) { overflow-x: clip !important; }
 .cr-products { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
 .cr-products li { padding: 14px 24px; border-radius: 999px; background: #fff; border: 1px solid rgba(201,162,74,.45); font-weight: 600; transition: background-color .2s, color .2s, transform .2s; }
 .cr-products li:hover { background: var(--cacao); color: var(--cream); transform: translateY(-2px); }
+.cr-check-send { margin-top: 28px; padding: 22px; border-radius: 16px; background: rgba(201,162,74,.12); border: 1px solid rgba(201,162,74,.4); }
+.cr-check-send h4 { margin: 0 0 14px !important; }
+.cr-check-send-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.cr-check-send-row input { flex: 1 1 220px; padding: 14px 18px; border-radius: 999px; border: 1px solid rgba(246,239,228,.3); background: rgba(0,0,0,.2); color: var(--cream); font-size: 15px; outline: none; }
+.cr-check-send-row input:focus { border-color: var(--gold); }
 .cr-check-share { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--gold-2); font-weight: 600; text-decoration: none; }
 .cr-check-share:hover { color: var(--cream); }
 .cr-check-standalone { min-height: calc(100vh - 76px); padding-top: 90px; }
