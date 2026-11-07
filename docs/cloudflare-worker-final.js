@@ -39,7 +39,9 @@ const SITE_MAPPING = {
   'sanfrancisco.fworksbuilders.com': '/site/sanfrancisco',
   'sanfrancisco-haciendaturistica.com': '/site/sanfrancisco',
   'www.sanfrancisco-haciendaturistica.com': '/site/sanfrancisco',
-  'chocoroute.fworksbuilders.com': '/site/chocoroute'
+  'chocoroute.fworksbuilders.com': '/site/chocoroute',
+  'chocoroute.com': '/site/chocoroute',
+  'www.chocoroute.com': '/site/chocoroute'
 };
 
 const SITE_TITLES = {
@@ -66,7 +68,8 @@ const DIRECT_ADMIN = {
 };
 
 const SITE_DESCRIPTIONS = {
-  '/site/albertopantoja': 'José Alberto Pantoja Guzmán. Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Trayectoria, gestión y actualidad.'
+  '/site/albertopantoja': 'José Alberto Pantoja Guzmán. Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Trayectoria, gestión y actualidad.',
+  '/site/chocoroute': 'ChocoRoute: exportación de chocolate ecuatoriano a Europa. Cumplimiento UE, etiquetado, EUDR y presentación personal a compradores europeos.'
 };
 
 // =====================================================

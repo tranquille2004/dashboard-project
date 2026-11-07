@@ -1885,6 +1885,8 @@ DOMAIN_SLUG_MAP = {
     'sanfrancisco.fworksbuilders.com': 'sanfrancisco',
     'sanfrancisco-haciendaturistica.com': 'sanfrancisco',
     'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco',
+    'chocoroute.com': 'chocoroute',
+    'www.chocoroute.com': 'chocoroute',
 }
 
 # SEO data per site
@@ -1972,6 +1974,13 @@ SITE_SEO_DATA = {
         'description': 'Hacienda Turística San Francisco — cabalgatas, aventura, cabañas, restaurante y eventos a 22 km de Santo Domingo. Vive la experiencia campestre en familia.',
         'keywords': 'hacienda turística Santo Domingo, paseos a caballo Ecuador, cabañas Santo Domingo, eventos campestres, mini granja, hacienda San Francisco',
         'pages': ['/', '/about', '/hospedaje', '/caballos', '/animales', '/actividades', '/eventos', '/restaurante', '/gallery', '/contacto']
+    },
+    'chocoroute': {
+        'domain': 'chocoroute.com',
+        'name': 'ChocoRoute — Export Consultant Ecuador · Europe',
+        'description': 'ChocoRoute: exportación de chocolate ecuatoriano a Europa. Cumplimiento UE, etiquetado, EUDR, cadmio y presentación personal a compradores europeos cada cuatro meses.',
+        'keywords': 'exportar chocolate Europa, chocolate ecuatoriano, EUDR cacao, etiquetado UE, cadmio cacao, consultor exportación Ecuador',
+        'pages': ['/', '/servicios', '/tarifas', '/conocimiento', '/conocimiento/eudr', '/conocimiento/cadmio', '/conocimiento/etiqueta-ue', '/conocimiento/mercados-europa', '/exportcheck', '/sobre-nosotros', '/preguntas', '/contacto']
     }
 }
 
@@ -4481,7 +4490,7 @@ async def seed_sites_on_startup():
             "site_id": "site_chocoroute",
             "name": "ChocoRoute",
             "slug": "chocoroute",
-            "domains": ["chocoroute.fworksbuilders.com"],
+            "domains": ["chocoroute.com", "www.chocoroute.com", "chocoroute.fworksbuilders.com"],
             "site_type": "consulting",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),

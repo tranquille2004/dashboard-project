@@ -46,12 +46,12 @@ const Result = ({ c, answers, onRestart }) => {
 };
 
 export const ExportCheck = ({ standalone = false }) => {
-  const { t, base } = useCR();
+  const { t } = useCR();
   const c = t.h2.check;
   const [answers, setAnswers] = useState([]);
   const i = answers.length;
   const done = i === c.qs.length;
-  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${c.shareText} ${window.location.origin}${base}/exportcheck`)}`;
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${c.shareText} https://chocoroute.com/exportcheck`)}`;
   return (
     <section className={`cr-section cr-section-dark ${standalone ? 'cr-check-standalone' : ''}`} id="exportcheck" data-testid="cr-export-check">
       <div className="cr-wrap">
