@@ -40,7 +40,7 @@ const es = {
     pillars: [
       { badge: 'Obligatorio', t: 'Conformidad europea del producto', items: [
         { t: 'Etiquetado y alérgenos (UE 1169/2011)', d: 'Traducción y control de la lista de ingredientes y la tabla nutricional (francés, neerlandés o alemán), incluido el formato obligatorio en negrita para los alérgenos.' },
-        { t: 'Directiva europea del chocolate', d: 'Verificamos que sus barras cumplan las estrictas definiciones europeas de contenido de cacao y grasas.' },
+        { t: 'Directiva europea del chocolate', d: 'Verificamos que sus productos de chocolate cumplan las estrictas definiciones europeas de contenido de cacao y grasas.' },
         { t: 'Cadmio y deforestación (EUDR)', d: 'Controlamos los límites europeos de cadmio y preparamos los datos de trazabilidad y geolocalización que exige el reglamento contra la deforestación.' },
       ] },
       { badge: 'Requisito B2B', t: 'Seguridad alimentaria a nivel de fábrica', items: [
@@ -110,7 +110,7 @@ const en = {
     pillars: [
       { badge: 'Mandatory', t: 'European product compliance', items: [
         { t: 'Labelling & allergens (EU 1169/2011)', d: 'Translating and checking ingredient lists and nutrition tables (French, Dutch or German), including the mandatory emphasis of allergens.' },
-        { t: 'EU Chocolate Directive', d: 'Checking that your bars meet the strict European definitions for cocoa and fat content.' },
+        { t: 'EU Chocolate Directive', d: 'Checking that your chocolate products meet the strict European definitions for cocoa and fat content.' },
         { t: 'Cadmium & deforestation (EUDR)', d: 'We check the EU cadmium limits and prepare the traceability and geolocation data required by the deforestation regulation.' },
       ] },
       { badge: 'B2B requirement', t: 'Food safety at factory level', items: [
@@ -180,7 +180,7 @@ const fr = {
     pillars: [
       { badge: 'Obligatoire', t: 'Conformité européenne du produit', items: [
         { t: 'Étiquetage et allergènes (UE 1169/2011)', d: 'Traduction et contrôle des listes d’ingrédients et des tableaux nutritionnels (français, néerlandais ou allemand), y compris la mise en évidence obligatoire des allergènes.' },
-        { t: 'Directive européenne sur le chocolat', d: 'Vérification que vos tablettes respectent les définitions européennes strictes de teneur en cacao et en matières grasses.' },
+        { t: 'Directive européenne sur le chocolat', d: 'Vérification que vos produits chocolatés respectent les définitions européennes strictes de teneur en cacao et en matières grasses.' },
         { t: 'Cadmium et déforestation (RDUE)', d: 'Nous contrôlons les limites européennes de cadmium et préparons les données de traçabilité et de géolocalisation exigées par le règlement sur la déforestation.' },
       ] },
       { badge: 'Exigence B2B', t: 'Sécurité alimentaire au niveau de l’usine', items: [
@@ -250,7 +250,7 @@ const nl = {
     pillars: [
       { badge: 'Verplicht', t: 'Europese productconformiteit', items: [
         { t: 'Etikettering & allergenen (EU 1169/2011)', d: 'Vertalen en controleren van ingrediëntenlijsten en voedingswaardetabellen (Frans, Nederlands of Duits), inclusief de verplichte benadrukking van allergenen.' },
-        { t: 'De EU-Chocoladerichtlijn', d: 'Controleren of de repen voldoen aan de strenge Europese definities voor cacao- en vetgehaltes.' },
+        { t: 'De EU-Chocoladerichtlijn', d: 'Controleren of uw chocoladeproducten voldoen aan de strenge Europese definities voor cacao- en vetgehaltes.' },
         { t: 'Cadmium & ontbossing (EUDR)', d: 'We controleren de Europese cadmiumlimieten en bereiden de traceerbaarheids- en geolocatiegegevens voor die de ontbossingsverordening vraagt.' },
       ] },
       { badge: 'B2B-eis', t: 'Voedselveiligheid op fabrieksniveau', items: [
@@ -320,7 +320,7 @@ const de = {
     pillars: [
       { badge: 'Pflicht', t: 'Europäische Produktkonformität', items: [
         { t: 'Kennzeichnung & Allergene (EU 1169/2011)', d: 'Übersetzung und Prüfung von Zutatenlisten und Nährwerttabellen (Französisch, Niederländisch oder Deutsch), inklusive der vorgeschriebenen Hervorhebung von Allergenen.' },
-        { t: 'EU-Kakao- und Schokoladenrichtlinie', d: 'Prüfung, ob Ihre Tafeln den strengen europäischen Definitionen für Kakao- und Fettgehalt entsprechen.' },
+        { t: 'EU-Kakao- und Schokoladenrichtlinie', d: 'Prüfung, ob Ihre Schokoladenprodukte den strengen europäischen Definitionen für Kakao- und Fettgehalt entsprechen.' },
         { t: 'Cadmium & Entwaldung (EUDR)', d: 'Wir prüfen die EU-Cadmiumgrenzwerte und bereiten die Rückverfolgbarkeits- und Geodaten vor, die die Entwaldungsverordnung verlangt.' },
       ] },
       { badge: 'B2B-Anforderung', t: 'Lebensmittelsicherheit auf Betriebsebene', items: [
@@ -390,7 +390,7 @@ const it = {
     pillars: [
       { badge: 'Obbligatorio', t: 'Conformità europea del prodotto', items: [
         { t: 'Etichettatura e allergeni (UE 1169/2011)', d: 'Traduzione e controllo di liste ingredienti e tabelle nutrizionali (francese, olandese o tedesco), inclusa l’evidenziazione obbligatoria degli allergeni.' },
-        { t: 'Direttiva europea sul cioccolato', d: 'Verifica che le vostre tavolette rispettino le rigide definizioni europee sul contenuto di cacao e grassi.' },
+        { t: 'Direttiva europea sul cioccolato', d: 'Verifica che i vostri prodotti di cioccolato rispettino le rigide definizioni europee sul contenuto di cacao e grassi.' },
         { t: 'Cadmio e deforestazione (EUDR)', d: 'Controlliamo i limiti europei di cadmio e prepariamo i dati di tracciabilità e geolocalizzazione richiesti dal regolamento sulla deforestazione.' },
       ] },
       { badge: 'Requisito B2B', t: 'Sicurezza alimentare a livello di stabilimento', items: [

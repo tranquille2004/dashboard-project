@@ -235,4 +235,7 @@ html:has(.cr-root), body:has(.cr-root) { overflow-x: clip !important; }
 .cr-story figcaption b { display: block; } .cr-story figcaption span { color: var(--muted); font-size: 14px; }
 .cr-story-note { font-size: 13px; margin-top: 18px; }
 @media (max-width: 960px) { .cr-stories { grid-template-columns: 1fr; } .cr-check-card { padding: 26px; } .cr-check-result { grid-template-columns: 1fr; } .cr-check-q h3 { font-size: 21px; } .cr-check-opts button { flex: 1; min-width: 0; padding: 14px 10px; } }
+.cr-products { list-style: none; padding: 0; margin: 40px 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
+.cr-products li { padding: 14px 24px; border-radius: 999px; background: #fff; border: 1px solid rgba(201,162,74,.45); font-weight: 600; transition: background-color .2s, color .2s, transform .2s; }
+.cr-products li:hover { background: var(--cacao); color: var(--cream); transform: translateY(-2px); }
 @media (max-width: 960px) { .cr-trips { grid-template-columns: 1fr; gap: 32px; } .cr-about-photo img, .cr-about-placeholder { height: 380px; } }

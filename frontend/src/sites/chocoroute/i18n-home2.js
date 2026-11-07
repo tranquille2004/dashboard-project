@@ -3,6 +3,7 @@ const OPTS = { es: ['Sí', 'En parte', 'No'], en: ['Yes', 'Partly', 'No'], fr: [
 
 export const HOME2 = {
   es: {
+    products: { eyebrow: 'Todos sus productos de chocolate', title: 'De la barra al bombón: llevamos toda su gama a Europa', intro: 'No solo trabajamos con barras. Acompañamos todos los productos finales de chocolate hechos en Ecuador.', items: ['Barras y tabletas', 'Bombones (en Bélgica: pralinés)', 'Trufas', 'Chocolate para untar', 'Chocolate para beber', 'Grageas y frutas cubiertas', 'Chocolate para repostería', 'Cajas de regalo'] },
     check: { eyebrow: 'Exportcheck gratuito', title: '¿Qué tan listo está su chocolate para Europa?', intro: 'Responda 5 preguntas y vea su resultado al instante. No guardamos ningún dato.', opts: OPTS.es, step: 'Pregunta', of: 'de', back: 'Anterior', restart: 'Volver a empezar', score: 'Su puntuación', tipsTitle: 'Sus próximos pasos', cta: 'Reservar llamada gratuita',
       qs: [
         { q: '¿Su etiqueta tiene ingredientes, alérgenos destacados y tabla nutricional en un idioma europeo?', tip: 'Adaptamos su etiqueta al Reglamento (UE) 1169/2011 y la traducimos al idioma del país de venta.' },
@@ -24,6 +25,7 @@ export const HOME2 = {
       ] },
   },
   en: {
+    products: { eyebrow: 'All your chocolate products', title: 'From bar to bonbon: we bring your whole range to Europe', intro: 'We do not only work with bars. We guide every finished chocolate product made in Ecuador.', items: ['Bars and tablets', 'Bonbons (called pralines in Belgium)', 'Truffles', 'Chocolate spreads', 'Drinking chocolate', 'Dragées and coated fruit', 'Baking chocolate', 'Gift boxes'] },
     check: { eyebrow: 'Free export check', title: 'How ready is your chocolate for Europe?', intro: 'Answer 5 questions and see your result instantly. We do not store any data.', opts: OPTS.en, step: 'Question', of: 'of', back: 'Previous', restart: 'Start again', score: 'Your score', tipsTitle: 'Your next steps', cta: 'Book a free call',
       qs: [
         { q: 'Does your label show ingredients, emphasised allergens and a nutrition table in a European language?', tip: 'We adapt your label to Regulation (EU) 1169/2011 and translate it into the language of the country of sale.' },
@@ -45,6 +47,7 @@ export const HOME2 = {
       ] },
   },
   fr: {
+    products: { eyebrow: 'Tous vos produits chocolatés', title: 'De la tablette à la praline : nous portons toute votre gamme en Europe', intro: 'Nous ne travaillons pas seulement avec des tablettes. Nous accompagnons tous les produits finis en chocolat fabriqués en Équateur.', items: ['Tablettes', 'Bonbons au chocolat (pralines en Belgique)', 'Truffes', 'Pâtes à tartiner', 'Chocolat chaud', 'Dragées et fruits enrobés', 'Chocolat de couverture', 'Coffrets cadeaux'] },
     check: { eyebrow: 'Exportcheck gratuit', title: "Votre chocolat est-il prêt pour l'Europe ?", intro: 'Répondez à 5 questions et voyez votre résultat immédiatement. Nous ne conservons aucune donnée.', opts: OPTS.fr, step: 'Question', of: 'sur', back: 'Précédent', restart: 'Recommencer', score: 'Votre score', tipsTitle: 'Vos prochaines étapes', cta: 'Réserver un appel gratuit',
       qs: [
         { q: 'Votre étiquette mentionne-t-elle ingrédients, allergènes mis en évidence et tableau nutritionnel dans une langue européenne ?', tip: "Nous adaptons votre étiquette au règlement (UE) 1169/2011 et la traduisons dans la langue du pays de vente." },
@@ -66,6 +69,7 @@ export const HOME2 = {
       ] },
   },
   nl: {
+    products: { eyebrow: 'Al uw chocoladeproducten', title: 'Van reep tot praline: wij brengen uw volledige gamma naar Europa', intro: 'Wij werken niet alleen met repen. Wij begeleiden alle chocolade-eindproducten die in Ecuador gemaakt worden.', items: ['Repen en tabletten', 'Bonbons (in België: pralines)', 'Truffels', 'Chocoladepasta en broodbeleg', 'Drinkchocolade', 'Dragees en omhulde vruchten', 'Bakchocolade', 'Geschenkdozen'] },
     check: { eyebrow: 'Gratis Exportcheck', title: 'Hoe klaar is uw chocolade voor Europa?', intro: 'Beantwoord 5 vragen en zie meteen uw resultaat. Wij bewaren geen gegevens.', opts: OPTS.nl, step: 'Vraag', of: 'van', back: 'Vorige', restart: 'Opnieuw beginnen', score: 'Uw score', tipsTitle: 'Uw volgende stappen', cta: 'Gratis gesprek boeken',
       qs: [
         { q: 'Staan ingrediënten, benadrukte allergenen en een voedingswaardetabel in een Europese taal op uw etiket?', tip: 'Wij passen uw etiket aan volgens Verordening (EU) 1169/2011 en vertalen het naar de taal van het verkoopland.' },
@@ -87,6 +91,7 @@ export const HOME2 = {
       ] },
   },
   de: {
+    products: { eyebrow: 'Alle Ihre Schokoladenprodukte', title: 'Von der Tafel bis zur Praline: Wir bringen Ihr ganzes Sortiment nach Europa', intro: 'Wir arbeiten nicht nur mit Tafeln. Wir begleiten alle Schokoladen-Endprodukte aus Ecuador.', items: ['Tafeln', 'Pralinen (in Belgien: pralines, sonst auch Bonbons)', 'Trüffel', 'Schokoaufstriche', 'Trinkschokolade', 'Dragees und überzogene Früchte', 'Backschokolade', 'Geschenkboxen'] },
     check: { eyebrow: 'Kostenloser Exportcheck', title: 'Wie bereit ist Ihre Schokolade für Europa?', intro: 'Beantworten Sie 5 Fragen und sehen Sie sofort Ihr Ergebnis. Wir speichern keine Daten.', opts: OPTS.de, step: 'Frage', of: 'von', back: 'Zurück', restart: 'Neu starten', score: 'Ihre Punktzahl', tipsTitle: 'Ihre nächsten Schritte', cta: 'Kostenloses Gespräch buchen',
       qs: [
         { q: 'Zeigt Ihr Etikett Zutaten, hervorgehobene Allergene und eine Nährwerttabelle in einer europäischen Sprache?', tip: 'Wir passen Ihr Etikett an die Verordnung (EU) 1169/2011 an und übersetzen es in die Sprache des Verkaufslandes.' },
@@ -108,6 +113,7 @@ export const HOME2 = {
       ] },
   },
   it: {
+    products: { eyebrow: 'Tutti i vostri prodotti di cioccolato', title: 'Dalla tavoletta alla pralina: portiamo tutta la vostra gamma in Europa', intro: 'Non lavoriamo solo con le tavolette. Accompagniamo tutti i prodotti finiti di cioccolato fatti in Ecuador.', items: ['Tavolette', 'Cioccolatini (in Belgio: praline)', 'Tartufi', 'Creme spalmabili', 'Cioccolata da bere', 'Confetti e frutta ricoperta', 'Cioccolato da pasticceria', 'Confezioni regalo'] },
     check: { eyebrow: 'Exportcheck gratuito', title: "Quanto è pronto il vostro cioccolato per l'Europa?", intro: 'Rispondete a 5 domande e vedete subito il risultato. Non salviamo alcun dato.', opts: OPTS.it, step: 'Domanda', of: 'di', back: 'Indietro', restart: 'Ricomincia', score: 'Il vostro punteggio', tipsTitle: 'I vostri prossimi passi', cta: 'Prenota una chiamata gratuita',
       qs: [
         { q: "L'etichetta riporta ingredienti, allergeni evidenziati e tabella nutrizionale in una lingua europea?", tip: "Adattiamo l'etichetta al Regolamento (UE) 1169/2011 e la traduciamo nella lingua del paese di vendita." },

@@ -80,3 +80,4 @@ See `/app/memory/test_credentials.md`
 
 - Backlog: dynamic opening hours for Cantina/Mercato/Ascoli (P1); Resend domain verification (P1, user action); split server.py (P2).
 
+- ChocoRoute v5: wording widened from bars to all finished chocolate products; Home 'Products' chips block (incl. bonbons = pralines in Belgium), components/Products.jsx, texts in i18n-home2.js products.

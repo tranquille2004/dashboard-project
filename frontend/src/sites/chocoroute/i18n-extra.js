@@ -7,7 +7,7 @@ export const EXTRA = {
     faq: { eyebrow: 'Preguntas frecuentes', title: 'Respuestas claras antes de empezar', items: [
       { q: '¿Necesito ya un registro sanitario para Europa?', a: 'No necesariamente para empezar. En la primera llamada revisamos su situación y le decimos exactamente qué documentos necesita y en qué orden.' },
       { q: '¿Cuándo viajan a Europa?', a: 'Cada cuatro meses. Las fechas exactas las compartimos con nuestros clientes con suficiente antelación para preparar las muestras.' },
-      { q: '¿Cuántas muestras debo preparar?', a: 'Normalmente entre 10 y 30 barras por lote, según el número de compradores que visitamos. Le indicamos la cantidad exacta antes de cada viaje.' },
+      { q: '¿Cuántas muestras debo preparar?', a: 'Normalmente entre 10 y 30 unidades por producto (barras, cajas de bombones, frascos…), según el número de compradores que visitamos. Le indicamos la cantidad exacta antes de cada viaje.' },
       { q: '¿Cómo transportan las muestras?', a: 'Personalmente en nuestro equipaje, en un embalaje aislado y acondicionado. Así evitamos daños, calor y pérdidas en correos.' },
       { q: '¿Me afecta el reglamento europeo contra la deforestación (EUDR)?', a: 'Sí: el cacao y el chocolate están incluidos. El importador europeo necesitará la geolocalización de las fincas de origen. Le ayudamos a reunir esos datos antes de que su comprador los pida.' },
       { q: '¿Qué pasa con el cadmio en el cacao ecuatoriano?', a: 'Algunas zonas de Ecuador tienen suelos con cadmio. Europa fija límites estrictos según el porcentaje de cacao. Recomendamos un análisis de laboratorio y le aconsejamos sobre recetas y orígenes.' },
@@ -23,7 +23,7 @@ export const EXTRA = {
     faq: { eyebrow: 'FAQ', title: 'Clear answers before you start', items: [
       { q: 'Do I already need a health registration for Europe?', a: 'Not necessarily to get started. In the first call we review your situation and tell you exactly which documents you need and in what order.' },
       { q: 'When do you travel to Europe?', a: 'Every four months. We share the exact dates with our clients well in advance so they can prepare their samples.' },
-      { q: 'How many samples should I prepare?', a: 'Usually 10 to 30 bars per batch, depending on the number of buyers we visit. We give you the exact amount before each trip.' },
+      { q: 'How many samples should I prepare?', a: 'Usually 10 to 30 units per product (bars, boxes of bonbons, jars…), depending on the number of buyers we visit. We give you the exact amount before each trip.' },
       { q: 'How do you transport the samples?', a: 'Personally in our luggage, in insulated and conditioned packaging. This avoids damage, heat and postal losses.' },
       { q: 'Does the EU Deforestation Regulation (EUDR) affect me?', a: 'Yes: cocoa and chocolate are in scope. The European importer will need the geolocation of the farms of origin. We help you collect that data before your buyer asks for it.' },
       { q: 'What about cadmium in Ecuadorian cacao?', a: 'Some regions of Ecuador have soils containing cadmium. Europe sets strict limits depending on the cocoa percentage. We recommend a lab analysis and advise you on recipes and origins.' },
@@ -39,7 +39,7 @@ export const EXTRA = {
     faq: { eyebrow: 'FAQ', title: 'Des réponses claires avant de commencer', items: [
       { q: "Ai-je déjà besoin d'un enregistrement sanitaire pour l'Europe ?", a: 'Pas forcément pour commencer. Lors du premier appel, nous analysons votre situation et vous disons exactement quels documents il faut et dans quel ordre.' },
       { q: 'Quand voyagez-vous en Europe ?', a: 'Tous les quatre mois. Nous communiquons les dates exactes à nos clients suffisamment tôt pour préparer les échantillons.' },
-      { q: "Combien d'échantillons dois-je préparer ?", a: "En général 10 à 30 tablettes par lot, selon le nombre d'acheteurs visités. Nous vous indiquons la quantité exacte avant chaque voyage." },
+      { q: "Combien d'échantillons dois-je préparer ?", a: "En général 10 à 30 unités par produit (tablettes, boîtes de pralines, pots…), selon le nombre d'acheteurs visités. Nous vous indiquons la quantité exacte avant chaque voyage." },
       { q: 'Comment transportez-vous les échantillons ?', a: 'Personnellement dans nos bagages, dans un emballage isolé et conditionné. On évite ainsi les dommages, la chaleur et les pertes postales.' },
       { q: 'Le règlement européen sur la déforestation (RDUE) me concerne-t-il ?', a: "Oui : le cacao et le chocolat sont concernés. L'importateur européen aura besoin de la géolocalisation des parcelles d'origine. Nous vous aidons à réunir ces données avant que votre acheteur ne les demande." },
       { q: 'Et le cadmium dans le cacao équatorien ?', a: "Certaines régions d'Équateur ont des sols riches en cadmium. L'Europe fixe des limites strictes selon le pourcentage de cacao. Nous recommandons une analyse en laboratoire et vous conseillons sur les recettes et les origines." },
@@ -55,7 +55,7 @@ export const EXTRA = {
     faq: { eyebrow: 'FAQ', title: 'Duidelijke antwoorden voor u begint', items: [
       { q: 'Heb ik al een gezondheidsregistratie voor Europa nodig?', a: 'Niet per se om te beginnen. In het eerste gesprek bekijken we uw situatie en vertellen we precies welke documenten u nodig heeft en in welke volgorde.' },
       { q: 'Wanneer reizen jullie naar Europa?', a: 'Elke vier maanden. De exacte data delen we ruim op voorhand met onze klanten, zodat zij hun monsters tijdig kunnen klaarmaken.' },
-      { q: 'Hoeveel monsters moet ik voorbereiden?', a: 'Meestal 10 tot 30 repen per batch, afhankelijk van het aantal inkopers dat we bezoeken. Voor elke reis geven we u het exacte aantal.' },
+      { q: 'Hoeveel monsters moet ik voorbereiden?', a: 'Meestal 10 tot 30 stuks per product (repen, dozen pralines, potten…), afhankelijk van het aantal inkopers dat we bezoeken. Voor elke reis geven we u het exacte aantal.' },
       { q: 'Hoe vervoeren jullie de monsters?', a: 'Persoonlijk in onze bagage, in een geïsoleerde en geconditioneerde verpakking. Zo vermijden we schade, hitte en verlies via de post.' },
       { q: 'Geldt de Europese ontbossingsverordening (EUDR) ook voor mij?', a: 'Ja: cacao en chocolade vallen eronder. De Europese importeur heeft de geolocatie van de herkomstpercelen nodig. Wij helpen u die gegevens te verzamelen voordat uw koper erom vraagt.' },
       { q: 'Hoe zit het met cadmium in Ecuadoraanse cacao?', a: 'Sommige regio’s in Ecuador hebben bodems met cadmium. Europa legt strenge limieten op, afhankelijk van het cacaopercentage. Wij raden een labo-analyse aan en adviseren u over recepten en herkomst.' },
@@ -71,7 +71,7 @@ export const EXTRA = {
     faq: { eyebrow: 'FAQ', title: 'Klare Antworten, bevor Sie starten', items: [
       { q: 'Brauche ich schon eine Gesundheitsregistrierung für Europa?', a: 'Für den Start nicht unbedingt. Im ersten Gespräch prüfen wir Ihre Situation und sagen Ihnen genau, welche Dokumente Sie in welcher Reihenfolge brauchen.' },
       { q: 'Wann reisen Sie nach Europa?', a: 'Alle vier Monate. Die genauen Daten teilen wir unseren Kunden rechtzeitig mit, damit sie ihre Muster vorbereiten können.' },
-      { q: 'Wie viele Muster soll ich vorbereiten?', a: 'Meist 10 bis 30 Tafeln pro Charge, je nach Anzahl der besuchten Einkäufer. Die genaue Menge nennen wir Ihnen vor jeder Reise.' },
+      { q: 'Wie viele Muster soll ich vorbereiten?', a: 'Meist 10 bis 30 Einheiten pro Produkt (Tafeln, Pralinenschachteln, Gläser …), je nach Anzahl der besuchten Einkäufer. Die genaue Menge nennen wir Ihnen vor jeder Reise.' },
       { q: 'Wie transportieren Sie die Muster?', a: 'Persönlich im Gepäck, in isolierter und klimagerechter Verpackung. So vermeiden wir Schäden, Hitze und Postverluste.' },
       { q: 'Betrifft mich die EU-Entwaldungsverordnung (EUDR)?', a: 'Ja: Kakao und Schokolade fallen darunter. Der europäische Importeur benötigt die Geolokalisierung der Herkunftsflächen. Wir helfen Ihnen, diese Daten zu sammeln, bevor Ihr Käufer danach fragt.' },
       { q: 'Wie steht es um Cadmium in ecuadorianischem Kakao?', a: 'Einige Regionen Ecuadors haben cadmiumhaltige Böden. Europa setzt je nach Kakaoanteil strenge Grenzwerte. Wir empfehlen eine Laboranalyse und beraten Sie zu Rezepturen und Herkünften.' },
@@ -87,7 +87,7 @@ export const EXTRA = {
     faq: { eyebrow: 'FAQ', title: 'Risposte chiare prima di iniziare', items: [
       { q: 'Mi serve già una registrazione sanitaria per l’Europa?', a: 'Non necessariamente per iniziare. Nella prima chiamata analizziamo la vostra situazione e vi diciamo esattamente quali documenti servono e in quale ordine.' },
       { q: 'Quando viaggiate in Europa?', a: 'Ogni quattro mesi. Le date esatte le comunichiamo ai nostri clienti con largo anticipo per preparare i campioni.' },
-      { q: 'Quanti campioni devo preparare?', a: 'Di solito da 10 a 30 tavolette per lotto, in base al numero di acquirenti visitati. Vi indichiamo la quantità esatta prima di ogni viaggio.' },
+      { q: 'Quanti campioni devo preparare?', a: 'Di solito da 10 a 30 unità per prodotto (tavolette, scatole di cioccolatini, vasetti…), in base al numero di acquirenti visitati. Vi indichiamo la quantità esatta prima di ogni viaggio.' },
       { q: 'Come trasportate i campioni?', a: 'Personalmente nel nostro bagaglio, in un imballaggio isolato e condizionato. Così evitiamo danni, calore e perdite postali.' },
       { q: 'Il regolamento UE sulla deforestazione (EUDR) mi riguarda?', a: "Sì: cacao e cioccolato sono inclusi. L'importatore europeo avrà bisogno della geolocalizzazione degli appezzamenti di origine. Vi aiutiamo a raccogliere questi dati prima che il vostro acquirente li chieda." },
       { q: 'E il cadmio nel cacao ecuadoriano?', a: "Alcune zone dell'Ecuador hanno suoli con cadmio. L'Europa fissa limiti severi in base alla percentuale di cacao. Consigliamo un'analisi di laboratorio e vi orientiamo su ricette e origini." },

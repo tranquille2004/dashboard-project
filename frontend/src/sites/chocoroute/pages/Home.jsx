@@ -6,6 +6,7 @@ import Trips from '../components/Trips';
 import ArticleCards from '../components/ArticleCards';
 import ExportCheck from '../components/ExportCheck';
 import Stories from '../components/Stories';
+import Products from '../components/Products';
 
 const USP_ICONS = [Plane, ShieldCheck, Handshake];
 
@@ -51,6 +52,9 @@ export default function Home() {
             })}
           </div>
         </div>
+
+      <Products />
+
       </section>
 
       <section className="cr-section cr-section-dark">
