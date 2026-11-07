@@ -956,6 +956,24 @@ async def get_public_site_content(slug: str):
     return (doc or {}).get("content") or {}
 
 
+_geo_cache: dict = {}
+
+@public_router.get("/geo")
+async def get_visitor_geo(request: Request):
+    h = request.headers
+    ip = (h.get("cf-connecting-ip") or h.get("x-real-ip") or (h.get("x-forwarded-for") or "").split(",")[0] or (request.client.host if request.client else "")).strip()
+    if ip not in _geo_cache:
+        try:
+            async with httpx.AsyncClient(timeout=3) as c:
+                d = (await c.get(f"http://ip-api.com/json/{ip}?fields=status,countryCode,continentCode")).json()
+            if d.get("status") != "success":
+                return {"country": None, "europe": None}
+            _geo_cache[ip] = {"country": d.get("countryCode"), "europe": d.get("continentCode") == "EU"}
+        except Exception:
+            return {"country": None, "europe": None}
+    return _geo_cache[ip]
+
+
 @public_router.post("/contact")
 async def send_contact_form(form: ContactFormRequest):
     """Send contact form email via Resend"""

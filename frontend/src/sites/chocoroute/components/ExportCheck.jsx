@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, RotateCcw, CheckCircle2, Share2 } from 'lucide-react';
 import { useCR, CallLink } from '../ChocoRouteApp';
 
 const POINTS = [2, 1, 0];
@@ -27,14 +27,15 @@ const Result = ({ c, answers, onRestart, base }) => {
   );
 };
 
-export const ExportCheck = () => {
+export const ExportCheck = ({ standalone = false }) => {
   const { t, base } = useCR();
   const c = t.h2.check;
   const [answers, setAnswers] = useState([]);
   const i = answers.length;
   const done = i === c.qs.length;
+  const shareUrl = `https://wa.me/?text=${encodeURIComponent(`${c.shareText} ${window.location.origin}${base}/exportcheck`)}`;
   return (
-    <section className="cr-section cr-section-dark" data-testid="cr-export-check">
+    <section className={`cr-section cr-section-dark ${standalone ? 'cr-check-standalone' : ''}`} id="exportcheck" data-testid="cr-export-check">
       <div className="cr-wrap">
         <span className="cr-eyebrow">{c.eyebrow}</span>
         <h2 className="cr-h2">{c.title}</h2>
@@ -52,6 +53,7 @@ export const ExportCheck = () => {
             </div>
           )}
         </div>
+        <a href={shareUrl} target="_blank" rel="noopener noreferrer" className="cr-check-share" data-testid="cr-check-share"><Share2 size={16} /> {c.share}</a>
       </div>
     </section>
   );

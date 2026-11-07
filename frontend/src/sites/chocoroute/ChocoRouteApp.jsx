@@ -9,6 +9,7 @@ import About from './pages/About';
 import Faq from './pages/Faq';
 import Knowledge from './pages/Knowledge';
 import Article from './pages/Article';
+import CheckPage from './pages/CheckPage';
 import { KNOWLEDGE } from './knowledge';
 import { HOME2 } from './i18n-home2';
 import './chocoroute.css';
@@ -38,8 +39,8 @@ const detectLang = () => {
 
 export const waLink = (num, text) => `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
 export const CallLink = ({ children, ...props }) => {
-  const { t } = useCR();
-  return <a href={waLink(CONTACT.whatsappEc, t.contact.waCall)} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+  const { t, wa } = useCR();
+  return <a href={waLink(wa, t.contact.waCall)} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
 };
 
 const Header = () => {
@@ -101,6 +102,15 @@ export default function ChocoRouteApp() {
   useEffect(() => {
     fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/content/chocoroute`).then((r) => r.json()).then((d) => setContent(mergeCR(d))).catch(() => {});
   }, []);
+  const [wa, setWa] = useState(() => sessionStorage.getItem('cr_wa') || CONTACT.whatsappEc);
+  useEffect(() => {
+    if (sessionStorage.getItem('cr_wa')) return;
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/geo`).then((r) => r.json()).then((g) => {
+      if (g.europe === null) return;
+      const n = g.europe ? CONTACT.whatsappEu : CONTACT.whatsappEc;
+      sessionStorage.setItem('cr_wa', n); setWa(n);
+    }).catch(() => {});
+  }, []);
 
   useEffect(() => { trackVisit('chocoroute', location.pathname); }, [location.pathname]);
   useEffect(() => {
@@ -116,7 +126,7 @@ export default function ChocoRouteApp() {
   }, [lang]);
 
   return (
-    <Ctx.Provider value={{ t: T[lang], lang, setLang, base: BASE, content }}>
+    <Ctx.Provider value={{ t: T[lang], lang, setLang, base: BASE, content, wa }}>
       <div className="cr-root" data-testid="chocoroute-site">
         <URLSync />
         <Header />
@@ -131,11 +141,12 @@ export default function ChocoRouteApp() {
             <Route path="conocimiento" element={<Knowledge />} />
             <Route path="conocimiento/:slug" element={<Article />} />
             <Route path="preguntas" element={<Faq />} />
+            <Route path="exportcheck" element={<CheckPage />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
         <Footer />
-        <a href={waLink(CONTACT.whatsappEc, T[lang].contact.waText)} target="_blank" rel="noopener noreferrer" className="cr-wa-float" aria-label="WhatsApp" data-testid="cr-whatsapp-float"><MessageCircle size={28} /></a>
+        <a href={waLink(wa, T[lang].contact.waText)} target="_blank" rel="noopener noreferrer" className="cr-wa-float" aria-label="WhatsApp" data-testid="cr-whatsapp-float"><MessageCircle size={28} /></a>
       </div>
     </Ctx.Provider>
   );

@@ -82,3 +82,4 @@ See `/app/memory/test_credentials.md`
 
 - ChocoRoute v5: wording widened from bars to all finished chocolate products; Home 'Products' chips block (incl. bonbons = pralines in Belgium), components/Products.jsx, texts in i18n-home2.js products.
 - ChocoRoute v6: booking form removed from Contact (only message form). All 'Gratis gesprek' CTAs (CallLink in ChocoRouteApp.jsx) open WhatsApp Ecuador +593989013622 with prefilled contact.waCall text per language.
+- ChocoRoute v7: GET /api/public/geo (visitor IP -> ip-api.com, in-memory cache, returns {country, europe}); frontend picks WhatsApp EU (+32494516064) for European visitors else EC, cached in sessionStorage cr_wa; used by CallLink + floating button. New standalone page /site/chocoroute/exportcheck + 'share via WhatsApp' link in the check.
