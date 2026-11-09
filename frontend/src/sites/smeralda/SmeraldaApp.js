@@ -45,7 +45,7 @@ const IMAGES = {
 // Translations - 6 languages
 const translations = {
   en: {
-    nav: { home: 'Home', apartments: 'Accommodations', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobile Home', prices: 'Prices 2026', gallery: 'Gallery', services: 'Services', contact: 'Contact', location: 'How to Find Us' },
+    nav: { home: 'Home', apartments: 'Accommodations', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobile Home', prices: 'Prices 2027', gallery: 'Gallery', services: 'Services', contact: 'Contact', location: 'How to Find Us' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Your paradise in Sardinia', cta: 'Book Now', location: 'Telti, Sardinia - Italy' },
     intro: {
       title: 'Welcome to Villa Smeralda',
@@ -77,7 +77,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Prices 2026',
+      title: 'Prices 2027',
       subtitle: 'Prices below are rack rates per night. Contact us for special deals on longer stays.',
       perNight: '/night',
       from: 'From',
@@ -102,10 +102,10 @@ const translations = {
           'Final cleaning: €70 one-time',
           'Gas consumption: €5 extra per stay',
           'Electricity: €10 extra per stay',
-          'Pet: €150 per stay'
+          'We do not accept pets'
         ],
         optionalItems: [
-          'Breakfast: €10 per person',
+          'Breakfast: €15 per person',
           'Dinner with wine: €40 per person',
           'Airport pickup Olbia: €30',
           'Airport pickup Alghero: €80'
@@ -154,7 +154,7 @@ const translations = {
     features: { pool: 'Swimming Pool', wifi: 'Free WiFi', ac: 'Air Conditioning', parking: 'Free Parking', bbq: 'BBQ', restaurant: 'Restaurant' }
   },
   nl: {
-    nav: { home: 'Home', apartments: 'Accommodaties', standard: 'Standaard', executive: 'Executive', mobilhome: 'Stacaravan', prices: 'Prijzen 2026', gallery: 'Galerij', services: 'Diensten', contact: 'Contact', location: 'Bereikbaarheid' },
+    nav: { home: 'Home', apartments: 'Accommodaties', standard: 'Standaard', executive: 'Executive', mobilhome: 'Stacaravan', prices: 'Prijzen 2027', gallery: 'Galerij', services: 'Diensten', contact: 'Contact', location: 'Bereikbaarheid' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Uw paradijs op Sardinië', cta: 'Boek Nu', location: 'Telti, Sardinië - Italië' },
     intro: {
       title: 'Welkom bij Villa Smeralda',
@@ -186,7 +186,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Prijzen 2026',
+      title: 'Prijzen 2027',
       subtitle: 'Onderstaande prijzen zijn standaardtarieven per nacht. Neem contact op voor speciale deals bij langere verblijven.',
       perNight: '/nacht',
       from: 'Vanaf',
@@ -211,10 +211,10 @@ const translations = {
           'Eindschoonmaak: €70 eenmalig',
           'Gasverbruik: €5 extra per verblijf',
           'Elektriciteit: €10 extra per verblijf',
-          'Huisdier: €150 per verblijf'
+          'Wij aanvaarden geen huisdieren'
         ],
         optionalItems: [
-          'Ontbijt: €10 per persoon',
+          'Ontbijt: €15 per persoon',
           'Diner met wijn: €40 per persoon',
           'Luchthaven ophalen Olbia: €30',
           'Luchthaven ophalen Alghero: €80'
@@ -263,7 +263,7 @@ const translations = {
     features: { pool: 'Zwembad', wifi: 'Gratis WiFi', ac: 'Airconditioning', parking: 'Gratis Parkeren', bbq: 'BBQ', restaurant: 'Restaurant' }
   },
   fr: {
-    nav: { home: 'Accueil', apartments: 'Hébergements', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobil-home', prices: 'Tarifs 2026', gallery: 'Galerie', services: 'Services', contact: 'Contact', location: 'Comment Nous Trouver' },
+    nav: { home: 'Accueil', apartments: 'Hébergements', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobil-home', prices: 'Tarifs 2027', gallery: 'Galerie', services: 'Services', contact: 'Contact', location: 'Comment Nous Trouver' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Votre paradis en Sardaigne', cta: 'Réserver', location: 'Telti, Sardaigne - Italie' },
     intro: {
       title: 'Bienvenue à Villa Smeralda',
@@ -295,7 +295,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Tarifs 2026',
+      title: 'Tarifs 2027',
       subtitle: 'Les prix ci-dessous sont des tarifs standards par nuit. Contactez-nous pour des offres spéciales sur les longs séjours.',
       perNight: '/nuit',
       from: 'À partir de',
@@ -320,10 +320,10 @@ const translations = {
           'Ménage final: €70 une fois',
           'Consommation gaz: €5 extra par séjour',
           'Électricité: €10 extra par séjour',
-          'Animal: €150 par séjour'
+          'Nous n’acceptons pas les animaux'
         ],
         optionalItems: [
-          'Petit-déjeuner: €10 par personne',
+          'Petit-déjeuner: €15 par personne',
           'Dîner avec vin: €40 par personne',
           'Transfert aéroport Olbia: €30',
           'Transfert aéroport Alghero: €80'
@@ -372,7 +372,7 @@ const translations = {
     features: { pool: 'Piscine', wifi: 'WiFi Gratuit', ac: 'Climatisation', parking: 'Parking Gratuit', bbq: 'BBQ', restaurant: 'Restaurant' }
   },
   it: {
-    nav: { home: 'Home', apartments: 'Alloggi', standard: 'Standard', executive: 'Executive', mobilhome: 'Casa Mobile', prices: 'Prezzi 2026', gallery: 'Galleria', services: 'Servizi', contact: 'Contatti', location: 'Come Trovarci' },
+    nav: { home: 'Home', apartments: 'Alloggi', standard: 'Standard', executive: 'Executive', mobilhome: 'Casa Mobile', prices: 'Prezzi 2027', gallery: 'Galleria', services: 'Servizi', contact: 'Contatti', location: 'Come Trovarci' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Il tuo paradiso in Sardegna', cta: 'Prenota Ora', location: 'Telti, Sardegna - Italia' },
     intro: {
       title: 'Benvenuti a Villa Smeralda',
@@ -404,7 +404,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Prezzi 2026',
+      title: 'Prezzi 2027',
       subtitle: 'I prezzi sotto sono tariffe standard a notte. Contattateci per offerte speciali sui soggiorni lunghi.',
       perNight: '/notte',
       from: 'Da',
@@ -429,10 +429,10 @@ const translations = {
           'Pulizia finale: €70 una tantum',
           'Consumo gas: €5 extra per soggiorno',
           'Elettricità: €10 extra per soggiorno',
-          'Animale: €150 per soggiorno'
+          'Non accettiamo animali domestici'
         ],
         optionalItems: [
-          'Colazione: €10 a persona',
+          'Colazione: €15 a persona',
           'Cena con vino: €40 a persona',
           'Transfer aeroporto Olbia: €30',
           'Transfer aeroporto Alghero: €80'
@@ -481,7 +481,7 @@ const translations = {
     features: { pool: 'Piscina', wifi: 'WiFi Gratuito', ac: 'Aria Condizionata', parking: 'Parcheggio Gratuito', bbq: 'BBQ', restaurant: 'Ristorante' }
   },
   es: {
-    nav: { home: 'Inicio', apartments: 'Alojamientos', standard: 'Estándar', executive: 'Executive', mobilhome: 'Casa Móvil', prices: 'Precios 2026', gallery: 'Galería', services: 'Servicios', contact: 'Contacto', location: 'Cómo Llegar' },
+    nav: { home: 'Inicio', apartments: 'Alojamientos', standard: 'Estándar', executive: 'Executive', mobilhome: 'Casa Móvil', prices: 'Precios 2027', gallery: 'Galería', services: 'Servicios', contact: 'Contacto', location: 'Cómo Llegar' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Tu paraíso en Cerdeña', cta: 'Reservar', location: 'Telti, Cerdeña - Italia' },
     intro: {
       title: 'Bienvenidos a Villa Smeralda',
@@ -513,7 +513,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Precios 2026',
+      title: 'Precios 2027',
       subtitle: 'Los precios son tarifas estándar por noche. Contáctenos para ofertas especiales en estancias largas.',
       perNight: '/noche',
       from: 'Desde',
@@ -538,10 +538,10 @@ const translations = {
           'Limpieza final: €70 una vez',
           'Consumo gas: €5 extra por estancia',
           'Electricidad: €10 extra por estancia',
-          'Mascota: €150 por estancia'
+          'No aceptamos mascotas'
         ],
         optionalItems: [
-          'Desayuno: €10 por persona',
+          'Desayuno: €15 por persona',
           'Cena con vino: €40 por persona',
           'Transfer aeropuerto Olbia: €30',
           'Transfer aeropuerto Alghero: €80'
@@ -590,7 +590,7 @@ const translations = {
     features: { pool: 'Piscina', wifi: 'WiFi Gratis', ac: 'Aire Acondicionado', parking: 'Parking Gratis', bbq: 'BBQ', restaurant: 'Restaurante' }
   },
   de: {
-    nav: { home: 'Startseite', apartments: 'Unterkünfte', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobilheim', prices: 'Preise 2026', gallery: 'Galerie', services: 'Services', contact: 'Kontakt', location: 'Anfahrt' },
+    nav: { home: 'Startseite', apartments: 'Unterkünfte', standard: 'Standard', executive: 'Executive', mobilhome: 'Mobilheim', prices: 'Preise 2027', gallery: 'Galerie', services: 'Services', contact: 'Kontakt', location: 'Anfahrt' },
     hero: { title: 'Résidence Villa Smeralda', subtitle: 'Ihr Paradies auf Sardinien', cta: 'Jetzt Buchen', location: 'Telti, Sardinien - Italien' },
     intro: {
       title: 'Willkommen in Villa Smeralda',
@@ -622,7 +622,7 @@ const translations = {
       }
     },
     prices: {
-      title: 'Preise 2026',
+      title: 'Preise 2027',
       subtitle: 'Die unten angegebenen Preise sind Standardtarife pro Nacht. Kontaktieren Sie uns für Sonderangebote bei längeren Aufenthalten.',
       perNight: '/Nacht',
       from: 'Ab',
@@ -647,10 +647,10 @@ const translations = {
           'Endreinigung: €70 einmalig',
           'Gasverbrauch: €5 extra pro Aufenthalt',
           'Strom: €10 extra pro Aufenthalt',
-          'Haustier: €150 pro Aufenthalt'
+          'Wir akzeptieren keine Haustiere'
         ],
         optionalItems: [
-          'Frühstück: €10 pro Person',
+          'Frühstück: €15 pro Person',
           'Abendessen mit Wein: €40 pro Person',
           'Flughafentransfer Olbia: €30',
           'Flughafentransfer Alghero: €80'
@@ -1113,6 +1113,7 @@ const SmeraldaHomePage = () => {
             <ImageSlider images={IMAGES.executive} className="h-[300px] sm:h-[400px] lg:h-[500px] order-1 lg:order-2" autoRotate={true} />
           </div>
 
+          {SHOW_MOBILHOME && (<>
           {/* Mobile Home */}
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             <ImageSlider images={IMAGES.mobilhome} className="h-[300px] sm:h-[400px] lg:h-[500px]" autoRotate={true} />
@@ -1141,6 +1142,7 @@ const SmeraldaHomePage = () => {
               </button>
             </div>
           </div>
+          </>)}
         </div>
       </section>
 
@@ -1153,7 +1155,7 @@ const SmeraldaHomePage = () => {
           </div>
 
           {/* Price Cards */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className={`grid md:grid-cols-2 ${SHOW_MOBILHOME ? 'lg:grid-cols-4' : 'lg:grid-cols-3'} gap-6 mb-12`}>
             {/* Standard 1-Bed */}
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
               <div className="h-40 overflow-hidden">
@@ -1212,6 +1214,7 @@ const SmeraldaHomePage = () => {
               </div>
             </div>
 
+            {SHOW_MOBILHOME && (<>
             {/* Mobilhome */}
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden border-2 border-green-400">
               <div className="bg-green-500 text-white text-center py-1 text-xs font-bold">NEW</div>
@@ -1231,6 +1234,7 @@ const SmeraldaHomePage = () => {
                 </div>
               </div>
             </div>
+            </>)}
           </div>
 
           {/* Extra Info - Mandatory & Optional */}
@@ -1282,7 +1286,7 @@ const SmeraldaHomePage = () => {
 
           {/* Gallery Tabs */}
           <div className="flex flex-wrap justify-center gap-2 mb-8">
-            {['standard', 'executive', 'mobilhome', 'exterior'].map((tab) => (
+            {['standard', 'executive', 'mobilhome', 'exterior'].filter((x) => SHOW_MOBILHOME || x !== 'mobilhome').map((tab) => (
               <button key={tab} onClick={() => setGalleryTab(tab)}
                 className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
                   galleryTab === tab 
@@ -1543,7 +1547,9 @@ const SmeraldaHomePage = () => {
 // ============================================================
 // RESERVE PAGE — Direct booking with apartment-specific links
 // ============================================================
-const APARTMENT_BOOKING = [
+const SHOW_MOBILHOME = false;
+
+const APARTMENT_BOOKING_ALL = [
   { id: 'apt-1', label: 1, cover: null, url: 'https://www.vacation-bookings.com/d/13019778?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard1' },
   { id: 'apt-2', label: 2, cover: null, url: 'https://www.vacation-bookings.com/d/13139751?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard1' },
   { id: 'apt-3', label: 3, cover: '/api/img/smeralda/apartments/apt-3-cover.jpg', url: 'https://www.vacation-bookings.com/d/13083100?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
@@ -1552,6 +1558,7 @@ const APARTMENT_BOOKING = [
   { id: 'apt-6', label: 6, cover: '/api/img/smeralda/apartments/apt-6-cover.jpg', url: 'https://www.vacation-bookings.com/d/20586572?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'standard', subtype: 'standard2' },
   { id: 'mobilhome', label: null, cover: null, url: 'https://www.vacation-bookings.com/d/20586571?currency=EUR&locale=fr-FR&salesChannelId=HOLIDU_HOST_WEBSITE&colorPrimary=%23024251&colorPrimaryDark=%23003644&colorCTA=%2300809D&colorCTAActive=%2300728f&colorCTAText=%23FFFFFF&title=villasmeraldatelti&ccons=MTc4MDQ1NTgxMjUxMjoxMTE%3D&ctx=21ef5ddb-1925-485b-b60a-0121473c8e81', type: 'mobilhome', subtype: 'mobilhome1' },
 ];
+const APARTMENT_BOOKING = APARTMENT_BOOKING_ALL.filter((a) => SHOW_MOBILHOME || a.type !== 'mobilhome');
 
 const RESERVE_T = {
   en: {
