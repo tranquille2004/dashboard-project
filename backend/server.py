@@ -4353,8 +4353,20 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 # ============== AUTO-SEED ON STARTUP ==============
+async def sync_official_domains():
+    official = {
+        "ilsiciliano": ["ilsiciliano-santodomingo.com", "www.ilsiciliano-santodomingo.com"],
+        "sanfrancisco": ["sanfrancisco-haciendaturistica.com", "www.sanfrancisco-haciendaturistica.com"],
+        "rccb": ["rccbgroup.com", "www.rccbgroup.com", "rccbgroup.be", "www.rccbgroup.be"],
+        "chocoroute": ["chocoroute.com", "www.chocoroute.com"],
+    }
+    for slug, domains in official.items():
+        await db.sites.update_one({"slug": slug}, {"$set": {"domains": domains}, "$unset": {"domain": ""}})
+
+
 async def seed_sites_on_startup():
     """Automatically seed all 7 sites when the app starts"""
+    await sync_official_domains()
     all_sites = [
         {
             "site_id": "site_cantina",
@@ -4430,7 +4442,7 @@ async def seed_sites_on_startup():
             "site_id": "site_rccb",
             "name": "RCCB Group — Retail Cleaning Care Belgium",
             "slug": "rccb",
-            "domains": ["rccbgroup.com", "www.rccbgroup.com", "rccbgroup.be", "www.rccbgroup.be", "rccb.fworksbuilders.com"],
+            "domains": ["rccbgroup.com", "www.rccbgroup.com", "rccbgroup.be", "www.rccbgroup.be"],
             "site_type": "business",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -4470,7 +4482,7 @@ async def seed_sites_on_startup():
             "site_id": "site_ilsiciliano",
             "name": "Il Siciliano — Trattoria Pizzería",
             "slug": "ilsiciliano",
-            "domains": ["ilsiciliano.fworksbuilders.com", "ilsiciliano-santodomingo.com", "www.ilsiciliano-santodomingo.com"],
+            "domains": ["ilsiciliano-santodomingo.com", "www.ilsiciliano-santodomingo.com"],
             "site_type": "restaurant",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -4480,7 +4492,7 @@ async def seed_sites_on_startup():
             "site_id": "site_sanfrancisco",
             "name": "Hacienda Turística San Francisco",
             "slug": "sanfrancisco",
-            "domains": ["sanfrancisco.fworksbuilders.com", "sanfrancisco-haciendaturistica.com", "www.sanfrancisco-haciendaturistica.com"],
+            "domains": ["sanfrancisco-haciendaturistica.com", "www.sanfrancisco-haciendaturistica.com"],
             "site_type": "tourism",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
@@ -4490,7 +4502,7 @@ async def seed_sites_on_startup():
             "site_id": "site_chocoroute",
             "name": "ChocoRoute",
             "slug": "chocoroute",
-            "domains": ["chocoroute.com", "www.chocoroute.com", "chocoroute.fworksbuilders.com"],
+            "domains": ["chocoroute.com", "www.chocoroute.com"],
             "site_type": "consulting",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
