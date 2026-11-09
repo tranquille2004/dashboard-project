@@ -59,7 +59,7 @@ const AnnouncementBanner = ({
 
   return (
     <div 
-      className="announcement-banner fixed left-0 right-0 z-40 flex items-center justify-center gap-2 sm:gap-4 px-3 py-2 sm:px-8 sm:py-4 shadow-lg"
+      className="announcement-banner fixed left-0 right-0 z-40 flex items-center justify-center gap-2 px-3 py-1 sm:px-6 sm:py-1.5 shadow-md"
       style={{
         background: currentStyle.background,
         color: currentStyle.textColor,
@@ -68,11 +68,11 @@ const AnnouncementBanner = ({
       data-testid="announcement-banner"
     >
       <IconComponent 
-        className="flex-shrink-0 w-4 h-4 sm:w-7 sm:h-7"
+        className="flex-shrink-0 w-3.5 h-3.5 sm:w-4 sm:h-4"
         data-testid="announcement-icon"
       />
       <p 
-        className="m-0 text-xs sm:text-lg font-semibold text-center leading-snug"
+        className="m-0 text-[11px] sm:text-sm font-semibold text-center leading-tight"
         data-testid="announcement-message"
       >
         {message}
