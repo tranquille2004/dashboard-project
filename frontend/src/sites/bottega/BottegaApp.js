@@ -105,6 +105,23 @@ const DynamicOpeningHours = ({ openingHours, language = 'nl', borderStyle = fals
   );
 };
 
+const NO_PIZZA_MONDAY = {
+  nl: "Op maandagavond hebben we geen pizza's.",
+  fr: 'Le lundi soir, nous ne servons pas de pizzas.',
+  en: 'No pizzas on Monday evenings.',
+  de: 'Am Montagabend gibt es keine Pizzas.',
+  es: 'Los lunes por la noche no tenemos pizzas.',
+  it: 'Il lunedì sera non facciamo pizze.'
+};
+
+const NoPizzaMonday = ({ language = 'nl' }) => (
+  <div className="mt-6 flex items-start gap-3 rounded-lg border border-[#7D3C32]/30 bg-[#7D3C32]/5 p-4" data-testid="no-pizza-monday-notice">
+    <span className="mt-0.5 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-[#7D3C32]" />
+    <p className="text-sm font-semibold text-[#7D3C32]">{NO_PIZZA_MONDAY[language] || NO_PIZZA_MONDAY.nl}</p>
+  </div>
+);
+
+
 // Track page visits - sends path to backend
 const trackPageVisit = async (path) => {
   try {
@@ -535,6 +552,7 @@ function HomePage({ siteConfig }) {
               <div className="space-y-3" data-testid="opening-hours">
                 <DynamicOpeningHours openingHours={siteConfig?.opening_hours} language={language} />
               </div>
+              <NoPizzaMonday language={language} />
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-sm text-gray-600">{t('takeawayInfo')}</p>
               </div>
@@ -1447,6 +1465,7 @@ function OpeningstijdenPage({ siteConfig }) {
               <div className="space-y-4" data-testid="opening-hours">
                 <DynamicOpeningHours openingHours={siteConfig?.opening_hours} language={language} borderStyle={true} />
               </div>
+              <NoPizzaMonday language={language} />
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-sm text-gray-600">{t('takeawayInfo')}</p>
               </div>
