@@ -942,6 +942,11 @@ SITE_EMAIL_CONFIG = {
         'subject_prefix': 'ChocoRoute — Nueva solicitud',
         'from_name': 'ChocoRoute Website'
     },
+    'solaeti': {
+        'to': 'fworks@mail.be',
+        'subject_prefix': 'Solaeti Properties — Nouveau message',
+        'from_name': 'Solaeti Properties Website'
+    },
     'theobeans': {
         'to': 'theobeanscacao@gmail.com',
         'subject_prefix': 'Theo Beans Export — Nouveau message',
@@ -4507,6 +4512,16 @@ async def seed_sites_on_startup():
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),
             "updated_at": datetime.now(timezone.utc).isoformat()
+        },
+        {
+            "site_id": "site_solaeti",
+            "name": "Solaeti Properties",
+            "slug": "solaeti",
+            "domains": [],
+            "site_type": "real_estate",
+            "is_active": True,
+            "created_at": datetime.now(timezone.utc).isoformat(),
+            "updated_at": datetime.now(timezone.utc).isoformat()
         }
     ]
     
@@ -4609,6 +4624,15 @@ async def seed_sites_on_startup():
         })
     else:
         await db.site_admins.update_one({"site_id": "site_chocoroute"}, {"$set": {"email": "admin@chocoroute.com", "password_hash": cr_hash}})
+
+    sp_hash = __import__('hashlib').sha256("solaeti123".encode()).hexdigest()
+    if not await db.site_admins.find_one({"site_id": "site_solaeti"}):
+        await db.site_admins.insert_one({
+            "admin_id": f"admin_{uuid.uuid4().hex[:12]}", "site_id": "site_solaeti",
+            "email": "admin@solaeti.com", "name": "Solaeti Admin", "password_hash": sp_hash, "is_active": True,
+            "permissions": {"gallery": True, "prices": True, "contact_info": True},
+            "created_at": datetime.now(timezone.utc).isoformat(), "updated_at": datetime.now(timezone.utc).isoformat()
+        })
 
     # Auto-seed Il Siciliano admin - always ensure correct credentials
     sic_admin = await db.site_admins.find_one({"site_id": "site_ilsiciliano"})

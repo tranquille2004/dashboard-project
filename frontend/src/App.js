@@ -23,6 +23,7 @@ import IlSicilianoApp from '@/sites/ilsiciliano/IlSicilianoApp';
 import IlSicilianoAdminDashboard from '@/sites/ilsiciliano/admin/IlSicilianoAdminDashboard';
 import SanFranciscoApp from '@/sites/sanfrancisco/SanFranciscoApp';
 import ChocoRouteApp from '@/sites/chocoroute/ChocoRouteApp';
+import SolaetiApp from '@/sites/solaeti/SolaetiApp';
 import SanFranciscoAdminDashboard from '@/sites/sanfrancisco/admin/SanFranciscoAdminDashboard';
 import SanFranciscoInConstruction from '@/sites/sanfrancisco/InConstruction';
 import './App.css';
@@ -118,6 +119,13 @@ function AdminRouter() {
       return (
         <Routes>
           <Route path="/site/ilsiciliano/*" element={<IlSicilianoApp />} />
+        </Routes>
+      );
+    }
+    if (location.pathname.startsWith('/site/solaeti')) {
+      return (
+        <Routes>
+          <Route path="/site/solaeti/*" element={<SolaetiApp />} />
         </Routes>
       );
     }
