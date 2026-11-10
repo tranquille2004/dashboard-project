@@ -93,9 +93,11 @@ export default function SolaetiAdmin() {
   const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
+    let alive = true;
     fetch(`${API_BASE}/public/content/solaeti`).then((r) => { if (!r.ok) throw new Error(); return r.json(); })
-      .then((d) => { setContent({ ...d, properties: d.properties || [] }); setLoaded(true); })
-      .catch(() => setLoadError(true));
+      .then((d) => { if (alive) { setContent({ ...d, properties: d.properties || [] }); setLoaded(true); } })
+      .catch(() => alive && setLoadError(true));
+    return () => { alive = false; };
   }, []);
   const props = content.properties;
   const current = props.find((p) => p.id === editing);

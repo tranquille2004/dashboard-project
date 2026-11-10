@@ -1,0 +1,31 @@
+{
+  "summary": "Retest of the iteration_16 Solaeti fixes (frontend only). PASSED: (1) HIGH: a real property created in admin (TEST_Villa Retest, id p1794321065263) renders when its /site/solaeti/biens/<id> URL is loaded directly and after reload, with no redirect. No 'Exemple'/'Example' sample cards flash on home or /biens while loading (DOM checked every 50ms); the real card shows. An unknown id redirects to /biens. (3) Sticky header: .sp-header top is 0 after scrolling on desktop 1920 (scrollY 2500) and mobile 390 (scrollY 745), with no horizontal overflow. (4) Nav: sp-nav-about has no active class on /, /biens or /contact; only one active link per page. Clicking About from /contact goes to /#about and scrolls to it. (5) Detail enquiry form: after sp-form-ok the message goes back to the property prefill and the name is cleared. (6) Login with site=solaeti is in French (Administration / Mot de passe / Se connecter); site=cantina and no-site logins are still Spanish. (7) Cleanup: test property deleted and saved through the admin UI; content is {properties: []} and /biens shows the 4 samples again. Regression of home, /biens, demo-1 detail and /contact OK. PARTIAL: (2) The admin race fix is only partly working. Add/Save are hidden until load (add count 0 right after mount). But I reproduced the property being lost: clicking 'Ajouter un bien' as soon as it appeared, the editor disappeared while I was filling fields and the new property was gone. RCA: the dev build runs under React.StrictMode, so SolaetiAdmin's mount effect runs twice and sends 2 GET /api/public/content/solaeti requests (seen at 1.25s, responses at 1.37s and 1.45s). The first response sets loaded=true and shows the buttons. The second response then replaces content with the server copy, wiping the unsaved new property. In a production build (no StrictMode double effect) this probably does not happen, but the effect has no cleanup or ignore flag, so it is still fragile.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SolaetiAdmin initial load effect", "issue": "The mount effect has no cleanup or ignore flag. Under StrictMode the fetch runs twice; the second response replaces content after loaded=true and wipes a property added in that window (reproduced). Fix: `useEffect(() => { let alive = true; fetch(...).then(d => { if (alive) { setContent(...); setLoaded(true); } }).catch(() => alive && setLoadError(true)); return () => { alive = false; }; }, [])`, or use an AbortController.", "selector": "[data-testid=sp-admin-add]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Property card / detail without photos", "issues": ["A real property with no photos shows an empty beige image area. Consider a placeholder image or icon."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "MEDIUM: Add an alive/abort guard to the SolaetiAdmin content-load useEffect so a second (StrictMode) response cannot overwrite edits made after loaded=true.",
+    "LOW (carried over): ContactForm subject is only set in the initial useState. Changing language, or going from one detail page to another without a remount, keeps the old prefill text. Consider a useEffect on subject, or key={id} on ContactForm.",
+    "LOW (carried over): save() in SolaetiAdmin does not catch network errors (busy stays true); photo upload ignores non-ok responses."
+  ],
+  "critical_code_review_comments": [
+    "SolaetiAdmin useEffect fetch lacks cleanup, so it is vulnerable to double invocation and an unmount-then-setState.",
+    "PropertyDetail: the hooks order is fine (useState comes before the early returns).",
+    "ContactForm: `message: subject` is only taken at init, so a later language change does not update the prefill."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "~93% (13/14 checks; the admin race fix is partial)"},
+  "test_credentials": "admin@solaeti.com / solaeti123 (from /app/memory/test_credentials.md) works.",
+  "seed_data_creation": "Created test property TEST_Villa Retest (p1794321065263), then deleted it through the admin UI and saved; content restored to {properties: []}. Created 1 contact submission TEST_UI_Retest / test_retest@example.com (site=solaeti), left in the inbox because there is no delete endpoint. No other tenants touched.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin: /restaurant-login?site=solaeti, then networkidle, then fill site-admin-email/password and click site-admin-login-btn. Wait about 2s after sp-admin-add appears before clicking it, because the StrictMode double fetch overwrites content. Always restore content to {properties: []}. Browser defaults to EN, so the sample tag reads 'Example' rather than 'Exemple'."
+}

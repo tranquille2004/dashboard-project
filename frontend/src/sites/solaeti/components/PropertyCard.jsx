@@ -11,7 +11,7 @@ export const PropertyCard = ({ p }) => {
   return (
     <Link to={`${base}/biens/${p.id}`} className="sp-card" data-testid={`sp-property-card-${p.id}`}>
       <div className="sp-card-img">
-        {p.photos?.[0] && <img src={p.photos[0]} alt={title} loading="lazy" />}
+        {p.photos?.[0] ? <img src={p.photos[0]} alt={title} loading="lazy" /> : <div style={{ height: '100%', display: 'grid', placeItems: 'center', color: '#c8643b', fontFamily: 'Cormorant Garamond, serif', fontSize: 28 }}>Solaeti</div>}
         {isSample && <span className="sp-tag">{t.props.example}</span>}
         {status && <span className="sp-tag sp-tag-r">{status}</span>}
       </div>
