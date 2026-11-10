@@ -89,8 +89,14 @@ export default function SolaetiAdmin() {
   const [editing, setEditing] = useState(null);
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  useEffect(() => { fetch(`${API_BASE}/public/content/solaeti`).then((r) => r.json()).then((d) => setContent({ ...d, properties: d.properties || [] })).catch(() => {}); }, []);
+  useEffect(() => {
+    fetch(`${API_BASE}/public/content/solaeti`).then((r) => { if (!r.ok) throw new Error(); return r.json(); })
+      .then((d) => { setContent({ ...d, properties: d.properties || [] }); setLoaded(true); })
+      .catch(() => setLoadError(true));
+  }, []);
   const props = content.properties;
   const current = props.find((p) => p.id === editing);
   const update = (p) => setContent({ ...content, properties: props.map((x) => (x.id === p.id ? p : x)) });
@@ -117,11 +123,13 @@ export default function SolaetiAdmin() {
             <button key={k} onClick={() => setTab(k)} className={`flex items-center gap-2 px-4 py-2 rounded-full font-semibold ${tab === k ? 'bg-[#0e5e6f] text-white' : 'bg-white border border-stone-200'}`} data-testid={`sp-admin-tab-${k}`}><I size={16} /> {l}</button>
           ))}
         </div>
-        {tab === 'props' && (current ? (
+        {loadError && <p className="text-red-600 font-semibold" data-testid="sp-admin-load-error">Impossible de charger les biens. Rechargez la page.</p>}
+        {tab === 'props' && !loaded && !loadError && <Loader2 className="animate-spin" />}
+        {tab === 'props' && loaded && (current ? (
           <Editor p={current} onChange={update} onBack={() => setEditing(null)} onDelete={() => { if (window.confirm('Supprimer ce bien ?')) { setContent({ ...content, properties: props.filter((x) => x.id !== current.id) }); setEditing(null); } }} />
         ) : (
-          <div className="space-y-3">
-            <p className="text-sm text-stone-500">Tant qu'aucun bien n'est enregistré, le site affiche 4 exemples marqués « Exemple ».</p>
+          <div className="space-y-3 pb-6">
+            <p className="text-sm text-stone-500 pt-2">Tant qu'aucun bien n'est enregistré, le site affiche 4 exemples marqués « Exemple ».</p>
             <button onClick={add} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#c8643b] text-white font-semibold" data-testid="sp-admin-add"><Plus size={16} /> Ajouter un bien</button>
             {props.map((p) => (
               <button key={p.id} onClick={() => setEditing(p.id)} className="w-full flex items-center gap-4 bg-white border border-stone-200 rounded-xl p-3 text-left hover:border-teal-600" data-testid={`sp-admin-item-${p.id}`}>
@@ -132,7 +140,7 @@ export default function SolaetiAdmin() {
           </div>
         ))}
         {tab === 'inbox' && <InboxList />}
-        {tab === 'props' && (
+        {tab === 'props' && loaded && (
           <div className="sticky bottom-4 flex items-center gap-4">
             <button onClick={save} disabled={busy} className="flex items-center gap-2 px-6 py-3 rounded-lg bg-[#0e5e6f] text-white font-semibold shadow-lg" data-testid="sp-admin-save">{busy ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />} Enregistrer</button>
             {msg && <span className="font-semibold text-teal-700" data-testid="sp-admin-msg">{msg}</span>}

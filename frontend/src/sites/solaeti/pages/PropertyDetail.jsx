@@ -7,10 +7,11 @@ import ContactForm from '../components/ContactForm';
 
 export default function PropertyDetail() {
   const { id } = useParams();
-  const { t, base, properties, isSample, lang } = useSP();
+  const { t, base, properties, isSample, lang, loaded } = useSP();
   const [i, setI] = useState(0);
   const p = properties.find((x) => x.id === id);
-  if (!p) return properties.length ? <Navigate to={`${base}/biens`} replace /> : null;
+  if (!loaded) return <div style={{ minHeight: '70vh' }} />;
+  if (!p) return <Navigate to={`${base}/biens`} replace />;
   const title = p.titles?.[lang] || p.title;
   const subject = `${t.contact.about} ${p.ref || ''} – ${title} (${p.town})`;
   const facts = [[p.bedrooms, t.props.bedrooms], [p.bathrooms, t.props.bathrooms], [p.built, t.props.built], [p.plot, t.props.plot]].filter(([v]) => v > 0);

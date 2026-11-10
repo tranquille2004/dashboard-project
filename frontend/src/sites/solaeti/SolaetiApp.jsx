@@ -26,14 +26,16 @@ const initialLang = () => {
 const Header = () => {
   const { t, lang, setLang } = useSP();
   const [open, setOpen] = useState(false);
-  const links = [['', t.nav.home], ['/biens', t.nav.properties], ['/#about', t.nav.about], ['/contact', t.nav.contact]];
+  const links = [['', t.nav.home], ['/biens', t.nav.properties], ['/contact', t.nav.contact]];
   return (
     <header className="sp-header">
       <div className="sp-wrap sp-header-in">
         <Link to={BASE} className="sp-brand" data-testid="sp-brand"><b>Solaeti</b><span>Properties</span></Link>
         <button className="sp-burger" onClick={() => setOpen(!open)} data-testid="sp-menu-toggle">{open ? <X /> : <Menu />}</button>
         <nav className={`sp-nav ${open ? 'open' : ''}`}>
-          {links.map(([p, l]) => <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '') || 'home'}`}>{l}</NavLink>)}
+          {links.slice(0, 2).map(([p, l]) => <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '') || 'home'}`}>{l}</NavLink>)}
+          <Link to={`${BASE}/#about`} onClick={() => setOpen(false)} data-testid="sp-nav-about">{t.nav.about}</Link>
+          {links.slice(2).map(([p, l]) => <NavLink key={p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '')}`}>{l}</NavLink>)}
           <select value={lang} onChange={(e) => setLang(e.target.value)} data-testid="sp-lang-select">
             {LANGS.map((l) => <option key={l} value={l}>{l.toUpperCase()}</option>)}
           </select>
@@ -65,10 +67,11 @@ export default function SolaetiApp() {
   const location = useLocation();
   const [lang, setLangState] = useState(initialLang);
   const [real, setReal] = useState([]);
+  const [loaded, setLoaded] = useState(false);
   const setLang = (l) => { localStorage.setItem('sp_lang', l); setLangState(l); };
 
   useEffect(() => {
-    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/content/solaeti`).then((r) => r.json()).then((d) => setReal((d.properties || []).filter((p) => p.title && p.visible !== false))).catch(() => {});
+    fetch(`${process.env.REACT_APP_BACKEND_URL}/api/public/content/solaeti`).then((r) => r.json()).then((d) => setReal((d.properties || []).filter((p) => p.title && p.visible !== false))).catch(() => {}).finally(() => setLoaded(true));
   }, []);
   useEffect(() => { trackVisit('solaeti', location.pathname); }, [location.pathname]);
   useEffect(() => {
@@ -78,8 +81,8 @@ export default function SolaetiApp() {
   }, [location.pathname, location.hash]);
   useEffect(() => { document.documentElement.lang = lang; document.title = 'Solaeti Properties — Costa Blanca'; }, [lang]);
 
-  const isSample = real.length === 0;
-  const value = { t: T[lang], lang, setLang, base: BASE, properties: isSample ? SAMPLE_PROPERTIES : real, isSample };
+  const isSample = loaded && real.length === 0;
+  const value = { t: T[lang], lang, setLang, base: BASE, properties: !loaded ? [] : isSample ? SAMPLE_PROPERTIES : real, isSample, loaded };
 
   return (
     <Ctx.Provider value={value}>

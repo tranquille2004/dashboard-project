@@ -40,10 +40,13 @@ const SiteAdminLogin = ({ preSelectedSite }) => {
     'tracemaster': 'Tracemaster',
     'theobeans': 'Theo Beans Export',
     'hoteldelpacifico': 'Hotel del Pacífico',
-    'ilsiciliano': 'Il Siciliano'
+    'ilsiciliano': 'Il Siciliano',
+    'chocoroute': 'ChocoRoute',
+    'solaeti': 'Solaeti Properties'
   };
+  const FR = effectiveSite === 'solaeti';
+  const L = FR ? { admin: 'Administration', email: 'E-mail', pass: 'Mot de passe', btn: 'Se connecter', busy: 'Connexion…' } : { admin: 'Administración', email: 'Correo electrónico', pass: 'Contraseña', btn: 'Iniciar Sesión', busy: 'Iniciando sesión...' };
   const siteName = effectiveSite ? siteNames[effectiveSite] || effectiveSite : null;
-  const isHotel = effectiveSite === 'hoteldelpacifico';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center px-4">
@@ -53,7 +56,7 @@ const SiteAdminLogin = ({ preSelectedSite }) => {
             {siteName ? (
               <>
                 <h1 className="text-2xl font-bold text-gray-900">{siteName}</h1>
-                <p className="text-gray-600 mt-2">{isHotel ? 'Administración' : 'Administración'}</p>
+                <p className="text-gray-600 mt-2">{L.admin}</p>
               </>
             ) : (
               <>
@@ -72,7 +75,7 @@ const SiteAdminLogin = ({ preSelectedSite }) => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Correo electrónico</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{L.email}</label>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
@@ -88,7 +91,7 @@ const SiteAdminLogin = ({ preSelectedSite }) => {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">Contraseña</label>
+              <label className="block text-sm font-medium text-gray-700 mb-2">{L.pass}</label>
               <div className="relative">
                 <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" />
                 <input
@@ -109,7 +112,7 @@ const SiteAdminLogin = ({ preSelectedSite }) => {
               className="w-full py-3 bg-blue-600 text-white rounded-lg font-semibold hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
               data-testid="site-admin-login-btn"
             >
-              {loading ? 'Iniciando sesión...' : 'Iniciar Sesión'}
+              {loading ? L.busy : L.btn}
             </button>
           </form>
 

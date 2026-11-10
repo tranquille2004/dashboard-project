@@ -1,0 +1,44 @@
+{
+  "summary": "Solaeti Properties tenant tested end-to-end. Backend: 10/10 pytest passed (admin login/me, content PUT auth/validation/persist/restore, photo upload into solaeti/properties, contact save + admin inbox scoped to solaeti). Frontend: home sections, hero/closing/float WhatsApp links (wa.me/34691552296 with prefilled text), 5 spoken languages, 3 featured sample cards with 'Exemple' tags + sample note, areas, footer phone tel:+34691552296 + fworks logo all OK. Nav home/biens/contact OK, About scrolls to #about (also from other pages). All 6 languages render (i18n key trees identical, no empty/undefined), sample titles translated incl. Russian. Filters: max 500000->2, beds 5->1, villa->2, villa+Calpe->empty state, reset clears. Detail demo-1 title/price/facts/WA text with SP-001/prefilled form; submit -> sp-form-ok; demo-2 thumb switches main photo; invalid id redirects to /biens. Contact page WA/call links and form submit OK (POST site=solaeti). Admin login lands on Solaeti dashboard (/mijn-site, sp-admin). Add property + photo upload + save -> msg; public home/biens show only the real property (no Exemple tags/notes); detail works when navigated in-app; inbox lists test submissions. Test property deleted via UI + uploaded photo deleted via API; content restored to {properties: []}, site back to 4 examples. Mobile 390: no horizontal overflow, burger menu opens/closes. Found 1 HIGH bug (real property detail URL redirects on direct load/refresh), 1 MEDIUM data-loss race in admin, 1 MEDIUM sticky header broken, plus minor issues.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "PUT /api/site-admin/content", "issue": "Replaces whole content blob; combined with the admin-side race below a premature save can wipe all properties. Removing a property does not delete its uploaded photos (orphan files in /images/solaeti/properties)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "PropertyDetail (SolaetiApp.jsx + pages/PropertyDetail.jsx)", "issue": "Direct load / refresh / shared link of a REAL property (/site/solaeti/biens/p123...) redirects to /biens. RCA: `real` starts as [] so `properties` = SAMPLE_PROPERTIES while GET /api/public/content/solaeti is pending; PropertyDetail doesn't find the id among samples and, since properties.length>0, renders <Navigate to /biens>. Same race causes a flash of 'Exemple' sample cards on home and /biens before real properties appear. Fix: add a `loaded` state in SolaetiApp (set in fetch .then/.catch); isSample = loaded && real.length===0; while !loaded render nothing/spinner in PropertyDetail (and ideally in grids).", "selector": "[data-testid=sp-detail-title]", "priority": "HIGH"},
+      {"component": "SolaetiAdmin", "issue": "Race/data-loss: content state starts {properties: []} and is overwritten when the initial fetch resolves. Clicking 'Ajouter un bien' before the fetch resolves -> new property vanishes mid-edit (reproduced). Clicking 'Enregistrer' before load (or if fetch fails, error is swallowed) would PUT {properties: []} and wipe all saved properties. Fix: `loaded` flag, disable sp-admin-add/sp-admin-save until loaded, show error if load fails.", "selector": "[data-testid=sp-admin-add], [data-testid=sp-admin-save]", "priority": "MEDIUM"},
+      {"component": "Header (.sp-header position: sticky)", "issue": "Header is NOT sticky (scrolls away on desktop and mobile). RCA: globally imported cantina/App.css and theobeans/App.css set html/body overflow-x: hidden, which breaks position:sticky. Fix like ChocoRoute: add `html:has(.sp-root), body:has(.sp-root) { overflow-x: clip !important; }` to solaeti.css.", "selector": ".sp-header", "priority": "MEDIUM"},
+      {"component": "Header nav", "issue": "'À propos' nav link shows active state on every page (/biens, /contact, detail) because NavLink to '/site/solaeti/#about' (end=false) matches all subpaths -> two active links. Use plain Link or custom isActive for the hash link.", "selector": "[data-testid=sp-nav-about]", "priority": "LOW"},
+      {"component": "ContactForm on detail page", "issue": "After a successful enquiry the message is reset to '' instead of back to the property subject prefill.", "selector": "[data-testid=sp-form-message]", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Admin login /restaurant-login?site=solaeti", "issues": ["Login page is in Spanish ('Iniciar Sesión') while client dashboard is French; consider French labels for site=solaeti"]},
+      {"screen": "Solaeti admin list", "issues": ["Info text sits tight under tabs, and the sticky 'Enregistrer' button touches 'Ajouter un bien' when list is empty (no spacing)"]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_solaeti.py", "/app/test_reports/pytest/pytest_solaeti.xml"],
+  "action_items": [
+    "HIGH: Fix real-property detail redirect on direct load/refresh (add loaded state in SolaetiApp; don't fall back to samples / don't Navigate until fetch done). Also removes sample-card flash.",
+    "MEDIUM: Guard SolaetiAdmin add/save until initial content load completes (prevents losing edits and wiping all properties); surface load errors.",
+    "MEDIUM: Restore sticky header: add `html:has(.sp-root), body:has(.sp-root) { overflow-x: clip !important; }` in solaeti.css.",
+    "LOW: Fix 'À propos' NavLink always-active state.",
+    "LOW: Re-prefill subject in detail enquiry form after success; optionally delete uploaded photos when a property/photo is removed; French login labels for Solaeti."
+  ],
+  "critical_code_review_comments": [
+    "SolaetiApp fetch has `.catch(() => {})` - on API failure site silently shows sample properties as if none exist.",
+    "SolaetiAdmin save() doesn't catch network errors (fetch rejection leaves busy=true forever).",
+    "Admin photo upload ignores non-ok responses silently (no error message to user).",
+    "Properties filters compare p.price against numbers; real properties with price '' are excluded only when min/max set - fine, but bedrooms '' vs beds filter similar - acceptable."
+  ],
+  "updated_files": ["/app/backend/tests/test_solaeti.py"],
+  "success_rate": {"backend": "100%", "frontend": "88%"},
+  "test_credentials": "Solaeti admin admin@solaeti.com / solaeti123 (works). /app/memory/test_credentials.md has no Solaeti entry - please add it.",
+  "seed_data_creation": "Created contact submissions TEST_API_<hex>, TEST_UI_Detail, TEST_UI_Contact (site=solaeti) - left in inbox (no delete endpoint). Test property TEST_Villa vue mer UI created then deleted; its uploaded webp deleted; content restored to {properties: []}. No other tenants touched.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Admin login: /restaurant-login?site=solaeti with data-testids site-admin-email/password/login-btn; wait for networkidle before filling. After login -> /mijn-site with sp-admin. Wait ~2s after admin load before sp-admin-add (race bug). Preview env wraps text in <span data-ve-dynamic style=display:contents>, so avoid descendant `span`/`> div` selectors. Retest: cold-load of real property detail URL, sticky header (.sp-header getBoundingClientRect().top==0 after scroll), nav active states. Always restore content to {properties: []} after tests."
+}

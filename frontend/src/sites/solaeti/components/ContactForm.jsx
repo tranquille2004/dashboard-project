@@ -16,7 +16,7 @@ export const ContactForm = ({ subject = '' }) => {
         body: JSON.stringify({ site: 'solaeti', ...f }),
       });
       setState(res.ok ? 'ok' : 'error');
-      if (res.ok) setF({ name: '', email: '', phone: '', message: '' });
+      if (res.ok) setF({ name: '', email: '', phone: '', message: subject });
     } catch { setState('error'); }
   };
   return (

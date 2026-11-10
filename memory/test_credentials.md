@@ -30,3 +30,7 @@ Auto-seeded idempotently in `seed_sites_on_startup()` — password reset on ever
 
 ## ChocoRoute
 - admin@chocoroute.com / chocoroute123 (login: /restaurant-login?site=chocoroute)
+
+## Solaeti Properties (site_solaeti)
+- Login: /restaurant-login?site=solaeti
+- admin@solaeti.com / solaeti123
