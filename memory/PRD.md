@@ -92,3 +92,7 @@ See `/app/memory/test_credentials.md`
 - Smeralda: titles Prijzen 2027 (6 langs, prices unchanged); mobilhome hidden via SHOW_MOBILHOME=false in SmeraldaApp.js (apartments section, price card, gallery tab, booking list); breakfast €15 pp; pets line -> 'Wij aanvaarden geen huisdieren'. Announcement banner (shared components/AnnouncementBanner.js) made slimmer.
 - NEW SITE Solaeti Properties (/site/solaeti): real-estate Costa Blanca, 6 langs (fr,es,en,nl,de,ru), properties in content.properties managed via SolaetiAdmin (French UI, photo upload to images/solaeti/properties), 4 labelled sample listings until real ones exist, WhatsApp +34691552296, contact form site=solaeti -> fworks@mail.be (client email unknown). No domain yet. Tested iteration_16 + fixes (load race, sticky header, nav active, French login).
 - Solaeti temp domain solaeti.fworksbuilders.com (worker mapping/title/description, backend DOMAIN map, SEO, site domains). Worker robots/sitemap now fetch with ?host= (fixes all sitemaps showing fworks pages). Full worker code sent to user.
+
+## 2026-06 Solaeti hero video
+- Homepage hero now plays a looping, muted video of the Benidorm skyline (Pexels 29257861, trimmed to 30s, 4MB) at /frontend/public/videos/solaeti-benidorm.mp4 with a still poster image, on desktop and mobile.
+- DNS note: every new *.fworksbuilders.com subdomain needs a Cloudflare Custom Domain (or a DNS record + Worker route). ALWAYS tell the user this.
