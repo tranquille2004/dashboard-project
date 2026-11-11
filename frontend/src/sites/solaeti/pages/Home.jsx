@@ -15,7 +15,7 @@ export default function Home() {
   return (
     <>
       <section className="sp-hero" data-testid="sp-hero">
-        <video className="sp-hero-video" src="/videos/solaeti-benidorm.mp4" poster="/videos/solaeti-benidorm.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Benidorm" data-testid="sp-hero-video" />
+        <video className="sp-hero-video" src="/videos/solaeti-benidorm-v2.mp4" poster="/videos/solaeti-benidorm-v2.jpg" autoPlay muted loop playsInline preload="auto" aria-label="Benidorm" data-testid="sp-hero-video" />
         <div className="sp-wrap" style={{ position: 'relative', zIndex: 1, width: '100%' }}><div className="sp-hero-in">
           <span className="sp-eyebrow">{t.hero.eyebrow}</span>
           <h1 data-testid="sp-hero-title">{t.hero.title}</h1>
