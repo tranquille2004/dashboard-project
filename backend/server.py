@@ -1892,6 +1892,7 @@ DOMAIN_SLUG_MAP = {
     'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco',
     'chocoroute.com': 'chocoroute',
     'www.chocoroute.com': 'chocoroute',
+    'solaeti.fworksbuilders.com': 'solaeti',
 }
 
 # SEO data per site
@@ -1986,6 +1987,13 @@ SITE_SEO_DATA = {
         'description': 'ChocoRoute: exportación de chocolate ecuatoriano a Europa. Cumplimiento UE, etiquetado, EUDR, cadmio y presentación personal a compradores europeos cada cuatro meses.',
         'keywords': 'exportar chocolate Europa, chocolate ecuatoriano, EUDR cacao, etiquetado UE, cadmio cacao, consultor exportación Ecuador',
         'pages': ['/', '/servicios', '/tarifas', '/conocimiento', '/conocimiento/eudr', '/conocimiento/cadmio', '/conocimiento/etiqueta-ue', '/conocimiento/mercados-europa', '/exportcheck', '/sobre-nosotros', '/preguntas', '/contacto']
+    },
+    'solaeti': {
+        'domain': 'solaeti.fworksbuilders.com',
+        'name': 'Solaeti Properties — Immobilier Costa Blanca',
+        'description': 'Solaeti Properties : agence immobilière sur la Costa Blanca. Achat, vente et investissement en Espagne.',
+        'keywords': 'immobilier Costa Blanca, maison Espagne, villa Altea, appartement Calpe, Jávea, Moraira',
+        'pages': ['/', '/biens', '/contact']
     }
 }
 
@@ -4364,6 +4372,7 @@ async def sync_official_domains():
         "sanfrancisco": ["sanfrancisco-haciendaturistica.com", "www.sanfrancisco-haciendaturistica.com"],
         "rccb": ["rccbgroup.com", "www.rccbgroup.com", "rccbgroup.be", "www.rccbgroup.be"],
         "chocoroute": ["chocoroute.com", "www.chocoroute.com"],
+        "solaeti": ["solaeti.fworksbuilders.com"],
     }
     for slug, domains in official.items():
         await db.sites.update_one({"slug": slug}, {"$set": {"domains": domains}, "$unset": {"domain": ""}})
@@ -4517,7 +4526,7 @@ async def seed_sites_on_startup():
             "site_id": "site_solaeti",
             "name": "Solaeti Properties",
             "slug": "solaeti",
-            "domains": [],
+            "domains": ["solaeti.fworksbuilders.com"],
             "site_type": "real_estate",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),

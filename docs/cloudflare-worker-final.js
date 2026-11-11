@@ -41,7 +41,8 @@ const SITE_MAPPING = {
   'www.sanfrancisco-haciendaturistica.com': '/site/sanfrancisco',
   'chocoroute.fworksbuilders.com': '/site/chocoroute',
   'chocoroute.com': '/site/chocoroute',
-  'www.chocoroute.com': '/site/chocoroute'
+  'www.chocoroute.com': '/site/chocoroute',
+  'solaeti.fworksbuilders.com': '/site/solaeti'
 };
 
 const SITE_TITLES = {
@@ -58,7 +59,8 @@ const SITE_TITLES = {
   '/site/rccb': 'RCCB - Retail Cleaning Care Belgium',
   '/site/ilsiciliano': 'Il Siciliano — Trattoria Pizzería — Santo Domingo, Ecuador',
   '/site/sanfrancisco': 'Club San Francisco — Hacienda Turística',
-  '/site/chocoroute': 'ChocoRoute — Export Consultant Ecuador · Europe'
+  '/site/chocoroute': 'ChocoRoute — Export Consultant Ecuador · Europe',
+  '/site/solaeti': 'Solaeti Properties — Immobilier Costa Blanca'
 };
 
 // Domeinen waar het klant-dashboard direct op het eigen domein draait (/admin en /mi-sitio)
@@ -69,7 +71,8 @@ const DIRECT_ADMIN = {
 
 const SITE_DESCRIPTIONS = {
   '/site/albertopantoja': 'José Alberto Pantoja Guzmán. Exconcejal del cantón Santo Domingo y dirigente político de Santo Domingo de los Tsáchilas. Trayectoria, gestión y actualidad.',
-  '/site/chocoroute': 'ChocoRoute: exportación de chocolate ecuatoriano a Europa. Cumplimiento UE, etiquetado, EUDR y presentación personal a compradores europeos.'
+  '/site/chocoroute': 'ChocoRoute: exportación de chocolate ecuatoriano a Europa. Cumplimiento UE, etiquetado, EUDR y presentación personal a compradores europeos.',
+  '/site/solaeti': 'Solaeti Properties : votre agence immobilière sur la Costa Blanca. Achat, vente et investissement en Espagne, en français, espagnol, anglais, néerlandais, allemand et russe.'
 };
 
 // =====================================================
@@ -248,9 +251,9 @@ export default {
 
     // SEO FILES
     if (pathname === '/robots.txt' || pathname === '/sitemap.xml') {
-      const apiUrl = PREVIEW_URL + '/api' + pathname;
+      const apiUrl = PREVIEW_URL + '/api' + pathname + '?host=' + encodeURIComponent(hostname);
       try {
-        const response = await fetch(apiUrl, { headers: { 'Host': hostname } });
+        const response = await fetch(apiUrl);
         return new Response(response.body, { headers: { 'Content-Type': pathname === '/robots.txt' ? 'text/plain' : 'application/xml', 'Cache-Control': 'public, max-age=86400' } });
       } catch (e) {
         return new Response('Error fetching ' + pathname, { status: 500 });
