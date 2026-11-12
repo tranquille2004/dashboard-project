@@ -100,3 +100,4 @@ See `/app/memory/test_credentials.md`
 - Solaeti phone changed to +34 635 164 825 (i18n.js PHONE/PHONE_LABEL; WhatsApp, call and footer all use it)
 - "We also speak Russian" badge in 6 languages (key speakRu) on the homepage hero and the contact page
 - Learning: the preview visual editor wraps text in <span>; never style a bare "span" selector, use a class instead
+- Hero video now only the stable last part (from 19.4s, 7.6s, plays on repeat) -> /videos/solaeti-benidorm-v3.mp4. The drone shift at 18-19s is cut out.
