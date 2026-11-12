@@ -3,7 +3,7 @@ import { Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, MessageCircle } from 'lucide-react';
 import URLSync from '@/components/URLSync';
 import { trackVisit } from '@/utils/trackVisit';
-import { T, LANGS, PHONE } from './i18n';
+import { T, LANGS, PHONE, PHONE_LABEL } from './i18n';
 import { SAMPLE_PROPERTIES } from './data';
 import Home from './pages/Home';
 import Properties from './pages/Properties';
@@ -52,7 +52,7 @@ const Footer = () => {
       <div className="sp-wrap">
         <div className="sp-footer-in">
           <div><div className="sp-brand"><b>Solaeti</b><span>Properties</span></div><p style={{ marginTop: 14 }}>{t.footer.tagline}</p></div>
-          <a href={`tel:+${PHONE}`} data-testid="sp-footer-phone">+34 691 55 22 96</a>
+          <a href={`tel:+${PHONE}`} data-testid="sp-footer-phone">{PHONE_LABEL}</a>
         </div>
         <div className="sp-copy">
           <span>© {new Date().getFullYear()} Solaeti Properties · Costa Blanca, España · {t.footer.rights}</span>

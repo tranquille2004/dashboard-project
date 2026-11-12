@@ -96,3 +96,7 @@ See `/app/memory/test_credentials.md`
 ## 2026-06 Solaeti hero video
 - Homepage hero now plays a looping, muted video of the Benidorm skyline (Pexels 29257861, trimmed to 30s, 4MB) at /frontend/public/videos/solaeti-benidorm.mp4 with a still poster image, on desktop and mobile.
 - DNS note: every new *.fworksbuilders.com subdomain needs a Cloudflare Custom Domain (or a DNS record + Worker route). ALWAYS tell the user this.
+- Video trimmed (first 3s removed) -> /videos/solaeti-benidorm-v2.mp4
+- Solaeti phone changed to +34 635 164 825 (i18n.js PHONE/PHONE_LABEL; WhatsApp, call and footer all use it)
+- "We also speak Russian" badge in 6 languages (key speakRu) on the homepage hero and the contact page
+- Learning: the preview visual editor wraps text in <span>; never style a bare "span" selector, use a class instead

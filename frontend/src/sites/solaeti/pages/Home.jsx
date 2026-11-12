@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { KeyRound, Home as HomeIcon, TrendingUp, ArrowRight, MessageCircle } from 'lucide-react';
 import { useSP, waHref } from '../SolaetiApp';
 import { IMG } from '../data';
-import { LANG_NAMES } from '../i18n';
+import { LANG_NAMES, T } from '../i18n';
 import PropertyCard from '../components/PropertyCard';
 
 const ICONS = [KeyRound, HomeIcon, TrendingUp];
@@ -20,6 +20,7 @@ export default function Home() {
           <span className="sp-eyebrow">{t.hero.eyebrow}</span>
           <h1 data-testid="sp-hero-title">{t.hero.title}</h1>
           <p>{t.hero.sub}</p>
+          <div className="sp-ru-badge" data-testid="sp-hero-russian-badge"><i className="sp-ru-pill">RU</i><b>{t.speakRu}</b>{t.speakRu !== T.ru.speakRu && <em>· {T.ru.speakRu}</em>}</div>
           <div className="sp-hero-btns">
             <Link to={`${base}/biens`} className="sp-btn sp-btn-terra" data-testid="sp-hero-properties-btn">{t.hero.cta1} <ArrowRight size={18} /></Link>
             <a href={waHref(t.contact.waText)} target="_blank" rel="noopener noreferrer" className="sp-btn sp-btn-light" data-testid="sp-hero-wa-btn">{t.hero.cta2}</a>

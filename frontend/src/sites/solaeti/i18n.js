@@ -1,8 +1,9 @@
 export const LANGS = ['fr', 'es', 'en', 'nl', 'de', 'ru'];
-export const PHONE = '34691552296';
-export const PHONE_LABEL = '+34 691 55 22 96';
+export const PHONE = '34635164825';
+export const PHONE_LABEL = '+34 635 164 825';
 
 const fr = {
+  speakRu: 'Nous parlons aussi russe',
   nav: { home: 'Accueil', properties: 'Nos biens', about: 'À propos', contact: 'Contact' },
   hero: { eyebrow: 'Immobilier · Costa Blanca · Espagne', title: 'Votre projet immobilier, notre priorité.', sub: 'Acheter, vendre ou investir sur la Costa Blanca, avec une équipe à votre écoute, dans votre langue.', cta1: 'Voir nos biens', cta2: 'Parlons de votre projet' },
   about: { eyebrow: 'Bienvenue chez Solaeti Properties', title: 'Bien plus qu’une maison : une nouvelle vie au soleil', p1: 'Nous sommes passionnés par l’immobilier, les belles propriétés et les projets de vie. Pour nous, trouver un bien, ce n’est pas simplement acheter ou vendre une maison : c’est accompagner une nouvelle aventure, réaliser un rêve et construire un avenir.', p2: 'Installés sur la Costa Blanca, en Espagne, nous vous accompagnons dans vos projets immobiliers avec sérieux, écoute et engagement.', p3: 'Notre objectif : vous offrir un accompagnement humain, personnalisé et professionnel, en toute confiance.', quote: 'Votre projet, notre passion. Votre confiance, notre priorité.' },
@@ -22,6 +23,7 @@ const fr = {
 };
 
 const es = {
+  speakRu: 'También hablamos ruso',
   nav: { home: 'Inicio', properties: 'Inmuebles', about: 'Nosotros', contact: 'Contacto' },
   hero: { eyebrow: 'Inmobiliaria · Costa Blanca · España', title: 'Su proyecto inmobiliario, nuestra prioridad.', sub: 'Comprar, vender o invertir en la Costa Blanca, con un equipo que le escucha, en su idioma.', cta1: 'Ver inmuebles', cta2: 'Hablemos de su proyecto' },
   about: { eyebrow: 'Bienvenido a Solaeti Properties', title: 'Mucho más que una casa: una nueva vida al sol', p1: 'Nos apasionan el sector inmobiliario, las propiedades bonitas y los proyectos de vida. Para nosotros, encontrar un inmueble no es simplemente comprar o vender una casa: es acompañar una nueva aventura, hacer realidad un sueño y construir un futuro.', p2: 'Establecidos en la Costa Blanca, en España, le acompañamos en sus proyectos inmobiliarios con seriedad, escucha y compromiso.', p3: 'Nuestro objetivo: ofrecerle un acompañamiento humano, personalizado y profesional, con total confianza.', quote: 'Su proyecto, nuestra pasión. Su confianza, nuestra prioridad.' },
@@ -41,6 +43,7 @@ const es = {
 };
 
 const en = {
+  speakRu: 'We also speak Russian',
   nav: { home: 'Home', properties: 'Properties', about: 'About us', contact: 'Contact' },
   hero: { eyebrow: 'Real estate · Costa Blanca · Spain', title: 'Your property project, our priority.', sub: 'Buy, sell or invest on the Costa Blanca, with a team that listens, in your language.', cta1: 'View properties', cta2: "Let's talk about your project" },
   about: { eyebrow: 'Welcome to Solaeti Properties', title: 'Much more than a house: a new life in the sun', p1: 'We are passionate about real estate, beautiful properties and life projects. For us, finding a property is not simply buying or selling a house: it means guiding a new adventure, making a dream come true and building a future.', p2: 'Based on the Costa Blanca in Spain, we guide you through your property projects with professionalism, attention and commitment.', p3: 'Our goal: to offer you human, personal and professional guidance, in complete trust.', quote: 'Your project, our passion. Your trust, our priority.' },
@@ -60,6 +63,7 @@ const en = {
 };
 
 const nl = {
+  speakRu: 'Wij spreken ook Russisch',
   nav: { home: 'Home', properties: 'Aanbod', about: 'Over ons', contact: 'Contact' },
   hero: { eyebrow: 'Vastgoed · Costa Blanca · Spanje', title: 'Uw vastgoedproject, onze prioriteit.', sub: 'Kopen, verkopen of investeren aan de Costa Blanca, met een team dat naar u luistert, in uw taal.', cta1: 'Bekijk ons aanbod', cta2: 'Bespreek uw project' },
   about: { eyebrow: 'Welkom bij Solaeti Properties', title: 'Meer dan een huis: een nieuw leven in de zon', p1: 'Wij zijn gepassioneerd door vastgoed, mooie woningen en levensprojecten. Voor ons is een woning vinden niet zomaar een huis kopen of verkopen: het is een nieuw avontuur begeleiden, een droom waarmaken en een toekomst opbouwen.', p2: 'Gevestigd aan de Costa Blanca in Spanje, begeleiden wij uw vastgoedprojecten met ernst, aandacht en betrokkenheid.', p3: 'Ons doel: u een menselijke, persoonlijke en professionele begeleiding bieden, in alle vertrouwen.', quote: 'Uw project, onze passie. Uw vertrouwen, onze prioriteit.' },
@@ -79,6 +83,7 @@ const nl = {
 };
 
 const de = {
+  speakRu: 'Wir sprechen auch Russisch',
   nav: { home: 'Start', properties: 'Immobilien', about: 'Über uns', contact: 'Kontakt' },
   hero: { eyebrow: 'Immobilien · Costa Blanca · Spanien', title: 'Ihr Immobilienprojekt, unsere Priorität.', sub: 'Kaufen, verkaufen oder investieren an der Costa Blanca – mit einem Team, das zuhört, in Ihrer Sprache.', cta1: 'Immobilien ansehen', cta2: 'Projekt besprechen' },
   about: { eyebrow: 'Willkommen bei Solaeti Properties', title: 'Mehr als ein Haus: ein neues Leben in der Sonne', p1: 'Wir lieben Immobilien, schöne Häuser und Lebensprojekte. Für uns bedeutet eine Immobilie zu finden nicht einfach ein Haus zu kaufen oder zu verkaufen: Es heißt, ein neues Abenteuer zu begleiten, einen Traum zu verwirklichen und eine Zukunft aufzubauen.', p2: 'An der Costa Blanca in Spanien ansässig, begleiten wir Ihre Immobilienprojekte mit Seriosität, Aufmerksamkeit und Engagement.', p3: 'Unser Ziel: eine menschliche, persönliche und professionelle Begleitung, in vollem Vertrauen.', quote: 'Ihr Projekt, unsere Leidenschaft. Ihr Vertrauen, unsere Priorität.' },
@@ -98,6 +103,7 @@ const de = {
 };
 
 const ru = {
+  speakRu: 'Мы говорим по-русски',
   nav: { home: 'Главная', properties: 'Объекты', about: 'О нас', contact: 'Контакты' },
   hero: { eyebrow: 'Недвижимость · Коста-Бланка · Испания', title: 'Ваш проект недвижимости — наш приоритет.', sub: 'Покупка, продажа или инвестиции на Коста-Бланке с командой, которая вас слышит и говорит на вашем языке.', cta1: 'Смотреть объекты', cta2: 'Обсудить проект' },
   about: { eyebrow: 'Добро пожаловать в Solaeti Properties', title: 'Больше, чем дом: новая жизнь под солнцем', p1: 'Мы увлечены недвижимостью, красивыми домами и жизненными проектами. Для нас найти недвижимость — это не просто купить или продать дом: это сопровождать новое приключение, воплотить мечту и построить будущее.', p2: 'Мы находимся на Коста-Бланке в Испании и сопровождаем ваши проекты ответственно, внимательно и с полной отдачей.', p3: 'Наша цель — человечное, персональное и профессиональное сопровождение, основанное на доверии.', quote: 'Ваш проект — наша страсть. Ваше доверие — наш приоритет.' },

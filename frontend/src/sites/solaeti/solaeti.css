@@ -121,3 +121,10 @@ html:has(.sp-root), body:has(.sp-root) { overflow-x: clip !important; }
   .sp-box { position: static; }
   .sp-footer { padding-bottom: 96px; }
 }
+
+.sp-ru-badge { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 28px; padding: 8px 18px 8px 8px; border-radius: 999px; background: rgba(255,255,255,.16); backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,.35); font-weight: 600; font-size: 15px; color: #fff; }
+.sp-ru-badge .sp-ru-pill { font-style: normal;  background: #c8643b; color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; letter-spacing: .08em; }
+.sp-ru-badge em { font-style: normal; font-weight: 400; opacity: .85; }
+.sp-ru-badge.sp-ru-badge-dark { background: var(--sand, #f4ede4); color: #17323a; border-color: transparent; margin: 6px 0 24px; backdrop-filter: none; }
+.sp-ru-badge.sp-ru-badge-dark b, .sp-ru-badge.sp-ru-badge-dark em { color: #17323a; }
+.sp-ru-badge b { font-weight: 600; }
