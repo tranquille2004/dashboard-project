@@ -94,15 +94,7 @@ function MercatoAppInner({ siteConfig }) {
 function MercatoApp() {
   const [siteConfig, setSiteConfig] = useState(null);
   
-  // BEKENDE CUSTOM DOMAINS voor Mercato
-  const KNOWN_CUSTOM_DOMAINS = [
-    'ristorantemercato.be',
-    'www.ristorantemercato.be',
-    'ristorantemercato.com',
-    'www.ristorantemercato.com'
-  ];
-  const hostname = window.location.hostname.toLowerCase();
-  const isCustomDomain = KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  const isCustomDomain = !window.location.pathname.startsWith('/site/');
   const basePath = isCustomDomain ? '' : '/site/mercato';
 
   useEffect(() => {

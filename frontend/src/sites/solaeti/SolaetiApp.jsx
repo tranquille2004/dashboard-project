@@ -11,7 +11,7 @@ import PropertyDetail from './pages/PropertyDetail';
 import Contact from './pages/Contact';
 import './solaeti.css';
 
-const BASE = '/site/solaeti';
+const BASE = window.location.pathname.startsWith('/site/solaeti') ? '/site/solaeti' : '';
 const Ctx = createContext(null);
 export const useSP = () => useContext(Ctx);
 export const waHref = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
@@ -30,10 +30,10 @@ const Header = () => {
   return (
     <header className="sp-header">
       <div className="sp-wrap sp-header-in">
-        <Link to={BASE} className="sp-brand" data-testid="sp-brand"><b>Solaeti</b><span>Properties</span></Link>
+        <Link to={BASE || '/'} className="sp-brand" data-testid="sp-brand"><b>Solaeti</b><span>Properties</span></Link>
         <button className="sp-burger" onClick={() => setOpen(!open)} data-testid="sp-menu-toggle">{open ? <X /> : <Menu />}</button>
         <nav className={`sp-nav ${open ? 'open' : ''}`}>
-          {links.slice(0, 2).map(([p, l]) => <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '') || 'home'}`}>{l}</NavLink>)}
+          {links.slice(0, 2).map(([p, l]) => <NavLink key={p} end={!p} to={BASE + p || '/'} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '') || 'home'}`}>{l}</NavLink>)}
           <Link to={`${BASE}/#about`} onClick={() => setOpen(false)} data-testid="sp-nav-about">{t.nav.about}</Link>
           {links.slice(2).map(([p, l]) => <NavLink key={p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`sp-nav-${p.replace(/[/#]/g, '')}`}>{l}</NavLink>)}
           <select value={lang} onChange={(e) => setLang(e.target.value)} data-testid="sp-lang-select">

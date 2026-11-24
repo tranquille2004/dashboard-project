@@ -18,7 +18,7 @@ import Services from './pages/Services';
 import Pricing from './pages/Pricing';
 import Contact from './pages/Contact';
 
-const BASE = '/site/chocoroute';
+const BASE = window.location.pathname.startsWith('/site/chocoroute') ? '/site/chocoroute' : '';
 const T = Object.fromEntries(Object.entries(BASE_T).map(([k, v]) => [k, { ...v, ...EXTRA[k], k: KNOWLEDGE[k], h2: HOME2[k], nav: { ...v.nav, ...EXTRA[k].nav } }]));
 
 export const DEFAULT_CR = {
@@ -50,13 +50,13 @@ const Header = () => {
   return (
     <header className="cr-header" data-testid="cr-header">
       <div className="cr-wrap cr-header-inner">
-        <Link to={BASE} className="cr-brand" data-testid="cr-logo-link">
+        <Link to={BASE || '/'} className="cr-brand" data-testid="cr-logo-link">
           <img src="/api/img/chocoroute/emblem.png" alt="" className="cr-emblem" />
           <span><b>Choco</b><i>Route</i></span>
         </Link>
         <nav className={`cr-nav ${open ? 'is-open' : ''}`}>
           {links.map(([p, label]) => (
-            <NavLink key={p} end={!p} to={BASE + p} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
+            <NavLink key={p} end={!p} to={BASE + p || '/'} onClick={() => setOpen(false)} data-testid={`cr-nav-${p.replace('/', '') || 'home'}`}>{label}</NavLink>
           ))}
           <NavLink to={`${BASE}/exportcheck`} onClick={() => setOpen(false)} className="cr-nav-check" data-testid="cr-nav-exportcheck"><ClipboardCheck size={16} /> Exportcheck</NavLink>
           <select value={lang} onChange={(e) => setLang(e.target.value)} className="cr-lang" data-testid="cr-lang-select" aria-label="Language">

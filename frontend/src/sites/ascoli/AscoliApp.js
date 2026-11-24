@@ -91,15 +91,7 @@ function AscoliAppInner({ siteConfig }) {
 function AscoliApp() {
   const [siteConfig, setSiteConfig] = useState(null);
   
-  // BEKENDE CUSTOM DOMAINS voor Ascoli
-  const KNOWN_CUSTOM_DOMAINS = [
-    'ascolizaventem.com',
-    'www.ascolizaventem.com',
-    'ascolizaventem.be',
-    'www.ascolizaventem.be'
-  ];
-  const hostname = window.location.hostname.toLowerCase();
-  const isCustomDomain = KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  const isCustomDomain = !window.location.pathname.startsWith('/site/');
   const basePath = isCustomDomain ? '' : '/site/ascoli';
 
   useEffect(() => {

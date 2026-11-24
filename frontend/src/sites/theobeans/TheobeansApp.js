@@ -21,15 +21,7 @@ import Qualite from './pages/Qualite';
 import Tracabilite from './pages/Tracabilite';
 import Contact from './pages/Contact';
 
-// BEKENDE CUSTOM DOMAINS voor Theobeans
-const KNOWN_CUSTOM_DOMAINS = [
-  'theobeans-export.com',
-  'www.theobeans-export.com',
-  'theobeans.com',
-  'www.theobeans.com'
-];
-const hostname = window.location.hostname.toLowerCase();
-const isCustomDomain = KNOWN_CUSTOM_DOMAINS.includes(hostname);
+const isCustomDomain = !window.location.pathname.startsWith('/site/');
 const basePath = isCustomDomain ? '' : '/site/theobeans';
 
 // Dit is de ENIGE wijziging: geen BrowserRouter (die zit al in hoofdapp)

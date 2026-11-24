@@ -1,5 +1,5 @@
 // Cloudflare Worker: site-proxy-new
-// FINAL VERSION - Met URL synchronisatie en API proxy
+// FINAL VERSION - Directe doorgave (geen iframe) + API proxy
 const PREVIEW_URL = 'https://fworks-consolidate-1.emergent.host';
 
 // Domeinen die alleen een "In Constructie" pagina tonen (klant nog niet akkoord)
@@ -215,7 +215,9 @@ export default {
             'Content-Type': request.headers.get('Content-Type') || 'application/json',
             'Host': hostname,
             'Origin': request.headers.get('Origin') || '',
-            'Cookie': request.headers.get('Cookie') || ''
+            'Cookie': request.headers.get('Cookie') || '',
+            ...(request.headers.get('Authorization') ? { 'Authorization': request.headers.get('Authorization') } : {}),
+            ...(request.headers.get('Range') ? { 'Range': request.headers.get('Range') } : {})
           },
           body: request.method !== 'GET' && request.method !== 'HEAD' ? await request.arrayBuffer() : undefined
         });
@@ -292,60 +294,32 @@ export default {
       return Response.redirect(PREVIEW_URL + '/restaurant-login?site=' + siteSlug, 302);
     }
 
-    // Build iframe for site
-    let iframeSrc = PREVIEW_URL + sitePath;
-    if (pathname !== '/' && pathname !== '') iframeSrc = iframeSrc + pathname;
-    if (url.search) iframeSrc = iframeSrc + url.search;
+    // APP-BESTANDEN (JS, CSS, iconen, video's): rechtstreeks doorgeven
+    if (pathname.startsWith('/static/') || pathname.startsWith('/videos/') || /\.[a-z0-9]{2,5}$/i.test(pathname)) {
+      const assetHeaders = {};
+      const range = request.headers.get('Range');
+      if (range) assetHeaders['Range'] = range;
+      const response = await fetch(PREVIEW_URL + pathname + url.search, { headers: assetHeaders });
+      const h = new Headers(response.headers);
+      h.delete('x-frame-options');
+      if (pathname.endsWith('.js')) h.set('Content-Type', 'application/javascript');
+      else if (pathname.endsWith('.css')) h.set('Content-Type', 'text/css');
+      return new Response(response.body, { status: response.status, headers: h });
+    }
 
-    const siteTitle = SITE_TITLES[sitePath] || 'Laden...';
+    // PAGINA'S: de app rechtstreeks serveren op het eigen domein (geen iframe meer)
+    const siteTitle = SITE_TITLES[sitePath] || '';
     const siteDescription = SITE_DESCRIPTIONS[sitePath] || '';
-    const siteSlug = sitePath.replace('/site/', '');
-
-    const html = `<!DOCTYPE html>
-<html lang="nl">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light only">
-  <meta name="supported-color-schemes" content="light">
-  <meta name="theme-color" content="#ffffff">
-  <title>${siteTitle}</title>
-  ${siteDescription ? `<meta name="description" content="${siteDescription}">
-  <meta property="og:title" content="${siteTitle}">
-  <meta property="og:description" content="${siteDescription}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="${url.origin}${pathname}">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${siteTitle}">
-  <meta name="twitter:description" content="${siteDescription}">` : ''}
-  <style>
-    :root { color-scheme: light only; }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #ffffff; color-scheme: light only; }
-    iframe { width: 100%; height: 100%; border: none; color-scheme: light only; }
-    @media (prefers-color-scheme: dark) { html, body { background: #ffffff !important; } }
-  </style>
-</head>
-<body>
-  <iframe id="site-frame" src="${iframeSrc}" allowfullscreen></iframe>
-  <script>
-    const iframe = document.getElementById('site-frame');
-    const sitePrefix = '/site/${siteSlug}';
-    window.addEventListener('message', function(event) {
-      if (event.origin !== '${PREVIEW_URL}') return;
-      if (event.data && event.data.type === 'navigation') {
-        let newPath = event.data.path || '/';
-        if (newPath.startsWith(sitePrefix)) newPath = newPath.substring(sitePrefix.length) || '/';
-        if (newPath !== window.location.pathname) window.history.pushState({}, '', newPath);
-      }
-    });
-    window.addEventListener('popstate', function() {
-      iframe.src = '${PREVIEW_URL}' + sitePrefix + window.location.pathname;
-    });
-  </script>
-</body>
-</html>`;
-
-    return new Response(html, { headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } });
+    const shell = await fetch(PREVIEW_URL + '/', { headers: { 'Accept': 'text/html' } });
+    const page = new Response(shell.body, { status: 200, headers: { 'Content-Type': 'text/html;charset=UTF-8', 'Cache-Control': 'no-cache, no-store, must-revalidate' } });
+    const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+    const meta = siteDescription
+      ? `<meta name="description" content="${esc(siteDescription)}"><meta property="og:title" content="${esc(siteTitle)}"><meta property="og:description" content="${esc(siteDescription)}"><meta property="og:type" content="website"><meta property="og:url" content="${url.origin}${pathname}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(siteTitle)}"><meta name="twitter:description" content="${esc(siteDescription)}">`
+      : '';
+    return new HTMLRewriter()
+      .on('title', { element(el) { if (siteTitle) el.setInnerContent(siteTitle); } })
+      .on('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"], link[rel="canonical"]', { element(el) { el.remove(); } })
+      .on('head', { element(el) { el.append(meta + `<link rel="canonical" href="${url.origin}${pathname}">`, { html: true }); } })
+      .transform(page);
   }
 };

@@ -88,13 +88,7 @@ function SanFranciscoAppInner({ siteConfig }) {
 function SanFranciscoApp() {
   const [siteConfig, setSiteConfig] = useState(null);
 
-  const KNOWN_CUSTOM_DOMAINS = [
-    'sanfrancisco.fworksbuilders.com',
-    'sanfrancisco-haciendaturistica.com',
-    'www.sanfrancisco-haciendaturistica.com'
-  ];
-  const hostname = window.location.hostname.toLowerCase();
-  const isCustomDomain = KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  const isCustomDomain = !window.location.pathname.startsWith('/site/');
   const basePath = isCustomDomain ? '' : '/site/sanfrancisco';
 
   useEffect(() => {

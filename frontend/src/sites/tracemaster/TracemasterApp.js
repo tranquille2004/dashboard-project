@@ -9,18 +9,10 @@ import { trackVisit } from '@/utils/trackVisit';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
-// BEKENDE CUSTOM DOMAINS voor Tracemaster
-const KNOWN_CUSTOM_DOMAINS = [
-  'tracemaster-rastreadores.com',
-  'www.tracemaster-rastreadores.com',
-  'tracemaster.be',
-  'www.tracemaster.be'
-];
 
 // Helper to detect if we're on a known custom domain
 const isOnCustomDomain = () => {
-  const hostname = window.location.hostname.toLowerCase();
-  return KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  return !window.location.pathname.startsWith('/site/');
 };
 
 // Get base path for links - ALLEEN leeg op bekende custom domains

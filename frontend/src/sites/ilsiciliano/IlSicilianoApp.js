@@ -102,13 +102,7 @@ function IlSicilianoAppInner({ siteConfig }) {
 function IlSicilianoApp() {
   const [siteConfig, setSiteConfig] = useState(null);
 
-  const KNOWN_CUSTOM_DOMAINS = [
-    'ilsiciliano.fworksbuilders.com',
-    'ilsiciliano.ec',
-    'www.ilsiciliano.ec'
-  ];
-  const hostname = window.location.hostname.toLowerCase();
-  const isCustomDomain = KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  const isCustomDomain = !window.location.pathname.startsWith('/site/');
   const basePath = isCustomDomain ? '' : '/site/ilsiciliano';
 
   useEffect(() => {

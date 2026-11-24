@@ -62,7 +62,13 @@ const DOMAIN_MAPPING = {
   'www.ilsiciliano.ec': 'ilsiciliano',
   'sanfrancisco.fworksbuilders.com': 'sanfrancisco',
   'sanfrancisco-haciendaturistica.com': 'sanfrancisco',
-  'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco'
+  'www.sanfrancisco-haciendaturistica.com': 'sanfrancisco',
+  'ilsiciliano-santodomingo.com': 'ilsiciliano',
+  'www.ilsiciliano-santodomingo.com': 'ilsiciliano',
+  'chocoroute.fworksbuilders.com': 'chocoroute',
+  'chocoroute.com': 'chocoroute',
+  'www.chocoroute.com': 'chocoroute',
+  'solaeti.fworksbuilders.com': 'solaeti'
 };
 
 // Detecteer custom domain DIRECT bij laden
@@ -320,6 +326,9 @@ function CustomDomainRouter({ slug }) {
       </Routes>
     );
   }
+
+  if (slug === 'solaeti') return <Routes><Route path="/*" element={<SolaetiApp />} /></Routes>;
+  if (slug === 'chocoroute') return <Routes><Route path="/*" element={<ChocoRouteApp />} /></Routes>;
 
   // Il Siciliano - Trattoria Pizzería Santo Domingo Ecuador
   if (slug === 'ilsiciliano') {

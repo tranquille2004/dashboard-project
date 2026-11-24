@@ -42,18 +42,10 @@ const usePageTracking = () => {
   }, [location.pathname]);
 };
 
-// BEKENDE CUSTOM DOMAINS - alleen deze krijgen lege basePath
-const KNOWN_CUSTOM_DOMAINS = [
-  'lacantinaitaliana.net',
-  'www.lacantinaitaliana.net',
-  'lacantinaitaliana.be',
-  'www.lacantinaitaliana.be'
-];
 
 // Helper to detect if we're on a known custom domain
 const isOnCustomDomain = () => {
-  const hostname = window.location.hostname.toLowerCase();
-  return KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  return !window.location.pathname.startsWith('/site/');
 };
 
 // Get base path for links - ALLEEN leeg op bekende custom domains

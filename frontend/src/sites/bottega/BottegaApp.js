@@ -152,18 +152,10 @@ const BRAND_COLOR = '#7D3C32';
 // Achtergrondkleur voor alle paginas - warm beige
 const BG_COLOR = '#FAF6F1';
 
-// BEKENDE CUSTOM DOMAINS - alleen deze krijgen lege basePath
-const KNOWN_CUSTOM_DOMAINS = [
-  'labottegaherent.com',
-  'www.labottegaherent.com',
-  'labottegaherent.be',
-  'www.labottegaherent.be'
-];
 
 // Helper to detect if we're on a known custom domain
 const isOnCustomDomain = () => {
-  const hostname = window.location.hostname.toLowerCase();
-  return KNOWN_CUSTOM_DOMAINS.includes(hostname);
+  return !window.location.pathname.startsWith('/site/');
 };
 
 // Get base path for links - ALLEEN leeg op bekende custom domains

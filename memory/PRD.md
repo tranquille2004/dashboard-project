@@ -104,3 +104,11 @@ See `/app/memory/test_credentials.md`
 
 ## 2026-06 Alberto Pantoja campaign video
 - The round profile photo in the hero is replaced by the campaign video "17" (/images/albertopantoja/campaign-17.mp4, with music), shown in full inside the circle with a blurred copy of the video behind it. It starts muted; a red "Activar sonido" button turns the music on and pauses the campaign song player. The existing background video is unchanged.
+
+## 2026-06 Custom domains blank (x-frame-options SAMEORIGIN) - FIXED
+- Production hosting now sends x-frame-options: SAMEORIGIN, so the iframe in the Cloudflare Worker showed a white page on ALL custom domains.
+- Fix: the Worker (docs/cloudflare-worker-final.js) now passes the app through directly (index.html with a per-site title and meta tags via HTMLRewriter; /static, /videos and files with an extension go straight to the app). The iframe is gone.
+- App.js DOMAIN_MAPPING and CustomDomainRouter now include solaeti, chocoroute and ilsiciliano-santodomingo.com.
+- Every site picks its basePath from the URL (starts with /site/ = preview, otherwise custom domain) instead of a list of domain names.
+- Simulated with Playwright route interception: all 15 domains render and nav links work; the /site/ paths still work.
+- Open: albertopantoja.ec and chocoroute.fworksbuilders.com have no DNS record; www.rccbgroup.be gives a 403.
