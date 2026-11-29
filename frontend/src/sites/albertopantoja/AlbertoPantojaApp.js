@@ -624,36 +624,6 @@ const SONG_LABELS = {
 };
 
 
-const CAMPAIGN_VIDEO = '/api/img/albertopantoja/campaign-17.mp4';
-const CAMPAIGN_POSTER = '/api/img/albertopantoja/campaign-17.jpg';
-const VIDEO_SOUND_LABELS = { es: ['Activar sonido', 'Silenciar'], en: ['Sound on', 'Mute'], nl: ['Geluid aan', 'Geluid uit'], fr: ['Activer le son', 'Couper le son'] };
-
-const CampaignCircleVideo = ({ language = 'es' }) => {
-  const mainRef = useRef(null);
-  const [soundOn, setSoundOn] = useState(false);
-  const labels = VIDEO_SOUND_LABELS[language] || VIDEO_SOUND_LABELS.es;
-  const toggleSound = () => {
-    const v = mainRef.current;
-    if (!v) return;
-    const on = !soundOn;
-    v.muted = !on;
-    if (on) { v.currentTime = 0; v.play().catch(() => {}); }
-    window.__apVideoSound = on;
-    window.dispatchEvent(new CustomEvent('ap-video-sound', { detail: on }));
-    setSoundOn(on);
-  };
-  return (
-    <div className="relative w-72 h-72 md:w-96 md:h-96 rounded-full border-4 border-white shadow-2xl overflow-hidden bg-blue-950" data-testid="hero-campaign-video-circle">
-      <video src={IMG(CAMPAIGN_VIDEO)} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 w-full h-full object-cover scale-125 blur-xl opacity-70" />
-      <video ref={mainRef} src={IMG(CAMPAIGN_VIDEO)} poster={IMG(CAMPAIGN_POSTER)} autoPlay muted loop playsInline preload="auto" className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[87%] aspect-[464/832] object-cover rounded-md shadow-lg" data-testid="hero-campaign-video" />
-      <button onClick={toggleSound} aria-label={soundOn ? labels[1] : labels[0]} data-testid="hero-campaign-sound-btn" className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 bg-red-600 hover:bg-red-700 text-white text-sm font-semibold px-4 py-2 rounded-full shadow-lg transition-colors">
-        {soundOn ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 animate-pulse" />}
-        {soundOn ? labels[1] : labels[0]}
-      </button>
-    </div>
-  );
-};
-
 const SongPlayer = ({ language = 'es' }) => {
   const labels = SONG_LABELS[language] || SONG_LABELS.es;
   const audioRef = useRef(null);
@@ -693,7 +663,7 @@ const SongPlayer = ({ language = 'es' }) => {
           audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
 
           const unmuteOnInteraction = () => {
-            if (!audio || window.__apVideoSound) { cleanup(); return; }
+            if (!audio) return;
             audio.muted = false;
             setIsMuted(false);
             if (audio.paused) { audio.play().then(() => setIsPlaying(true)).catch(() => {}); }
@@ -711,15 +681,6 @@ const SongPlayer = ({ language = 'es' }) => {
           document.addEventListener('scroll', unmuteOnInteraction, { once: true });
         });
     }
-  }, []);
-
-  useEffect(() => {
-    const onVideoSound = (e) => {
-      const audio = audioRef.current;
-      if (e.detail && audio && !audio.paused) { audio.pause(); setIsPlaying(false); }
-    };
-    window.addEventListener('ap-video-sound', onVideoSound);
-    return () => window.removeEventListener('ap-video-sound', onVideoSound);
   }, []);
 
   // Keep audio volume in sync with state
@@ -1156,7 +1117,12 @@ const AlbertoPantojaApp = () => {
             <div className="flex justify-center lg:justify-end">
               <div className="relative">
                 <div className="absolute -inset-4 bg-red-600/30 rounded-full blur-2xl" />
-                <CampaignCircleVideo language={language} />
+                <img
+                  src={IMAGES.profileMain}
+                  alt="Alberto Pantoja"
+                  className="relative w-64 h-64 md:w-80 md:h-80 object-cover rounded-full border-4 border-white shadow-2xl"
+                  data-testid="hero-profile-img"
+                />
               </div>
             </div>
           </div>

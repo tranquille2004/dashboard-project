@@ -112,3 +112,8 @@ See `/app/memory/test_credentials.md`
 - Every site picks its basePath from the URL (starts with /site/ = preview, otherwise custom domain) instead of a list of domain names.
 - Simulated with Playwright route interception: all 15 domains render and nav links work; the /site/ paths still work.
 - Open: albertopantoja.ec and chocoroute.fworksbuilders.com have no DNS record; www.rccbgroup.be gives a 403.
+
+## 2026-06 Monitoring + Alberto
+- background_health_check (APScheduler, every 5 min) now uses probe_site(): checks the page, the blocked iframe (x-frame-options), the main JS file and /api/health. A failure is checked again after 45s. Sends ONE mail for all sites that go down and ONE mail when they recover (alert_type "recovered") to tranquille2004@gmail.com. Only the live app mails (MONGO_URL without localhost).
+- Limitation: if the whole app is down, this check cannot mail either. Recommended: a free external monitor (UptimeRobot) as a second safeguard.
+- Alberto: the circle shows the photo again (campaign-17 video removed). The "Canción de campaña" player is still there.

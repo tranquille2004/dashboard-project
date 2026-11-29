@@ -119,6 +119,10 @@ async def send_alert_email(site_name: str, alert_type: str, message: str, domain
             subject = f"📉 ALERT - {site_name} - Geen Bezoekers"
             alert_color = "#f39c12"  # orange
             alert_icon = "🟠"
+        elif alert_type == "recovered":
+            subject = f"✅ OPGELOST - {site_name}"
+            alert_color = "#16a34a"
+            alert_icon = "✅"
         elif alert_type == "billing":
             subject = f"💶 FACTURATIE - {site_name} - Factuur over 1 week"
             alert_color = "#2563eb"  # blue
@@ -247,93 +251,84 @@ def _is_bot_ua(user_agent: str) -> bool:
 
 # ============== BACKGROUND MONITORING TASKS ==============
 
+async def probe_site(url: str):
+    """Check a site the way a visitor sees it: page, app files and API. Returns (ok, reason)."""
+    import re
+    from urllib.parse import urljoin
+    try:
+        async with httpx.AsyncClient(timeout=20.0, verify=False, follow_redirects=True, headers={"User-Agent": "Mozilla/5.0 fworks-monitor"}) as c:
+            r = await c.get(url)
+            if r.status_code >= 400:
+                return False, f"Pagina geeft foutcode {r.status_code}"
+            html = r.text
+            frame = re.search(r'<iframe[^>]+id="site-frame"[^>]+src="([^"]+)"', html)
+            if frame:
+                fr = await c.get(frame.group(1))
+                if fr.status_code >= 400:
+                    return False, f"Site-kader geeft foutcode {fr.status_code}"
+                if fr.headers.get("x-frame-options", "").lower() in ("deny", "sameorigin"):
+                    return False, "Lege witte pagina: de hosting blokkeert het iframe (x-frame-options)"
+            elif 'id="root"' in html:
+                js = re.search(r'src="(/static/js/main\.[^"]+\.js)"', html)
+                if not js:
+                    return False, "Lege pagina: app-bestand ontbreekt in de pagina"
+                jr = await c.get(urljoin(str(r.url), js.group(1)))
+                if jr.status_code >= 400 or len(jr.content) < 1000:
+                    return False, f"Lege pagina: app-bestand laadt niet (code {jr.status_code})"
+            api = await c.get(urljoin(str(r.url), "/api/health"))
+            if api.status_code >= 400:
+                return False, f"Server (API) geeft foutcode {api.status_code}"
+            return True, "OK"
+    except Exception as e:
+        return False, f"Niet bereikbaar: {str(e)[:100]}"
+
 async def background_health_check():
-    """Background task to check all sites health every 5 minutes"""
+    """Check all sites every 5 minutes; one mail when sites go down, one when they recover."""
     logging.info("Running background health check...")
     try:
-        sites = await db.sites.find({}).to_list(1000)
-        
+        sites = await db.sites.find({}, {"_id": 0, "slug": 1, "name": 1, "domains": 1}).to_list(1000)
+        base = os.environ.get('REACT_APP_BACKEND_URL', '')
+        targets = []
         for site in sites:
             slug = site.get("slug", "")
             domains = site.get("domains", [])
-            site_name = site.get("name", slug)
-            
-            if domains:
-                check_url = f"https://{domains[0]}"
-            else:
-                check_url = f"{os.environ.get('REACT_APP_BACKEND_URL', 'https://image-restore-21.preview.emergentagent.com')}/site/{slug}"
-            
-            try:
-                async with httpx.AsyncClient(timeout=15.0, verify=False) as client_http:
-                    response = await client_http.get(check_url, follow_redirects=True)
-                    
-                    if response.status_code >= 400:
-                        # Site is down - create alert if not exists
-                        existing_alert = await db.site_alerts.find_one({
-                            "site_id": slug,
-                            "alert_type": "health",
-                            "is_active": True
-                        })
-                        if not existing_alert:
-                            alert_msg = f"Site returned status {response.status_code}"
-                            alert_domain = domains[0] if domains else slug
-                            alert = SiteAlert(
-                                site_id=slug,
-                                site_name=site_name,
-                                domain=alert_domain,
-                                status="down",
-                                message=alert_msg,
-                                alert_type="health"
-                            )
-                            await db.site_alerts.insert_one(alert.model_dump())
-                            logging.warning(f"ALERT: Site {site_name} is DOWN (status {response.status_code})")
-                            # Send email alert
-                            await send_alert_email(site_name, "health", alert_msg, alert_domain)
-                    else:
-                        # Site is up - resolve any active health alerts
-                        active_alert = await db.site_alerts.find_one({
-                            "site_id": slug,
-                            "alert_type": "health",
-                            "is_active": True
-                        })
-                        if active_alert:
-                            started = active_alert["started_at"]
-                            if isinstance(started, str):
-                                started = datetime.fromisoformat(started.replace("Z", "+00:00"))
-                            duration = int((datetime.now(timezone.utc) - started).total_seconds() / 60)
-                            await db.site_alerts.update_one(
-                                {"alert_id": active_alert["alert_id"]},
-                                {"$set": {
-                                    "is_active": False,
-                                    "resolved_at": datetime.now(timezone.utc).isoformat(),
-                                    "duration_minutes": duration
-                                }}
-                            )
-                            logging.info(f"RESOLVED: Site {site_name} is back UP after {duration} minutes")
-                            
-            except Exception as e:
-                # Connection error - site is unreachable
-                existing_alert = await db.site_alerts.find_one({
-                    "site_id": slug,
-                    "alert_type": "health",
-                    "is_active": True
-                })
-                if not existing_alert:
-                    alert_msg = f"Connection failed: {str(e)[:100]}"
-                    alert_domain = domains[0] if domains else slug
-                    alert = SiteAlert(
-                        site_id=slug,
-                        site_name=site_name,
-                        domain=alert_domain,
-                        status="down",
-                        message=alert_msg,
-                        alert_type="health"
-                    )
-                    await db.site_alerts.insert_one(alert.model_dump())
-                    logging.warning(f"ALERT: Site {site_name} is UNREACHABLE - {str(e)[:50]}")
-                    # Send email alert
-                    await send_alert_email(site_name, "health", alert_msg, alert_domain)
-                    
+            url = f"https://{domains[0]}" if domains else f"{base}/site/{slug}"
+            targets.append((slug, site.get("name", slug), domains[0] if domains else slug, url))
+
+        results = await asyncio.gather(*[probe_site(t[3]) for t in targets])
+        failed = [i for i, (ok, _) in enumerate(results) if not ok]
+        if failed:
+            await asyncio.sleep(45)
+            for i in failed:
+                results[i] = await probe_site(targets[i][3])
+
+        went_down, came_up = [], []
+        now = datetime.now(timezone.utc)
+        for (slug, name, domain, _), (ok, reason) in zip(targets, results):
+            active = await db.site_alerts.find_one({"site_id": slug, "alert_type": "health", "is_active": True}, {"_id": 0})
+            if not ok and not active:
+                await db.site_alerts.insert_one(SiteAlert(site_id=slug, site_name=name, domain=domain, status="down", message=reason, alert_type="health").model_dump())
+                went_down.append((name, domain, reason))
+                logging.warning(f"ALERT: Site {name} is DOWN - {reason}")
+            elif ok and active:
+                started = active["started_at"]
+                if isinstance(started, str):
+                    started = datetime.fromisoformat(started.replace("Z", "+00:00"))
+                if started.tzinfo is None:
+                    started = started.replace(tzinfo=timezone.utc)
+                duration = int((now - started).total_seconds() / 60)
+                await db.site_alerts.update_one({"alert_id": active["alert_id"]}, {"$set": {"is_active": False, "resolved_at": now.isoformat(), "duration_minutes": duration}})
+                came_up.append((name, domain, duration))
+                logging.info(f"RESOLVED: Site {name} is back UP after {duration} minutes")
+
+        if "localhost" in os.environ.get("MONGO_URL", ""):
+            return  # preview: geen alarm-mails, alleen de live app mailt
+        if went_down:
+            rows = "".join(f"<li><b>{n}</b> ({d})<br><span style='color:#666'>{r}</span></li>" for n, d, r in went_down)
+            await send_alert_email(f"{len(went_down)} website(s) OFFLINE", "health", f"<ul>{rows}</ul>", ", ".join(d for _, d, _ in went_down))
+        if came_up:
+            rows = "".join(f"<li><b>{n}</b> ({d}) - was {m} minuten offline</li>" for n, d, m in came_up)
+            await send_alert_email(f"{len(came_up)} website(s) terug ONLINE", "recovered", f"<ul>{rows}</ul>", ", ".join(d for _, d, _ in came_up))
     except Exception as e:
         logging.error(f"Background health check failed: {e}")
 
