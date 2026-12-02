@@ -1888,6 +1888,8 @@ DOMAIN_SLUG_MAP = {
     'chocoroute.com': 'chocoroute',
     'www.chocoroute.com': 'chocoroute',
     'solaeti.fworksbuilders.com': 'solaeti',
+    'solaetiproperties.com': 'solaeti',
+    'www.solaetiproperties.com': 'solaeti',
 }
 
 # SEO data per site
@@ -1984,7 +1986,7 @@ SITE_SEO_DATA = {
         'pages': ['/', '/servicios', '/tarifas', '/conocimiento', '/conocimiento/eudr', '/conocimiento/cadmio', '/conocimiento/etiqueta-ue', '/conocimiento/mercados-europa', '/exportcheck', '/sobre-nosotros', '/preguntas', '/contacto']
     },
     'solaeti': {
-        'domain': 'solaeti.fworksbuilders.com',
+        'domain': 'www.solaetiproperties.com',
         'name': 'Solaeti Properties — Immobilier Costa Blanca',
         'description': 'Solaeti Properties : agence immobilière sur la Costa Blanca. Achat, vente et investissement en Espagne.',
         'keywords': 'immobilier Costa Blanca, maison Espagne, villa Altea, appartement Calpe, Jávea, Moraira',
@@ -1995,8 +1997,8 @@ SITE_SEO_DATA = {
 @api_router.get("/robots.txt")
 async def get_robots_txt(request: Request):
     """Dynamic robots.txt based on request host"""
-    host = (request.headers.get('x-forwarded-host')
-            or request.query_params.get('host')
+    host = (request.query_params.get('host')
+            or request.headers.get('x-forwarded-host')
             or request.headers.get('host', '')).lower().replace(':443', '').replace(':80', '')
     slug = DOMAIN_SLUG_MAP.get(host, 'fworks')
     seo_data = SITE_SEO_DATA.get(slug, SITE_SEO_DATA['fworks'])
@@ -2012,8 +2014,8 @@ Sitemap: https://{domain}/sitemap.xml
 @api_router.get("/sitemap.xml")
 async def get_sitemap_xml(request: Request):
     """Dynamic sitemap.xml based on request host"""
-    host = (request.headers.get('x-forwarded-host')
-            or request.query_params.get('host')
+    host = (request.query_params.get('host')
+            or request.headers.get('x-forwarded-host')
             or request.headers.get('host', '')).lower().replace(':443', '').replace(':80', '')
     slug = DOMAIN_SLUG_MAP.get(host, 'fworks')
     seo_data = SITE_SEO_DATA.get(slug, SITE_SEO_DATA['fworks'])
@@ -4367,7 +4369,7 @@ async def sync_official_domains():
         "sanfrancisco": ["sanfrancisco-haciendaturistica.com", "www.sanfrancisco-haciendaturistica.com"],
         "rccb": ["rccbgroup.com", "www.rccbgroup.com", "rccbgroup.be", "www.rccbgroup.be"],
         "chocoroute": ["chocoroute.com", "www.chocoroute.com"],
-        "solaeti": ["solaeti.fworksbuilders.com"],
+        "solaeti": ["www.solaetiproperties.com", "solaetiproperties.com", "solaeti.fworksbuilders.com"],
     }
     for slug, domains in official.items():
         await db.sites.update_one({"slug": slug}, {"$set": {"domains": domains}, "$unset": {"domain": ""}})
@@ -4521,7 +4523,7 @@ async def seed_sites_on_startup():
             "site_id": "site_solaeti",
             "name": "Solaeti Properties",
             "slug": "solaeti",
-            "domains": ["solaeti.fworksbuilders.com"],
+            "domains": ["www.solaetiproperties.com", "solaetiproperties.com", "solaeti.fworksbuilders.com"],
             "site_type": "real_estate",
             "is_active": True,
             "created_at": datetime.now(timezone.utc).isoformat(),

@@ -21,6 +21,7 @@ const DOMAINS = [
   { slug: 'rccb', domain: 'rccbgroup.com', name: 'RCCB Belgium' },
   { slug: 'ilsiciliano', domain: 'ilsiciliano-santodomingo.com', name: 'Il Siciliano' },
   { slug: 'sanfrancisco', domain: 'sanfrancisco-haciendaturistica.com', name: 'Club San Francisco' },
+  { slug: 'solaeti', domain: 'solaetiproperties.com', name: 'Solaeti Properties' },
 ];
 
 const fmtEUR = (n) =>

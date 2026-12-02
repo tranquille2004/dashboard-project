@@ -68,7 +68,9 @@ const DOMAIN_MAPPING = {
   'chocoroute.fworksbuilders.com': 'chocoroute',
   'chocoroute.com': 'chocoroute',
   'www.chocoroute.com': 'chocoroute',
-  'solaeti.fworksbuilders.com': 'solaeti'
+  'solaeti.fworksbuilders.com': 'solaeti',
+  'solaetiproperties.com': 'solaeti',
+  'www.solaetiproperties.com': 'solaeti'
 };
 
 // Detecteer custom domain DIRECT bij laden

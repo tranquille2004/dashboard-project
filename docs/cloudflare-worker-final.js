@@ -42,7 +42,9 @@ const SITE_MAPPING = {
   'chocoroute.fworksbuilders.com': '/site/chocoroute',
   'chocoroute.com': '/site/chocoroute',
   'www.chocoroute.com': '/site/chocoroute',
-  'solaeti.fworksbuilders.com': '/site/solaeti'
+  'solaeti.fworksbuilders.com': '/site/solaeti',
+  'solaetiproperties.com': '/site/solaeti',
+  'www.solaetiproperties.com': '/site/solaeti'
 };
 
 const SITE_TITLES = {
@@ -190,6 +192,11 @@ export default {
     // 301 redirect for RCCB Group: legacy .be -> primary .com domain (SEO)
     if (hostname === 'rccbgroup.be' || hostname === 'www.rccbgroup.be') {
       return Response.redirect('https://rccbgroup.com' + pathname + url.search, 301);
+    }
+
+    // 301 redirect Solaeti: oud subdomein en adres zonder www -> www.solaetiproperties.com
+    if (hostname === 'solaeti.fworksbuilders.com' || hostname === 'solaetiproperties.com') {
+      return Response.redirect('https://www.solaetiproperties.com' + pathname + url.search, 301);
     }
 
     // Voor "In Constructie" domeinen: serveer images/video via proxy, HTML = construction page

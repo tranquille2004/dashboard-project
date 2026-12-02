@@ -677,6 +677,7 @@ const featureTranslations = {
   'Afhalen': { nl: 'Afhalen', fr: 'À emporter', en: 'Takeaway', es: 'Para llevar', it: 'Da asporto' },
   'Groepsmenu\'s': { nl: 'Groepsmenu\'s', fr: 'Menus de groupe', en: 'Group Menus', es: 'Menús de grupo', it: 'Menu di gruppo' },
   'Galerij': { nl: 'Galerij', fr: 'Galerie', en: 'Gallery', es: 'Galería', it: 'Galleria' },
+  'Vastgoed': { nl: 'Vastgoed', fr: 'Immobilier', en: 'Real estate', es: 'Inmobiliaria', it: 'Immobiliare' },
   'Evenementen': { nl: 'Evenementen', fr: 'Événements', en: 'Events', es: 'Eventos', it: 'Eventi' },
   'Contact': { nl: 'Contact', fr: 'Contact', en: 'Contact', es: 'Contacto', it: 'Contatto' },
   'E-commerce': { nl: 'E-commerce', fr: 'E-commerce', en: 'E-commerce', es: 'E-commerce', it: 'E-commerce' },
@@ -787,6 +788,14 @@ const portfolioItems = [
     url: 'https://sanfrancisco-haciendaturistica.com',
     image: '/api/img/sanfrancisco/logo/sanfrancisco-logo.png',
     features: ['Meertalig', 'WhatsApp', 'Galerij']
+  },
+  {
+    name: 'Solaeti Properties',
+    type: { nl: 'Vastgoed', fr: 'Immobilier', en: 'Real Estate', es: 'Inmobiliaria', it: 'Immobiliare' },
+    location: 'Costa Blanca, Spanje',
+    url: 'https://www.solaetiproperties.com',
+    image: '/videos/solaeti-benidorm-v3.jpg',
+    features: ['Meertalig', 'Vastgoed', 'Dashboard']
   }
 ];
 

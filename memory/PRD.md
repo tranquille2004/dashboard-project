@@ -117,3 +117,8 @@ See `/app/memory/test_credentials.md`
 - background_health_check (APScheduler, every 5 min) now uses probe_site(): checks the page, the blocked iframe (x-frame-options), the main JS file and /api/health. A failure is checked again after 45s. Sends ONE mail for all sites that go down and ONE mail when they recover (alert_type "recovered") to tranquille2004@gmail.com. Only the live app mails (MONGO_URL without localhost).
 - Limitation: if the whole app is down, this check cannot mail either. Recommended: a free external monitor (UptimeRobot) as a second safeguard.
 - Alberto: the circle shows the photo again (campaign-17 video removed). The "Canción de campaña" player is still there.
+
+## 2026-06 www.solaetiproperties.com
+- New domain in: App.js DOMAIN_MAPPING, server.py DOMAIN_SLUG_MAP, SITE_SEO_DATA, seed, sync_official_domains, Billing.js DOMAINS, fworks portfolio, Worker (301 from solaeti.fworksbuilders.com and the domain without www -> www).
+- Fix: robots.txt/sitemap.xml now read ?host= BEFORE x-forwarded-host (the hosting header always made it return fworks).
+- Fix: craco devServer static.watch=false (ENOSPC file-watcher limit was crashing the preview frontend).
